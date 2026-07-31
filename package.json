@@ -1,0 +1,28 @@
+{
+  "name": "hachimanzaka-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "typecheck": "tsc --noEmit",
+    "build": "astro build",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.1.7",
+    "astro": "7.1.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.1.0",
+    "tailwindcss": "4.3.3",
+    "wrangler": "4.115.0",
+    "typescript": "6.0.3"
+  }
+}
