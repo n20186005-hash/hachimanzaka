@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+<BaseLayout
+  title="旅の記念カード"
+  description="八幡坂の旅の記念カードを無料で作成。カメラ、自撮り、写真アルバムから画像を選び、1:1・縦型ポストカード・9:16で端末内だけで合成して保存できます。"
+  image="/images/hachimanzaka-night.webp"
+>
+  <PageHero
+    eyebrow="MAKE A LOCAL MEMORY"
+    title="旅の記念カード"
+    lead="写真と日付を、函館の港色で一枚に。画像はブラウザ内のCanvasだけで処理し、外部へ送信しません。"
+    image="/images/hachimanzaka-night.webp"
+    imageAlt="冬の八幡坂に灯るイルミネーション"
+    position="center 58%"
+  />
+
+  <section class="border-b border-harbor/20 bg-snow">
+    <div class="container-site flex gap-4 py-5">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3m-9 0h10a2 2 0 0 1 2 2v6H5v-6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="15" r="1.4" fill="currentColor" /></svg>
+      </div>
+      <div>
+        <p class="font-bold text-ink">写真はお使いの端末にのみ保存されます</p>
+        <p class="mt-1 text-sm leading-7 text-ink-soft">写真、入力した文字、完成カードはサーバーへアップロードされません。このページを閉じると、選択中の写真データはブラウザから破棄されます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space" data-memory-card-app>
+    <div class="container-site">
+      <SectionHeading eyebrow="LOCAL CANVAS TOOL" title="写真を選んで、整える。" lead="三つのサイズと三つのデザインから選べます。写真をドラッグして位置を調整し、完成したPNGを端末へ保存してください。" />
+
+      <div class="mt-12 grid gap-8 xl:grid-cols-[.82fr_1.18fr] xl:items-start">
+        <div class="grid gap-6">
+          <section class="paper-card p-6 md:p-8" aria-labelledby="photo-source-title">
+            <div class="flex items-baseline justify-between gap-3">
+              <h2 id="photo-source-title" class="font-mincho text-xl font-semibold tracking-[0.06em]">1. 写真を選ぶ</h2>
+              <span class="text-[10px] font-bold tracking-[0.16em] text-brick">LOCAL ONLY</span>
+            </div>
+            <p class="mt-3 text-sm leading-7 text-ink-soft">スマートフォンではカメラ、自撮り、アルバムを選べます。PCではファイル選択画面が開きます。</p>
+            <div class="mt-6 grid gap-3 sm:grid-cols-3">
+              <button type="button" data-file-trigger="photo-camera" class="group rounded-2xl border border-ink/12 bg-paper p-4 text-left transition hover:-translate-y-0.5 hover:border-harbor/40 hover:bg-snow">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v10H4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="13" r="3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+                </span>
+                <span class="mt-3 block text-sm font-bold">カメラで撮る</span>
+                <span class="mt-1 block text-xs leading-5 text-ink-soft">背面カメラを優先</span>
+              </button>
+              <button type="button" data-file-trigger="photo-selfie" class="group rounded-2xl border border-ink/12 bg-paper p-4 text-left transition hover:-translate-y-0.5 hover:border-harbor/40 hover:bg-snow">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-harbor text-paper">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M6 19c.8-3.3 2.8-5 6-5s5.2 1.7 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+                </span>
+                <span class="mt-3 block text-sm font-bold">自撮りする</span>
+                <span class="mt-1 block text-xs leading-5 text-ink-soft">前面カメラを優先</span>
+              </button>
+              <button type="button" data-file-trigger="photo-library" class="group rounded-2xl border border-ink/12 bg-paper p-4 text-left transition hover:-translate-y-0.5 hover:border-harbor/40 hover:bg-snow">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brick text-paper">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M4 6h16v12H4V6Z" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m6 16 4-4 3 3 2-2 3 3M8 9h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <span class="mt-3 block text-sm font-bold">写真を選ぶ</span>
+                <span class="mt-1 block text-xs leading-5 text-ink-soft">アルバム・ファイル</span>
+              </button>
+            </div>
+            <input id="photo-camera" data-photo-input type="file" accept="image/*" capture="environment" class="sr-only" aria-label="カメラで写真を撮る" />
+            <input id="photo-selfie" data-photo-input type="file" accept="image/*" capture="user" class="sr-only" aria-label="自撮り写真を撮る" />
+            <input id="photo-library" data-photo-input type="file" accept="image/*" class="sr-only" aria-label="端末から写真を選ぶ" />
+          </section>
+
+          <section class="paper-card p-6 md:p-8" aria-labelledby="size-title">
+            <h2 id="size-title" class="font-mincho text-xl font-semibold tracking-[0.06em]">2. サイズを選ぶ</h2>
+            <fieldset class="mt-5 grid gap-3 sm:grid-cols-3">
+              <legend class="sr-only">カードのサイズ</legend>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-size" value="square" class="peer sr-only" />
+                <span class="flex min-h-24 flex-col items-center justify-center rounded-2xl border border-ink/12 bg-paper p-4 text-center transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">
+                  <span class="block h-7 w-7 border-2 border-current"></span>
+                  <span class="mt-2 text-sm font-bold">1:1</span>
+                  <span class="text-[10px] opacity-65">1080 × 1080</span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-size" value="postcard" class="peer sr-only" checked />
+                <span class="flex min-h-24 flex-col items-center justify-center rounded-2xl border border-ink/12 bg-paper p-4 text-center transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">
+                  <span class="block h-8 w-5 border-2 border-current"></span>
+                  <span class="mt-2 text-sm font-bold">ポストカード縦</span>
+                  <span class="text-[10px] opacity-65">1200 × 1776</span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-size" value="story" class="peer sr-only" />
+                <span class="flex min-h-24 flex-col items-center justify-center rounded-2xl border border-ink/12 bg-paper p-4 text-center transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper">
+                  <span class="block h-9 w-5 border-2 border-current"></span>
+                  <span class="mt-2 text-sm font-bold">9:16</span>
+                  <span class="text-[10px] opacity-65">1080 × 1920</span>
+                </span>
+              </label>
+            </fieldset>
+          </section>
+
+          <section class="paper-card p-6 md:p-8" aria-labelledby="style-title">
+            <h2 id="style-title" class="font-mincho text-xl font-semibold tracking-[0.06em]">3. 風合いを選ぶ</h2>
+            <fieldset class="mt-5 grid gap-3">
+              <legend class="sr-only">カードのデザイン</legend>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-style" value="harbor" class="peer sr-only" checked />
+                <span class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 rounded-2xl border border-ink/12 p-3 transition peer-checked:border-ink peer-checked:bg-snow">
+                  <span class="h-14 rounded-xl bg-[linear-gradient(145deg,#82aab0,#18343d)]"></span>
+                  <span><strong class="block text-sm">港青</strong><small class="mt-1 block text-xs text-ink-soft">深い青緑と港の余白</small></span>
+                  <span class="h-4 w-4 rounded-full border border-ink/25 peer-checked:bg-ink"></span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-style" value="snow" class="peer sr-only" />
+                <span class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 rounded-2xl border border-ink/12 p-3 transition peer-checked:border-ink peer-checked:bg-snow">
+                  <span class="h-14 rounded-xl border-4 border-paper bg-[linear-gradient(145deg,#dce9ea,#527f88)] shadow-inner"></span>
+                  <span><strong class="block text-sm">雪灯り</strong><small class="mt-1 block text-xs text-ink-soft">白い縁と静かな冬色</small></span>
+                  <span class="h-4 w-4 rounded-full border border-ink/25"></span>
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="card-style" value="brick" class="peer sr-only" />
+                <span class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 rounded-2xl border border-ink/12 p-3 transition peer-checked:border-ink peer-checked:bg-snow">
+                  <span class="h-14 rounded-xl border-[7px] border-cream bg-brick"></span>
+                  <span><strong class="block text-sm">レトロ煉瓦</strong><small class="mt-1 block text-xs text-ink-soft">港町の古いポストカード風</small></span>
+                  <span class="h-4 w-4 rounded-full border border-ink/25"></span>
+                </span>
+              </label>
+            </fieldset>
+          </section>
+
+          <section class="paper-card p-6 md:p-8" aria-labelledby="text-title">
+            <h2 id="text-title" class="font-mincho text-xl font-semibold tracking-[0.06em]">4. 文字と位置を整える</h2>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              <label class="grid gap-2 text-sm font-bold">
+                場所名
+                <input id="card-title" type="text" value="八幡坂" maxlength="24" class="min-h-12 rounded-xl border border-ink/15 bg-paper px-4 font-normal outline-none transition focus:border-harbor" />
+              </label>
+              <label class="grid gap-2 text-sm font-bold">
+                日付・短い文字
+                <input id="card-date" type="text" maxlength="24" class="min-h-12 rounded-xl border border-ink/15 bg-paper px-4 font-normal outline-none transition focus:border-harbor" />
+              </label>
+            </div>
+            <label class="mt-5 grid gap-2 text-sm font-bold" for="card-zoom">
+              <span class="flex items-center justify-between"><span>写真の拡大</span><output id="zoom-value" class="text-xs text-brick">100%</output></span>
+              <input id="card-zoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full accent-ink" />
+            </label>
+            <button id="reset-position" type="button" class="btn-secondary mt-5 !min-h-11 !px-5 !py-2 text-xs">位置と拡大をリセット</button>
+          </section>
+        </div>
+
+        <div class="xl:sticky xl:top-28">
+          <div class="overflow-hidden rounded-[2rem] bg-ink p-4 shadow-[0_2.5rem_6rem_rgba(24,52,61,.22)] md:p-7">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3 text-paper">
+              <div>
+                <p class="text-[10px] font-bold tracking-[0.2em] text-sea">LIVE PREVIEW</p>
+                <p class="mt-1 text-sm text-paper/70">写真をドラッグして位置を調整</p>
+              </div>
+              <span class="rounded-full border border-paper/15 px-3 py-1 text-[10px] tracking-[0.12em] text-paper/60">CANVAS · LOCAL</span>
+            </div>
+            <div class="flex min-h-[520px] items-center justify-center overflow-hidden rounded-[1.25rem] bg-[#0d272e] p-3 md:min-h-[680px] md:p-5">
+              <canvas id="memory-card-canvas" width="1200" height="1776" aria-label="旅の記念カードのプレビュー" class="max-h-[75vh] w-auto max-w-full cursor-grab touch-none rounded-sm bg-ink shadow-2xl data-[dragging=true]:cursor-grabbing"></canvas>
+            </div>
+            <p id="card-status" role="status" aria-live="polite" class="mt-4 min-h-6 text-xs leading-6 text-paper/65 data-[error=true]:text-[#ffd4ca]">写真を選ぶとダウンロードできます。</p>
+            <button id="download-card" type="button" disabled class="mt-3 flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-paper px-6 font-bold tracking-[0.08em] text-ink transition hover:bg-snow disabled:cursor-not-allowed disabled:opacity-40">
+              PNGで端末に保存
+              <svg viewBox="0 0 20 20" class="h-5 w-5" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <p class="mt-4 px-2 text-xs leading-6 text-ink-soft">作成した画像の利用は、選択した写真の権利・写り込んだ人物のプライバシーに配慮してください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="HOW IT STAYS PRIVATE" title="アップロードしない仕組み。" lead="この機能には画像保存API、データベース、会員機能がありません。写真の読み込みからPNG生成まで、現在のブラウザだけで完結します。" align="center" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {[
+          ['01', '端末から読み込む', 'カメラまたはアルバムで選んだファイルを、ブラウザが一時的なローカルURLとして読み込みます。'],
+          ['02', 'Canvasで合成する', '切り抜き、色、文字、日付をHTML Canvas上で描画します。処理中の写真を送信する通信は行いません。'],
+          ['03', '端末へ保存する', '完成したCanvasをPNGに変換し、ブラウザのダウンロード機能で現在の端末へ保存します。'],
+        ].map(([number, title, text]) => (
+          <article class="paper-card p-7">
+            <p class="font-mincho text-4xl text-harbor/35">{number}</p>
+            <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.06em]">{title}</h3>
+            <p class="mt-3 text-sm leading-7 text-ink-soft">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site max-w-4xl">
+      <SectionHeading eyebrow="FAQ" title="よくある質問" />
+      <div class="mt-9 divide-y divide-ink/10 border-y border-ink/10">
+        {[
+          ['写真は本当に送信されませんか？', 'はい。この記念カード機能はブラウザ内のFile APIとCanvas APIだけを使用し、写真や入力文字を受け取るサーバー処理を持ちません。ただし、サイト全体のアクセス解析としてGoogle Analyticsを利用しています。アクセス解析へ写真そのものは渡しません。'],
+          ['カメラが開かない場合は？', '端末やブラウザによってはcapture属性の動作が異なります。「写真を選ぶ」から端末標準の選択画面を開くか、ブラウザのカメラ権限を確認してください。'],
+          ['写真の位置は変えられますか？', 'プレビュー上を指やマウスでドラッグしてください。「写真の拡大」スライダーでズームも調整できます。'],
+          ['どの形式で保存されますか？', '背景を含むPNG画像です。1:1は1080×1080、ポストカード縦は1200×1776、9:16は1080×1920で出力します。'],
+          ['ページを閉じた後も写真は残りますか？', 'このツール内には残りません。保存ボタンでダウンロードした完成画像だけが、端末のダウンロード先や写真アプリに残ります。'],
+        ].map(([question, answer]) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-mincho text-lg font-semibold tracking-[0.04em]">
+              {question}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/15 transition group-open:rotate-45">＋</span>
+            </summary>
+            <p class="max-w-3xl pt-4 text-sm leading-8 text-ink-soft">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/memory-card';
+  </script>
+</BaseLayout>

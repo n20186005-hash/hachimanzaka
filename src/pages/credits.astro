@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const photos = [
+  {
+    file: 'hachimanzaka-summer.webp',
+    title: '120726 Hachimanzaka Hakodate Hokkaido pref Japan01s3',
+    subject: '夏の八幡坂',
+    author: '663highland',
+    source: 'https://commons.wikimedia.org/wiki/File:120726_Hachimanzaka_Hakodate_Hokkaido_pref_Japan01s3.jpg',
+  },
+  {
+    file: 'hachimanzaka-night.webp',
+    title: 'Hakodate Hachimanzaka at night 20231223a',
+    subject: '冬夜の八幡坂',
+    author: '掬茶',
+    source: 'https://commons.wikimedia.org/wiki/File:Hakodate_Hachimanzaka_at_night_20231223a.jpg',
+  },
+  {
+    file: 'kanemori-winter.webp',
+    title: 'Kanemori Red Brick Warehouse and Mount Hakodate in winter',
+    subject: '冬の金森赤レンガ倉庫',
+    author: '掬茶',
+    source: 'https://commons.wikimedia.org/wiki/File:Kanemori_Red_Brick_Warehouse_and_Mount_Hakodate_in_winter.jpg',
+  },
+  {
+    file: 'orthodox-church.webp',
+    title: 'Hakodate Orthodox Church in snow 20231224a',
+    subject: '雪の函館ハリストス正教会',
+    author: '掬茶',
+    source: 'https://commons.wikimedia.org/wiki/File:Hakodate_Orthodox_Church_in_snow_20231224a.jpg',
+  },
+  {
+    file: 'public-hall-winter.webp',
+    title: 'Old public hall of Hakodate Ward 20231223',
+    subject: '雪の旧函館区公会堂',
+    author: '掬茶',
+    source: 'https://commons.wikimedia.org/wiki/File:Old_public_hall_of_Hakodate_Ward_20231223.jpg',
+  },
+];
+---
+<BaseLayout title="写真・情報出典" description="八幡坂ガイドで使用している写真の著作者、ライセンス、観光情報の参照元を掲載します。">
+  <section class="bg-ink pb-20 pt-36 text-paper md:pb-28 md:pt-44">
+    <div class="container-site">
+      <p class="text-xs font-bold tracking-[0.24em] text-sea">CREDITS & SOURCES</p>
+      <h1 class="font-mincho mt-5 text-4xl font-semibold tracking-[0.08em] md:text-6xl">写真・情報出典</h1>
+      <p class="mt-6 max-w-2xl text-sm leading-8 text-paper/70">本サイトの実景写真はローカルファイルとして配信し、各著作者とライセンスを以下に表示しています。観光情報は公的・公式情報を中心に確認しています。</p>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="PHOTO CREDITS" title="使用写真" lead="すべてWikimedia Commonsで公開されている実写写真です。表示用にリサイズ、WebP変換、トリミングを行っています。" />
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {photos.map((photo) => (
+          <article class="paper-card overflow-hidden">
+            <img src={`/images/${photo.file}`} alt={photo.subject} width="1200" height="800" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+            <div class="p-6">
+              <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{photo.subject}</p>
+              <h2 class="mt-2 break-words text-sm font-bold leading-6">{photo.title}</h2>
+              <dl class="mt-4 grid grid-cols-[5rem_1fr] gap-y-2 text-xs leading-6 text-ink-soft">
+                <dt class="font-bold text-ink">著作者</dt><dd>{photo.author}</dd>
+                <dt class="font-bold text-ink">ライセンス</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="license noreferrer" class="underline decoration-harbor/50 underline-offset-4 hover:text-harbor">CC BY-SA 4.0</a></dd>
+                <dt class="font-bold text-ink">原典</dt><dd><a href={photo.source} target="_blank" rel="noreferrer" class="underline decoration-harbor/50 underline-offset-4 hover:text-harbor">Wikimedia Commons</a></dd>
+                <dt class="font-bold text-ink">変更</dt><dd>リサイズ、WebP変換、表示領域に応じたトリミング</dd>
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 rounded-2xl border border-ink/10 bg-snow/65 p-6 text-sm leading-8 text-ink-soft">
+        写真はCC BY-SA 4.0の条件に従って使用しています。写真自体を再利用する場合は、各原典ページで著作者、ライセンス、変更表示などの条件を確認してください。掲載は著作者が本サイトを支持・推薦することを意味しません。
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-cream">
+    <div class="container-site max-w-5xl">
+      <SectionHeading eyebrow="INFORMATION SOURCES" title="主な確認先" lead="営業時間、交通、イベント、入館条件は変更されるため、現地訪問時は各公式サイトの最新情報を優先してください。" />
+      <div class="mt-10 grid gap-4">
+        {[
+          ['函館市公式観光サイト「はこぶら」｜八幡坂', '坂名の由来、眺望、所在地、市電末広町から徒歩約1分、冬季ロードヒーティング、撮影マナー', 'https://www.hakobura.jp/spots/478'],
+          ['函館市｜八幡坂で写真撮影をされる皆様へ', '八幡坂が歩行者天国ではないこと、車道撮影への安全注意', 'https://www.city.hakodate.hokkaido.jp/docs/2024052800031/'],
+          ['函館市公式観光サイト「はこぶら」｜元町・教会・洋館・ベイエリア各スポット', '周辺スポットの沿革、所在地、観光区分', 'https://www.hakobura.jp/'],
+          ['各飲食店の公式案内', '所在地、代表メニュー、営業案内の確認', 'https://www.hakobura.jp/eat/'],
+        ].map(([name, detail, url], index) => (
+          <a href={url} target="_blank" rel="noreferrer" class="group grid gap-4 rounded-2xl border border-ink/10 bg-paper p-6 transition hover:-translate-y-0.5 hover:border-harbor/35 hover:shadow-lg md:grid-cols-[3rem_1fr_auto] md:items-center">
+            <span class="font-mincho text-2xl text-harbor/45">0{index + 1}</span>
+            <span><strong class="block font-mincho text-lg tracking-[0.04em]">{name}</strong><small class="mt-2 block text-xs leading-6 text-ink-soft">{detail}</small></span>
+            <svg viewBox="0 0 20 20" class="h-5 w-5 text-harbor transition group-hover:translate-x-1" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site max-w-4xl">
+      <SectionHeading eyebrow="EDITORIAL POLICY" title="編集方針" />
+      <div class="prose-jp mt-8 text-sm leading-8 text-ink-soft md:text-base">
+        <p>本サイトは、初めて八幡坂を訪れる人が安全に歩き、元町・ベイエリアへ旅を広げるための独立した案内サイトです。施設の順位付けや予約仲介を目的としていません。</p>
+        <p>徒歩時間は地図上の位置と一般的な散策速度をもとにした目安です。坂、積雪、信号、混雑、施設への立ち寄り時間は含まれない場合があります。</p>
+        <p>記念カード機能はブラウザ内でのみ画像処理を行います。詳しくは<a href="/privacy" class="font-bold underline decoration-harbor/50 underline-offset-4">プライバシー</a>をご覧ください。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

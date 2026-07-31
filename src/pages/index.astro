@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import { foodSpots, nearbySpots } from '../data/site';
+---
+<BaseLayout
+  title="八幡坂"
+  description="函館・元町の八幡坂を歩くための観光ガイド。見どころ、写真マナー、詳しい交通、周辺グルメ、近隣スポット、端末内だけで作れる旅の記念カードを案内します。"
+>
+  <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
+    <img src="/images/hachimanzaka-summer.webp" alt="八幡坂から函館港へ続くまっすぐな眺め" width="2400" height="1595" class="absolute inset-0 h-full w-full object-cover object-center" fetchpriority="high" />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,34,40,.74)_0%,rgba(12,34,40,.25)_56%,rgba(12,34,40,.08)_100%)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-ink/75 to-transparent"></div>
+    <div class="container-site relative z-10 flex min-h-[100svh] items-end pb-16 pt-32 md:pb-20">
+      <div class="grid w-full items-end gap-10 md:grid-cols-[1fr_auto]">
+        <div class="max-w-4xl">
+          <p class="text-xs font-bold tracking-[0.3em] text-paper/75">HACHIMANZAKA · HAKODATE</p>
+          <h1 class="font-mincho mt-6 text-[clamp(3.3rem,10vw,8rem)] font-semibold leading-[1.02] tracking-[0.12em] [text-shadow:0_4px_32px_rgba(0,0,0,.28)]">八幡坂</h1>
+          <p class="font-mincho mt-6 text-lg leading-9 tracking-[0.14em] text-paper/90 md:text-2xl">港へほどける、函館の坂。</p>
+          <p class="mt-6 max-w-xl text-sm leading-8 text-paper/75 md:text-base">石畳のような坂道の先に、函館港と旧青函連絡船「摩周丸」。元町の歴史を感じながら、海へ向かって歩く時間を案内します。</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="/access" class="btn-primary !border-paper !bg-paper !text-ink hover:!bg-snow">
+              交通を確認する
+              <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a href="/memory-card" class="btn-secondary !border-paper/45 !bg-ink/20 !text-paper hover:!bg-ink/45">旅の記念カードを作る</a>
+          </div>
+        </div>
+        <div class="hidden text-right md:block">
+          <p class="text-[10px] tracking-[0.24em] text-paper/55">41.7639° N</p>
+          <p class="mt-1 text-[10px] tracking-[0.24em] text-paper/55">140.7118° E</p>
+          <div class="ml-auto mt-4 h-20 w-px bg-gradient-to-b from-paper/60 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-ink/10 bg-paper">
+    <div class="container-site grid divide-y divide-ink/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+      {[
+        ['所在地', '北海道函館市末広町'],
+        ['最寄り', '市電「末広町」徒歩約1分'],
+        ['見学', '公道・散策自由'],
+        ['おすすめ', '朝／夕暮れ／冬の灯り'],
+      ].map(([label, value]) => (
+        <div class="px-3 py-6 md:px-6 md:py-8">
+          <p class="text-[10px] font-bold tracking-[0.2em] text-brick">{label}</p>
+          <p class="font-mincho mt-2 text-sm font-semibold tracking-[0.04em] md:text-base">{value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-space overflow-hidden">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr] lg:gap-20">
+      <div class="slope-rule">
+        <SectionHeading eyebrow="THE VIEW" title="坂の先に、海がある。" lead="八幡坂の魅力は、見晴らしの良さだけではありません。坂の上の教会群、整った街路樹、港に浮かぶ船が一つの軸線に重なり、函館が歩んだ時間を一枚の風景にします。" />
+        <div class="prose-jp mt-8 text-sm leading-8 text-ink-soft">
+          <p>坂名は、かつて坂の上にあった函館八幡宮に由来します。現在は函館西高等学校の前あたりから港を見下ろす構図がよく知られ、季節や時刻でまったく異なる表情を見せます。</p>
+          <p>ここは生活道路です。写真は歩道から、車や住民の通行を妨げない範囲で。静かな街にお邪魔する気持ちで歩くと、景色も旅の記憶もいっそう穏やかになります。</p>
+        </div>
+        <a href="/about" class="btn-secondary mt-8">八幡坂の物語を読む</a>
+      </div>
+      <div class="relative">
+        <div class="absolute -left-5 -top-5 h-28 w-28 rounded-full border border-gold/50"></div>
+        <div class="relative overflow-hidden rounded-[2rem] shadow-[0_2rem_5rem_rgba(24,52,61,.18)]">
+          <img src="/images/hachimanzaka-night.webp" alt="イルミネーションが灯る冬の八幡坂" width="2400" height="1600" loading="lazy" class="aspect-[4/5] h-full w-full object-cover md:aspect-[5/4]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-7 text-paper md:p-10">
+            <p class="text-[10px] font-bold tracking-[0.22em] text-paper/70">WINTER LIGHT</p>
+            <p class="font-mincho mt-2 text-xl tracking-[0.08em] md:text-2xl">雪と灯りの、青い時間。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="SEASONS" title="同じ坂、四つの余韻。" lead="晴れた夏の海、紅葉の街路樹、雪の静けさ、灯りがにじむ冬の夜。訪れる季節に合わせて、歩く時間を選んでみてください。" />
+      <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['春', '柔らかな光', '雪解け後の澄んだ空気。午前中は港の輪郭がすっきり見えます。'],
+          ['夏', '深い港の青', '街路樹の緑と海の青が重なる季節。朝の散歩が爽やかです。'],
+          ['秋', '坂道の陰影', '斜めの光が建物と石垣を際立たせ、街歩きが心地よい頃です。'],
+          ['冬', '雪とイルミネーション', '路面は滑りやすいため、防滑靴で。点灯時期は最新情報をご確認ください。'],
+        ].map(([season, title, text], index) => (
+          <article class="paper-card relative overflow-hidden p-6 md:p-7">
+            <span class="absolute right-4 top-1 font-mincho text-7xl text-harbor/10">{String(index + 1).padStart(2, '0')}</span>
+            <p class="text-[10px] font-bold tracking-[0.2em] text-brick">{season}</p>
+            <h3 class="font-mincho mt-4 text-xl font-semibold tracking-[0.06em]">{title}</h3>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <SectionHeading eyebrow="LOCAL TASTE" title="坂の前後で、函館を味わう。" lead="元町の珈琲と洋食、ベイエリアの気軽なローカルフード。散歩の流れに合わせて選べる店をまとめました。" />
+        <a href="/food" class="btn-secondary shrink-0">グルメをすべて見る</a>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {foodSpots.slice(0, 3).map((spot) => (
+          <article class="paper-card p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-snow px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-harbor">{spot.area}</span>
+              <span class="text-[10px] font-bold tracking-[0.12em] text-brick">{spot.walk}</span>
+            </div>
+            <p class="mt-6 text-[10px] font-bold tracking-[0.16em] text-harbor">{spot.category}</p>
+            <h3 class="font-mincho mt-2 text-xl font-semibold tracking-[0.05em]">{spot.name}</h3>
+            <p class="mt-2 text-sm font-bold text-brick-dark">{spot.signature}</p>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{spot.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-ink text-paper">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold tracking-[0.24em] text-sea">AROUND THE SLOPE</p>
+          <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.06em] md:text-5xl">坂を起点に、元町と港へ。</h2>
+          <p class="mt-5 text-sm leading-8 text-paper/70 md:text-base">教会、洋館、赤レンガ倉庫、函館山。八幡坂だけで終わらせず、徒歩圏の景観を一本の散歩道として楽しめます。</p>
+        </div>
+        <a href="/nearby" class="btn-secondary !border-paper/30 !bg-paper/5 !text-paper hover:!bg-paper/10">散策コースを見る</a>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {nearbySpots.slice(0, 3).map((spot) => (
+          <PlaceCard {...spot} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space overflow-hidden">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+      <div class="relative mx-auto w-full max-w-xl">
+        <div class="absolute -inset-4 rotate-[-2deg] rounded-[2rem] border border-harbor/20"></div>
+        <div class="relative overflow-hidden rounded-[1.6rem] bg-cream p-4 shadow-[0_2rem_5rem_rgba(24,52,61,.18)]">
+          <div class="relative aspect-[2/3] overflow-hidden rounded-[1rem]">
+            <img src="/images/hachimanzaka-night.webp" alt="旅の記念カード作成イメージ" width="1200" height="1800" loading="lazy" class="h-full w-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-8 pb-8 pt-24 text-paper">
+              <p class="text-[10px] tracking-[0.24em] text-paper/65">HAKODATE · MOTOMACHI</p>
+              <p class="font-mincho mt-2 text-4xl font-semibold tracking-[0.16em]">八幡坂</p>
+              <p class="mt-3 text-xs tracking-[0.18em] text-paper/70">2026.07.30</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="MEMORY CARD" title="写真を、旅の一枚に。" lead="カメラ、自撮り、アルバムから写真を選び、八幡坂らしい色と余白で記念カードを作れます。正方形、縦型ポストカード、9:16の三サイズに対応。" />
+        <div class="mt-8 rounded-2xl border border-harbor/20 bg-snow/60 p-5">
+          <div class="flex gap-4">
+            <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 shrink-0 text-harbor" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3m-9 0h10a2 2 0 0 1 2 2v6H5v-6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="15" r="1.4" fill="currentColor" /></svg>
+            <div>
+              <p class="font-bold">写真はお使いの端末にのみ保存されます</p>
+              <p class="mt-1 text-sm leading-7 text-ink-soft">画像、入力文字、完成データはブラウザ内のCanvasで処理し、サーバーへ送信しません。</p>
+            </div>
+          </div>
+        </div>
+        <a href="/memory-card" class="btn-primary mt-8">記念カードを作成する</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-brick/15 bg-brick text-paper">
+    <div class="container-site grid items-center gap-7 py-10 md:grid-cols-[auto_1fr_auto] md:py-12">
+      <div class="flex h-14 w-14 items-center justify-center rounded-full border border-paper/30">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12 9v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </div>
+      <div>
+        <h2 class="font-mincho text-xl font-semibold tracking-[0.08em] md:text-2xl">車道に入らず、歩道から撮影を。</h2>
+        <p class="mt-2 text-sm leading-7 text-paper/75">八幡坂は歩行者天国ではなく、車が通る生活道路です。私有地や学校敷地への立ち入りも避け、譲り合って景色を楽しみましょう。</p>
+      </div>
+      <a href="/about#manners" class="btn-secondary !border-paper/40 !bg-transparent !text-paper hover:!bg-paper/10">撮影マナー</a>
+    </div>
+  </section>
+</BaseLayout>

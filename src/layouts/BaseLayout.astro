@@ -1,0 +1,183 @@
+---
+import '../styles/global.css';
+import { navigation } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = '/images/hachimanzaka-summer.webp',
+  noindex = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = Astro.site ? new URL(pathname, Astro.site) : Astro.url;
+const fullTitle = title === '八幡坂' ? '八幡坂｜港へほどける、函館の坂' : `${title}｜八幡坂`;
+const ogImage = Astro.site ? new URL(image, Astro.site) : new URL(image, Astro.url);
+const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: '八幡坂',
+  alternateName: 'Hachimanzaka',
+  description: '函館山の麓・元町から函館港へまっすぐ延びる坂道。港と街並みを一望できる函館を代表する景観スポット。',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: '函館市',
+    addressRegion: '北海道',
+    streetAddress: '末広町',
+    addressCountry: 'JP',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 41.7639012,
+    longitude: 140.7118043,
+  },
+  isAccessibleForFree: true,
+};
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#18343d" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HXM22WWPKP', { anonymize_ip: true });
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-paper px-5 py-3 text-sm font-bold text-ink shadow-xl transition focus:translate-y-0">本文へ移動</a>
+    <header class="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] border-b border-ink/10 bg-paper/90 backdrop-blur-xl">
+      <div class="container-site flex h-full items-center justify-between gap-4">
+        <a href="/" class="group flex items-center gap-3 text-decoration-none" aria-label="八幡坂 ホーム">
+          <span class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-ink text-paper">
+            <svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true">
+              <path d="M5 31 19 10l16 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M10 31h20" stroke="#82aab0" stroke-width="2" stroke-linecap="round" />
+              <circle cx="20" cy="8" r="2.2" fill="#c3a067" />
+            </svg>
+          </span>
+          <span>
+            <span class="font-mincho block text-lg font-semibold tracking-[0.16em] leading-none">八幡坂</span>
+            <span class="mt-1 block text-[8px] font-bold tracking-[0.24em] text-harbor">HAKODATE · MOTOMACHI</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="メインナビゲーション">
+          {navigation.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-full px-3 py-2 text-[12px] font-bold tracking-[0.08em] transition',
+                isActive(item.href) ? 'bg-ink text-paper' : 'text-ink-soft hover:bg-snow hover:text-ink',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <button id="menu-button" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-paper lg:hidden" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="relative h-4 w-5" aria-hidden="true">
+            <span class="absolute left-0 top-0 h-px w-5 bg-ink transition" data-menu-line="1"></span>
+            <span class="absolute left-0 top-[7px] h-px w-5 bg-ink transition" data-menu-line="2"></span>
+            <span class="absolute left-0 top-[14px] h-px w-5 bg-ink transition" data-menu-line="3"></span>
+          </span>
+        </button>
+      </div>
+      <div id="mobile-menu" hidden class="border-t border-ink/10 bg-paper px-4 py-4 shadow-2xl lg:hidden">
+        <nav class="container-site grid gap-1" aria-label="モバイルナビゲーション">
+          {navigation.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-xl px-4 py-3 text-sm font-bold tracking-[0.08em]',
+                isActive(item.href) ? 'bg-ink text-paper' : 'text-ink',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="relative overflow-hidden bg-ink text-paper">
+      <div class="absolute inset-0 opacity-20" style="background-image:linear-gradient(115deg,transparent 0 55%,#82aab0 55.1% 55.25%,transparent 55.35%);"></div>
+      <div class="container-site relative py-14 md:py-20">
+        <div class="grid gap-12 md:grid-cols-[1.3fr_.7fr_.7fr]">
+          <div>
+            <p class="font-mincho text-3xl font-semibold tracking-[0.14em]">八幡坂</p>
+            <p class="mt-4 max-w-md text-sm leading-7 text-paper/70">海へまっすぐ伸びる坂から、函館・元町の歴史、散歩、食、旅の記憶をつなぐローカルガイド。</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold tracking-[0.22em] text-sea">GUIDE</p>
+            <div class="mt-4 grid gap-2 text-sm text-paper/75">
+              <a href="/about" class="hover:text-paper">八幡坂を知る</a>
+              <a href="/access" class="hover:text-paper">交通案内</a>
+              <a href="/food" class="hover:text-paper">周辺グルメ</a>
+              <a href="/nearby" class="hover:text-paper">周辺散策</a>
+            </div>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold tracking-[0.22em] text-sea">SITE</p>
+            <div class="mt-4 grid gap-2 text-sm text-paper/75">
+              <a href="/memory-card" class="hover:text-paper">旅の記念カード</a>
+              <a href="/credits" class="hover:text-paper">写真・情報出典</a>
+              <a href="/privacy" class="hover:text-paper">プライバシー</a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-14 border-t border-paper/15 pt-7">
+          <p class="text-xs leading-6 text-paper/55">本サイトは八幡坂、函館市および掲載施設の公式サイトではない、個人制作の観光案内サイトです。現地の交通規制・営業状況・天候は訪問前に最新の公式情報をご確認ください。</p>
+          <p class="mt-4 text-[10px] tracking-[0.12em] text-paper/35">© {new Date().getFullYear()} HACHIMANZAKA LOCAL GUIDE</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#menu-button');
+      const menu = document.querySelector<HTMLElement>('#mobile-menu');
+      button?.addEventListener('click', () => {
+        if (!menu) return;
+        const nextOpen = menu.hidden;
+        menu.hidden = !nextOpen;
+        button.setAttribute('aria-expanded', String(nextOpen));
+        button.setAttribute('aria-label', nextOpen ? 'メニューを閉じる' : 'メニューを開く');
+      });
+    </script>
+  </body>
+</html>

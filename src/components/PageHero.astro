@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  image: string;
+  imageAlt: string;
+  position?: string;
+}
+
+const { eyebrow, title, lead, image, imageAlt, position = 'center' } = Astro.props;
+---
+<section class="relative min-h-[68vh] overflow-hidden bg-ink pt-[var(--header-height)] text-paper md:min-h-[72vh]">
+  <img
+    src={image}
+    alt={imageAlt}
+    width="2400"
+    height="1600"
+    class="absolute inset-0 h-full w-full object-cover"
+    style={`object-position:${position}`}
+  />
+  <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,40,47,.88)_0%,rgba(15,40,47,.58)_48%,rgba(15,40,47,.16)_100%)]"></div>
+  <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink/60 to-transparent"></div>
+  <div class="container-site relative z-10 flex min-h-[calc(68vh-var(--header-height))] items-end py-14 md:min-h-[calc(72vh-var(--header-height))] md:py-20">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold tracking-[0.28em] text-snow/80">{eyebrow}</p>
+      <h1 class="font-mincho mt-5 text-4xl font-semibold leading-[1.35] tracking-[0.08em] md:text-6xl lg:text-7xl">{title}</h1>
+      <p class="mt-6 max-w-2xl text-sm leading-8 text-paper/85 md:text-base">{lead}</p>
+    </div>
+  </div>
+  <div class="absolute bottom-7 right-7 hidden items-center gap-3 text-[10px] tracking-[0.22em] text-paper/60 md:flex">
+    <span>SCROLL</span><span class="h-px w-16 bg-paper/40"></span>
+  </div>
+</section>

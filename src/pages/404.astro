@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noindex>
+  <section class="relative flex min-h-[78vh] items-center overflow-hidden bg-ink pt-[var(--header-height)] text-paper">
+    <img src="/images/hachimanzaka-night.webp" alt="" width="2400" height="1600" class="absolute inset-0 h-full w-full object-cover opacity-35" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/35"></div>
+    <div class="container-site relative py-20">
+      <p class="font-mincho text-8xl text-sea/55 md:text-9xl">404</p>
+      <h1 class="font-mincho mt-3 text-3xl font-semibold tracking-[0.08em] md:text-5xl">坂道を一本、間違えたようです。</h1>
+      <p class="mt-6 max-w-xl text-sm leading-8 text-paper/70">お探しのページは移動したか、存在しません。八幡坂の入口から、もう一度旅を始めてください。</p>
+      <a href="/" class="btn-primary mt-8 !border-paper !bg-paper !text-ink">ホームへ戻る</a>
+    </div>
+  </section>
+</BaseLayout>

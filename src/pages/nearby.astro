@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import { nearbySpots } from '../data/site';
+---
+<BaseLayout
+  title="周辺散策"
+  description="八幡坂から歩ける周辺スポットを紹介。函館ハリストス正教会、旧函館区公会堂、元町公園、金森赤レンガ倉庫、函館山ロープウェイを巡るモデルコース。"
+  image="/images/orthodox-church.webp"
+>
+  <PageHero
+    eyebrow="WALK AROUND MOTOMACHI"
+    title="周辺散策"
+    lead="教会の鐘、洋館の色、港の煉瓦。八幡坂を起点にすると、函館・元町の景観が一つの物語としてつながります。"
+    image="/images/orthodox-church.webp"
+    imageAlt="雪に包まれた函館ハリストス正教会"
+    position="center 58%"
+  />
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="NEARBY SPOTS" title="歩いて出会う、六つの景色。" lead="徒歩時間は八幡坂の代表的な眺望位置からのおおよその目安です。坂道や信号待ち、積雪時は余裕を持ってください。" />
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {nearbySpots.map((spot) => <PlaceCard {...spot} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="WALKING COURSES" title="時間で選ぶ、三つの散歩。" lead="移動時間だけでなく、写真、休憩、施設見学の時間を含めて計画してください。" align="center" />
+      <div class="mt-14 grid gap-6 lg:grid-cols-3">
+        <article class="paper-card overflow-hidden">
+          <div class="bg-ink p-7 text-paper">
+            <p class="text-[10px] font-bold tracking-[0.22em] text-sea">COURSE 01</p>
+            <p class="font-mincho mt-2 text-3xl font-semibold tracking-[0.08em]">60分</p>
+            <h2 class="mt-2 text-sm font-bold tracking-[0.1em]">坂と教会の輪郭</h2>
+          </div>
+          <div class="p-7">
+            <ol class="grid gap-5">
+              {[
+                ['八幡坂', '港を見下ろす'],
+                ['函館ハリストス正教会', '外観と境内周辺'],
+                ['カトリック元町教会', '大三坂の街並み'],
+                ['二十間坂', '広い坂道を下る'],
+              ].map(([name, detail], index) => (
+                <li class="flex gap-4">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-snow text-[10px] font-bold text-harbor">{index + 1}</span>
+                  <div><p class="font-mincho font-semibold">{name}</p><p class="mt-1 text-xs text-ink-soft">{detail}</p></div>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-7 border-t border-ink/10 pt-5 text-xs leading-6 text-ink-soft">短時間でも元町らしい坂と教会を感じたい人向け。内部見学を含む場合は時間を追加してください。</p>
+          </div>
+        </article>
+
+        <article class="paper-card overflow-hidden">
+          <div class="bg-brick p-7 text-paper">
+            <p class="text-[10px] font-bold tracking-[0.22em] text-paper/65">COURSE 02</p>
+            <p class="font-mincho mt-2 text-3xl font-semibold tracking-[0.08em]">90分</p>
+            <h2 class="mt-2 text-sm font-bold tracking-[0.1em]">洋館と港の歴史</h2>
+          </div>
+          <div class="p-7">
+            <ol class="grid gap-5">
+              {[
+                ['八幡坂', '坂上から港を望む'],
+                ['元町公園', '港と歴史建築'],
+                ['旧函館区公会堂', 'ブルーグレーの洋館'],
+                ['基坂', '港へ向かって下る'],
+                ['金森赤レンガ倉庫', '運河と倉庫群'],
+              ].map(([name, detail], index) => (
+                <li class="flex gap-4">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream text-[10px] font-bold text-brick">{index + 1}</span>
+                  <div><p class="font-mincho font-semibold">{name}</p><p class="mt-1 text-xs text-ink-soft">{detail}</p></div>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-7 border-t border-ink/10 pt-5 text-xs leading-6 text-ink-soft">開港都市らしい洋館と倉庫をつなぐ下り中心のコース。施設入館や食事は別時間で見込みます。</p>
+          </div>
+        </article>
+
+        <article class="paper-card overflow-hidden">
+          <div class="bg-harbor p-7 text-paper">
+            <p class="text-[10px] font-bold tracking-[0.22em] text-paper/65">COURSE 03</p>
+            <p class="font-mincho mt-2 text-3xl font-semibold tracking-[0.08em]">夕方〜夜</p>
+            <h2 class="mt-2 text-sm font-bold tracking-[0.1em]">港の青から、山の夜景へ</h2>
+          </div>
+          <div class="p-7">
+            <ol class="grid gap-5">
+              {[
+                ['金森赤レンガ倉庫', '日没前の運河'],
+                ['八幡坂', '薄暮の港を眺める'],
+                ['教会群', '静かな夕景'],
+                ['ロープウェイ山麓駅', '函館山へ'],
+              ].map(([name, detail], index) => (
+                <li class="flex gap-4">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-snow text-[10px] font-bold text-harbor">{index + 1}</span>
+                  <div><p class="font-mincho font-semibold">{name}</p><p class="mt-1 text-xs text-ink-soft">{detail}</p></div>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-7 border-t border-ink/10 pt-5 text-xs leading-6 text-ink-soft">日没時刻、ロープウェイ運行、冬季の足元を事前確認。混雑日は移動時間を長めに見てください。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space overflow-hidden bg-ink text-paper">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="text-xs font-bold tracking-[0.24em] text-sea">HISTORIC MOTOMACHI</p>
+        <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.45] tracking-[0.08em] md:text-5xl">異なる祈りの建築が、<br />近くに並ぶ街。</h2>
+        <p class="mt-7 text-sm leading-8 text-paper/70 md:text-base">元町には正教会、カトリック教会、聖公会の建築が近い範囲に集まります。港が開かれ、人と文化が行き交った函館らしさを、短い散歩の中で感じられる場所です。</p>
+        <p class="mt-4 text-sm leading-8 text-paper/70">各施設は宗教施設でもあります。礼拝や行事、静かに祈る人を尊重し、公開範囲と撮影ルールを守って見学してください。</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <img src="/images/orthodox-church.webp" alt="雪の函館ハリストス正教会" width="1200" height="1600" loading="lazy" class="aspect-[3/4] h-full w-full rounded-[1.5rem] object-cover" />
+        <img src="/images/public-hall-winter.webp" alt="雪の旧函館区公会堂" width="1200" height="1600" loading="lazy" class="mt-12 aspect-[3/4] h-full w-full rounded-[1.5rem] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+      <figure class="relative overflow-hidden rounded-[2rem] shadow-[0_2rem_5rem_rgba(24,52,61,.16)]">
+        <img src="/images/kanemori-winter.webp" alt="冬の金森赤レンガ倉庫" width="2400" height="1600" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+        <figcaption class="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-2 text-[10px] font-bold tracking-[0.12em] text-ink backdrop-blur">八幡坂から徒歩約10分</figcaption>
+      </figure>
+      <div>
+        <SectionHeading eyebrow="TO THE BAY" title="坂を下れば、煉瓦と運河。" lead="八幡坂の下側は、そのまま金森赤レンガ倉庫や函館港へつながります。元町から海側へ下るルートは歩きやすく、食事や買い物も組み込みやすい定番です。" />
+        <div class="mt-8 grid gap-3 text-sm leading-7 text-ink-soft">
+          <p class="rounded-xl border border-ink/10 bg-paper p-4"><strong class="text-ink">写真：</strong> 午後から夕方は煉瓦と水面に斜めの光が入りやすい時間。</p>
+          <p class="rounded-xl border border-ink/10 bg-paper p-4"><strong class="text-ink">休憩：</strong> ベイエリアには飲食店や屋内施設が多く、冬の休憩場所に向きます。</p>
+          <p class="rounded-xl border border-ink/10 bg-paper p-4"><strong class="text-ink">帰路：</strong> 市電「十字街」「末広町」や、徒歩で函館駅方面へ戻れます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-brick/15 bg-brick py-12 text-paper">
+    <div class="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <p class="font-mincho text-xl font-semibold tracking-[0.06em]">散歩の前に、交通と冬の注意点を確認。</p>
+        <p class="mt-2 text-sm text-paper/70">市電からの道順、車での駐車、急坂への備えをまとめています。</p>
+      </div>
+      <a href="/access" class="btn-secondary !border-paper/45 !bg-transparent !text-paper hover:!bg-paper/10">交通案内を見る</a>
+    </div>
+  </section>
+</BaseLayout>

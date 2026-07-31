@@ -1,0 +1,20 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  time: string;
+  text: string;
+}
+
+const { number, title, time, text } = Astro.props;
+---
+<div class="route-line grid grid-cols-[2.5rem_1fr] gap-5 pb-9">
+  <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-harbor/30 bg-paper text-xs font-bold text-harbor shadow-sm">{number}</div>
+  <div class="pt-1">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h3 class="font-mincho text-lg font-semibold tracking-[0.05em]">{title}</h3>
+      <span class="text-[11px] font-bold tracking-[0.12em] text-brick">{time}</span>
+    </div>
+    <p class="mt-2 text-sm leading-7 text-ink-soft">{text}</p>
+  </div>
+</div>

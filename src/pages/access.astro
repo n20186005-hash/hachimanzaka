@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import RouteStep from '../components/RouteStep.astro';
+import { googleMapsUrl } from '../data/site';
+---
+<BaseLayout
+  title="交通案内"
+  description="八幡坂への詳しい交通案内。函館市電、JR函館駅、函館空港、新函館北斗駅、車、徒歩での行き方と冬の注意点を紹介します。"
+>
+  <PageHero
+    eyebrow="ACCESS & WALKING GUIDE"
+    title="交通案内"
+    lead="最寄りは函館市電「末広町」停留場。坂の入口まで徒歩約1分です。旅の起点別に、迷いにくいルートをまとめました。"
+    image="/images/hachimanzaka-summer.webp"
+    imageAlt="市街地から函館港へまっすぐ延びる八幡坂"
+    position="center 55%"
+  />
+
+  <section class="border-b border-ink/10 bg-paper">
+    <div class="container-site grid gap-0 md:grid-cols-3">
+      {[
+        ['住所', '北海道函館市末広町'],
+        ['最寄り停留場', '函館市電「末広町」'],
+        ['停留場から', '徒歩約1分'],
+      ].map(([label, value]) => (
+        <div class="border-b border-ink/10 px-4 py-7 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:last:border-r-0">
+          <p class="text-[10px] font-bold tracking-[0.2em] text-brick">{label}</p>
+          <p class="font-mincho mt-2 text-lg font-semibold tracking-[0.06em]">{value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid gap-14 lg:grid-cols-[.92fr_1.08fr] lg:items-start lg:gap-20">
+      <div class="lg:sticky lg:top-28">
+        <SectionHeading eyebrow="BY TRAM" title="市電で行くのが、いちばん素直。" lead="JR函館駅周辺からは「函館どつく前」行きの市電が便利です。末広町で降り、山側へ短く歩くと八幡坂に着きます。" />
+        <div class="mt-8 rounded-2xl border border-harbor/25 bg-snow/65 p-5 text-sm leading-7 text-ink-soft">
+          <strong class="text-ink">乗車時の行先を確認：</strong> 「谷地頭」行きは十字街で別方向へ進みます。末広町へ向かう場合は「函館どつく前」行きを選んでください。
+        </div>
+      </div>
+      <div class="paper-card p-6 md:p-9">
+        <RouteStep number="1" title="函館駅前から市電へ" time="乗車 約10分" text="JR函館駅の正面にある「函館駅前」停留場から、5系統・函館どつく前行きに乗車します。運行状況や時刻は当日の案内をご確認ください。" />
+        <RouteStep number="2" title="末広町で下車" time="停留場" text="車内案内で「末広町」を確認して下車。道路を横断する場合は信号と車の動きに注意してください。" />
+        <RouteStep number="3" title="山側へ進む" time="徒歩 約1分" text="停留場から山側を見ると、まっすぐ上る八幡坂が見えます。坂上の眺望点までは上り坂を数分歩きます。" />
+        <RouteStep number="4" title="歩道から景色を楽しむ" time="到着" text="函館西高等学校前付近がよく知られる眺望位置です。車道へ出ず、左右の歩道から港側を眺めてください。" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="FROM YOUR GATEWAY" title="旅の入口からの行き方。" lead="所要時間は乗り継ぎ・道路状況・季節で変わります。余裕を持って計画してください。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="paper-card p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><path d="M4 16h16M6 16V7h12v9M8 19h.01M16 19h.01M7 10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          </div>
+          <p class="mt-6 text-[10px] font-bold tracking-[0.18em] text-brick">FROM JR HAKODATE</p>
+          <h2 class="font-mincho mt-2 text-xl font-semibold tracking-[0.05em]">JR函館駅から</h2>
+          <ol class="mt-5 grid gap-3 text-sm leading-7 text-ink-soft">
+            <li><strong class="text-ink">1.</strong> 駅前の市電停留場へ</li>
+            <li><strong class="text-ink">2.</strong> 函館どつく前行きに乗車</li>
+            <li><strong class="text-ink">3.</strong> 末広町で下車、徒歩約1分</li>
+          </ol>
+          <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-6 text-ink-soft">荷物が多い場合は、駅周辺のコインロッカー等を利用してからの散策が快適です。</p>
+        </article>
+
+        <article class="paper-card p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-harbor text-paper">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><path d="m3 14 8-3V5l2-1 1 6 6-2 1 2-7 4v5l-2 1-1-5-6 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+          </div>
+          <p class="mt-6 text-[10px] font-bold tracking-[0.18em] text-brick">FROM HAKODATE AIRPORT</p>
+          <h2 class="font-mincho mt-2 text-xl font-semibold tracking-[0.05em]">函館空港から</h2>
+          <ol class="mt-5 grid gap-3 text-sm leading-7 text-ink-soft">
+            <li><strong class="text-ink">1.</strong> 連絡バスで函館駅前へ</li>
+            <li><strong class="text-ink">2.</strong> 市電に乗り換え</li>
+            <li><strong class="text-ink">3.</strong> 末広町で下車</li>
+          </ol>
+          <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-6 text-ink-soft">時間を優先する場合はタクシーも選択肢です。冬季や繁忙期は道路状況を見込んでください。</p>
+        </article>
+
+        <article class="paper-card p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brick text-paper">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><path d="M5 17h14M7 17V7h10v10M9 20h.01M15 20h.01M8 10h8m-8 3h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          </div>
+          <p class="mt-6 text-[10px] font-bold tracking-[0.18em] text-brick">FROM SHIN-HAKODATE-HOKUTO</p>
+          <h2 class="font-mincho mt-2 text-xl font-semibold tracking-[0.05em]">新函館北斗駅から</h2>
+          <ol class="mt-5 grid gap-3 text-sm leading-7 text-ink-soft">
+            <li><strong class="text-ink">1.</strong> はこだてライナー等で函館駅へ</li>
+            <li><strong class="text-ink">2.</strong> 函館駅前から市電へ</li>
+            <li><strong class="text-ink">3.</strong> 末広町で下車</li>
+          </ol>
+          <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-6 text-ink-soft">列車と市電の接続には余裕を持ち、帰路の最終列車時刻も先に確認しましょう。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-20">
+      <div class="map-grid relative min-h-[560px] overflow-hidden rounded-[2rem] border border-ink/10 bg-paper shadow-[0_2rem_5rem_rgba(24,52,61,.1)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_58%_78%,rgba(130,170,176,.25),transparent_35%)]"></div>
+        <svg viewBox="0 0 720 620" class="absolute inset-0 h-full w-full" role="img" aria-label="八幡坂周辺の概略図">
+          <path d="M0 505 C130 470 250 520 390 485 S610 430 720 455 V620H0Z" fill="#82aab0" opacity=".5" />
+          <path d="M0 540 C150 505 280 545 430 510 S610 475 720 495" fill="none" stroke="#527f88" stroke-width="3" opacity=".65" />
+          <path d="M420 520 360 100" stroke="#9c5946" stroke-width="12" stroke-linecap="round" opacity=".9" />
+          <path d="M418 520 358 100" stroke="#fffdf7" stroke-width="3" stroke-dasharray="12 12" />
+          <path d="M100 420 570 350" stroke="#31515a" stroke-width="6" stroke-linecap="round" opacity=".35" />
+          <path d="M120 330 535 275" stroke="#31515a" stroke-width="5" stroke-linecap="round" opacity=".25" />
+          <circle cx="405" cy="420" r="11" fill="#18343d" stroke="#fffdf7" stroke-width="5" />
+          <circle cx="360" cy="105" r="12" fill="#c3a067" stroke="#fffdf7" stroke-width="5" />
+          <circle cx="520" cy="470" r="10" fill="#527f88" stroke="#fffdf7" stroke-width="4" />
+          <circle cx="245" cy="250" r="9" fill="#9c5946" stroke="#fffdf7" stroke-width="4" />
+          <circle cx="310" cy="185" r="9" fill="#9c5946" stroke="#fffdf7" stroke-width="4" />
+          <text x="430" y="418" fill="#18343d" font-size="17" font-weight="700">市電 末広町</text>
+          <text x="382" y="92" fill="#18343d" font-size="19" font-weight="700">八幡坂・眺望点</text>
+          <text x="535" y="474" fill="#18343d" font-size="15" font-weight="700">金森赤レンガ倉庫</text>
+          <text x="120" y="245" fill="#18343d" font-size="15" font-weight="700">元町公園</text>
+          <text x="175" y="174" fill="#18343d" font-size="15" font-weight="700">教会群</text>
+          <text x="540" y="560" fill="#31515a" font-size="22" font-family="serif" letter-spacing="5">函館港</text>
+          <text x="368" y="310" fill="#744235" font-size="14" font-weight="700" transform="rotate(-98 368 310)">八幡坂</text>
+        </svg>
+        <div class="absolute bottom-5 left-5 rounded-full bg-paper/90 px-4 py-2 text-[10px] font-bold tracking-[0.12em] text-ink-soft backdrop-blur">概略図｜縮尺・方位は目安です</div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="ON FOOT" title="坂の入口と、眺望点を分けて考える。" lead="末広町停留場から坂の下まではすぐですが、よく見る港の景色は坂上まで歩いてから振り返る構図です。" />
+        <div class="mt-8 grid gap-4">
+          <div class="rounded-2xl border border-ink/10 bg-paper p-5">
+            <p class="text-[10px] font-bold tracking-[0.16em] text-brick">坂の下</p>
+            <p class="font-mincho mt-1 text-lg font-semibold">末広町停留場から約1分</p>
+            <p class="mt-2 text-sm leading-7 text-ink-soft">ベイエリア、金森赤レンガ倉庫へつなぎやすい位置です。</p>
+          </div>
+          <div class="rounded-2xl border border-ink/10 bg-paper p-5">
+            <p class="text-[10px] font-bold tracking-[0.16em] text-brick">坂の上</p>
+            <p class="font-mincho mt-1 text-lg font-semibold">上り坂を数分</p>
+            <p class="mt-2 text-sm leading-7 text-ink-soft">函館西高等学校前付近から港側を振り返ると、代表的な眺めになります。</p>
+          </div>
+        </div>
+        <a href={googleMapsUrl} target="_blank" rel="noreferrer" class="btn-primary mt-8">
+          Google マップで位置を開く
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading eyebrow="BY CAR" title="車は坂に停めず、周辺駐車場へ。" lead="八幡坂そのものは生活道路です。路上駐車や乗降のための停車を避け、元町・ベイエリア周辺の有料駐車場から歩いてください。" />
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        <div class="paper-card p-6">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-brick">PARKING</p>
+          <h3 class="font-mincho mt-2 text-xl font-semibold">元町観光駐車場など</h3>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">元町公園周辺の観光駐車場や、ベイエリアの有料駐車場を利用。料金・利用時間・満空情報は現地表示をご確認ください。</p>
+        </div>
+        <div class="paper-card p-6">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-brick">DROP-OFF</p>
+          <h3 class="font-mincho mt-2 text-xl font-semibold">坂上での長時間停車は避ける</h3>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">学校や住宅の出入り、路線・一般車の通行を妨げます。安全な駐車場で乗降し、徒歩で向かいましょう。</p>
+        </div>
+        <div class="paper-card p-6">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-brick">WINTER</p>
+          <h3 class="font-mincho mt-2 text-xl font-semibold">冬タイヤと坂道への備え</h3>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">八幡坂にはロードヒーティングがありますが、周辺道路の圧雪・凍結は別です。急な天候変化も見込みましょう。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="ACCESSIBILITY" title="急坂を前提に、無理のない計画を。" />
+        <ul class="mt-8 grid gap-4 text-sm leading-7 text-ink-soft">
+          <li class="flex gap-4"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brick"></span><span>坂道のため、車いすやベビーカーは介助者と一緒の移動をおすすめします。</span></li>
+          <li class="flex gap-4"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brick"></span><span>歩道の一部には手すりや階段があります。連続した平坦路ではありません。</span></li>
+          <li class="flex gap-4"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brick"></span><span>冬季は滑り止め付きの靴が安心です。日没後は足元の凹凸にも注意してください。</span></li>
+          <li class="flex gap-4"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brick"></span><span>体力に不安がある場合は、タクシーで元町側へ移動し、無理のない範囲だけ歩く方法もあります。</span></li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-[2rem]">
+        <img src="/images/public-hall-winter.webp" alt="雪に包まれた元町の旧函館区公会堂" width="2400" height="1600" loading="lazy" class="aspect-[4/3] h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

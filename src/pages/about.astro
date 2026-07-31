@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+<BaseLayout
+  title="八幡坂を知る"
+  description="八幡坂の名前の由来、港へ続く眺め、季節ごとの見どころ、撮影時の安全とマナーを紹介します。"
+  image="/images/hachimanzaka-night.webp"
+>
+  <PageHero
+    eyebrow="STORY OF THE SLOPE"
+    title="八幡坂を知る"
+    lead="函館山の裾野から港へ。一本の坂に、開港都市の歴史と暮らしの景色が重なります。"
+    image="/images/hachimanzaka-night.webp"
+    imageAlt="冬の夜、灯りが連なる八幡坂"
+    position="center 56%"
+  />
+
+  <section class="section-space">
+    <div class="container-site grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+      <div>
+        <SectionHeading eyebrow="ORIGIN" title="名は、かつての八幡宮から。" />
+      </div>
+      <div class="prose-jp text-sm leading-8 text-ink-soft md:text-base md:leading-9">
+        <p>「八幡坂」という名は、かつて坂の上に函館八幡宮があったことに由来します。神社が移転した後も、坂の名として土地の記憶が残りました。</p>
+        <p>現在よく知られるのは、函館西高等学校前付近から海側を見下ろす景色です。街路樹の間をまっすぐ下る道の先に函館港が開き、旧青函連絡船「摩周丸」が風景の目印になります。</p>
+        <p>観光写真では一瞬の景色に見えますが、ここは今も車と人が行き交う生活道路です。坂の両側には学校や住宅があり、観光地と日常が近い距離で共存しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden bg-ink text-paper">
+    <div class="grid min-h-[70vh] lg:grid-cols-2">
+      <div class="relative min-h-[52vh] lg:min-h-full">
+        <img src="/images/hachimanzaka-summer.webp" alt="夏の八幡坂と函館港" width="2400" height="1595" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-ink/35"></div>
+      </div>
+      <div class="flex items-center px-6 py-16 md:px-14 lg:px-20">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold tracking-[0.24em] text-sea">A STRAIGHT AXIS TO THE PORT</p>
+          <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.45] tracking-[0.08em] md:text-5xl">山の街と、海の街を<br />一本で結ぶ眺め。</h2>
+          <p class="mt-7 text-sm leading-8 text-paper/70 md:text-base">函館は1859年の開港以降、海外文化を受け入れながら独自の街並みを育てました。坂の上には教会や洋館、坂の下には倉庫と港。八幡坂に立つと、その二つが一つの視界に収まります。</p>
+          <dl class="mt-10 grid grid-cols-2 gap-5 border-t border-paper/15 pt-7">
+            <div>
+              <dt class="text-[10px] tracking-[0.2em] text-sea">TOP</dt>
+              <dd class="font-mincho mt-2 text-lg">元町・教会群</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] tracking-[0.2em] text-sea">BOTTOM</dt>
+              <dd class="font-mincho mt-2 text-lg">函館港・ベイエリア</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="TIME OF DAY" title="光を選んで歩く。" lead="八幡坂は、時間帯で光の方向と街の音が変わります。撮りたい景色と過ごし方から選んでください。" align="center" />
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        <article class="paper-card p-7 md:p-9">
+          <p class="font-mincho text-5xl text-harbor/35">朝</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">静かな輪郭</h3>
+          <p class="mt-4 text-sm leading-7 text-ink-soft">人通りが比較的少なく、港側の空気も澄みやすい時間。道路の安全を確認し、歩道から落ち着いて撮影できます。</p>
+        </article>
+        <article class="paper-card p-7 md:p-9">
+          <p class="font-mincho text-5xl text-gold/55">夕</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">海へ落ちる光</h3>
+          <p class="mt-4 text-sm leading-7 text-ink-soft">建物や街路樹に斜めの光が入り、立体感が増す頃。日没前後は混みやすいため、通行を最優先に。</p>
+        </article>
+        <article class="paper-card bg-ink p-7 text-paper md:p-9">
+          <p class="font-mincho text-5xl text-sea/55">夜</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">雪明かりの青</h3>
+          <p class="mt-4 text-sm leading-7 text-paper/70">冬季は周辺のイルミネーションが灯る時期があります。開催期間は年ごとに変わるため、直前に公式情報をご確認ください。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/70">
+    <div class="container-site grid gap-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="FOUR SEASONS" title="季節が、坂の色を変える。" />
+        <div class="mt-9 grid gap-4 sm:grid-cols-2">
+          {[
+            ['春', '雪解けの水気を含んだ空気と、淡い街路樹。朝の散策向きです。'],
+            ['夏', '濃い緑と港の青。日差しを避けるなら朝か夕方がおすすめです。'],
+            ['秋', '街路樹の色と煉瓦の赤が響き合い、元町の建築散歩に合います。'],
+            ['冬', '雪で音が吸われ、坂の直線が際立ちます。防滑靴と防寒を忘れずに。'],
+          ].map(([season, text]) => (
+            <div class="rounded-2xl border border-ink/10 bg-paper p-5">
+              <p class="font-mincho text-lg font-semibold text-brick">{season}</p>
+              <p class="mt-2 text-sm leading-7 text-ink-soft">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <figure class="overflow-hidden rounded-[2rem] shadow-[0_2rem_5rem_rgba(24,52,61,.15)]">
+        <img src="/images/hachimanzaka-night.webp" alt="雪の季節に灯りが続く八幡坂" width="1600" height="2400" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+        <figcaption class="bg-paper px-5 py-4 text-xs leading-6 text-ink-soft">冬はロードヒーティングが整備されていますが、歩道や周辺の坂には凍結箇所が残ることがあります。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="manners" class="section-space scroll-mt-24">
+    <div class="container-site">
+      <div class="rounded-[2rem] border border-brick/25 bg-[linear-gradient(135deg,#fffdf7,#f3ede1)] p-7 md:p-12">
+        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p class="eyebrow">PHOTO MANNERS</p>
+            <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.07em] md:text-5xl">景色より先に、<br />安全を見る。</h2>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {[
+              ['車道に入らない', '八幡坂は歩行者専用道路ではありません。撮影は歩道上から行い、車の往来を妨げないでください。'],
+              ['学校・私有地に入らない', '周辺には学校や住宅があります。門、敷地、駐車場などへの無断立ち入りは避けましょう。'],
+              ['三脚は周囲を確認', '混雑時の大型三脚や長時間の場所占有は控え、通行できる幅を常に残してください。'],
+              ['冬は足元を優先', '雪面や凍結路で画面を見ながら歩かず、立ち止まってから撮影してください。'],
+            ].map(([title, text], index) => (
+              <div class="rounded-2xl bg-paper p-5 shadow-sm">
+                <span class="text-[10px] font-bold tracking-[0.18em] text-brick">0{index + 1}</span>
+                <h3 class="font-mincho mt-2 text-lg font-semibold tracking-[0.05em]">{title}</h3>
+                <p class="mt-2 text-sm leading-7 text-ink-soft">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-ink/10 bg-paper py-12">
+    <div class="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <p class="font-mincho text-xl font-semibold tracking-[0.06em]">次は、現地までの行き方を。</p>
+        <p class="mt-2 text-sm text-ink-soft">市電、空港、新函館北斗駅、車からの詳しいルートをまとめています。</p>
+      </div>
+      <a href="/access" class="btn-primary">交通案内へ</a>
+    </div>
+  </section>
+</BaseLayout>
