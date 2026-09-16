@@ -148,7 +148,7 @@ const entitySchema = {
               ]}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
-              {item.label}
+              {item.short ?? item.label}
             </a>
           ))}
         </nav>
@@ -195,7 +195,11 @@ const entitySchema = {
             <p class="text-[10px] font-bold tracking-[0.22em] text-sea">GUIDE</p>
             <div class="mt-4 grid gap-2 text-sm text-paper/75">
               <a href="/about" class="hover:text-paper">八幡坂を知る</a>
+              <a href="/history" class="hover:text-paper">歴史と地形</a>
+              <a href="/seasons" class="hover:text-paper">季節の楽しみ方</a>
+              <a href="/weather" class="hover:text-paper">天気予報</a>
               <a href="/access" class="hover:text-paper">交通案内</a>
+              <a href="/facilities" class="hover:text-paper">施設・サービス</a>
               <a href="/food" class="hover:text-paper">周辺グルメ</a>
               <a href="/nearby" class="hover:text-paper">周辺散策</a>
             </div>

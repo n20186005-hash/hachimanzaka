@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WeatherSection from '../components/WeatherSection.astro';
+import { attraction, mapsLinks } from '../data/entity';
+
+const seasonalReadings = [
+  {
+    label: '春（3〜5月）',
+    body: '晴天の日が増え、空気が澄んで港の輪郭がくっきり見える季節です。朝晩は冷えるため、上着を一枚持ち歩くと安心です。',
+  },
+  {
+    label: '夏（6〜8月）',
+    body: '本州より涼しい日が多い一方、海霧で視界が弱まることがあります。風を通す服装と、急な雨への備えを。',
+  },
+  {
+    label: '秋（9〜11月）',
+    body: '前線や台風の影響で雨がまとまる時期があります。晴れた日は空が高く、夕暮れの港が最も美しい季節です。',
+  },
+  {
+    label: '冬（12〜2月）',
+    body: '積雪と凍結が日常になります。八幡坂にはロードヒーティングがありますが、周辺歩道の凍結とは別です。滑りにくい靴を選んでください。',
+  },
+];
+
+const tips = [
+  {
+    title: '風と体感温度に注意',
+    body: '海へ下る斜面は風の通り道になります。気温が同じでも、坂の上のほうが冷たく感じるのが普通です。',
+  },
+  {
+    title: '雨上がりの路面',
+    body: '濡れた歩道、白線、日陰に残る凍結はいずれも滑りやすくなります。下りでは歩幅を小さくしてください。',
+  },
+  {
+    title: '日の入り時刻を目安に',
+    body: '港が赤く染まる時間帯は、季節によって大きく変わります。夕景を狙う場合は上記の予報で日の入り時刻を確認してください。',
+  },
+  {
+    title: '公式情報の確認',
+    body: '荒天時の外出や交通への影響は、各交通事業者・自治体の案内が最も確実です。ページ上部の予報は計画の参考としてご利用ください。',
+  },
+];
+---
+<BaseLayout
+  title="天気予報"
+  description="八幡坂の現在の天気と７日間の予報。気温・降水確率・風・紫外線・日の入り時刻から、坂歩きに必要な服装と持ち物の目安を案内します。"
+>
+  <PageHero
+    eyebrow="WEATHER & SEASON"
+    title="八幡坂の天気"
+    lead="港へ下る急坂は風が抜け、天気の移り変わりが早い場所です。散策前に現在の状況と数日先の傾向を確認してください。"
+    image="/images/hachimanzaka-summer.webp"
+    imageAlt="夏の八幡坂から望む函館港"
+    position="center 52%"
+  />
+
+  <WeatherSection />
+
+  <section class="section-space bg-snow/60">
+    <div class="container-site">
+      <SectionHeading eyebrow="READ THE SLOPE" title="坂のある場所の天気の読み方" lead="同じ市内でも、坂の上・海側・元町の路地では体感が変わります。予報値をそのまま使わず、場所による違いを足して考えます。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {tips.map((tip) => (
+          <article class="paper-card p-7">
+            <div class="flex items-center gap-3">
+              <span class="h-9 w-9 shrink-0 rounded-full bg-ink text-paper flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path d="M7 18h10M12 3v15M12 3 8 7M12 3l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <h2 class="font-mincho text-lg font-semibold tracking-[0.05em]">{tip.title}</h2>
+            </div>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{tip.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="SEASONAL TENDENCY" title="季節ごとの傾向" lead="数値予報を読む補助として、この地の季節ごとの一般的な傾向をまとめました。詳しい服装・持ち物は季節のページにも掲載しています。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {seasonalReadings.map((season) => (
+          <article class="paper-card p-7">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">SEASON</p>
+            <h2 class="font-mincho mt-2 text-xl font-semibold tracking-[0.05em]">{season.label}</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{season.body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/seasons" class="btn-primary">
+          季節の楽しみ方を見る
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <a href="/access" class="btn-secondary">交通案内を確認する</a>
+        <a href={mapsLinks.share} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          {attraction.shortNameEn}の位置を地図で見る
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

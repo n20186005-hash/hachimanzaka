@@ -1,0 +1,172 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import {
+  buildAdvice,
+  getWeather,
+  iconFor,
+  rainLabel,
+  uvLabel,
+  windFeel,
+} from '../lib/weather';
+
+interface Props {
+  /** ホームなどでは要点だけ、天気ページでは7日分と詳しい目安を表示する */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const weather = await getWeather();
+const current = weather?.now ?? null;
+const days = weather?.days ?? [];
+const advice =
+  weather && current
+    ? buildAdvice({
+        category: {
+          category: current.category,
+          label: current.label,
+          isSnow: current.category === 'snow',
+          isRain: current.category === 'rain' || current.category === 'drizzle' || current.category === 'thunder',
+          heavyRain: current.category === 'thunder',
+          isThunder: current.category === 'thunder',
+          isFog: current.category === 'fog',
+        },
+        temp: current.temp,
+        apparent: current.apparent,
+        tMax: weather.today.tMax,
+        tMin: weather.today.tMin,
+        precipProb: weather.today.precipProb,
+        precipSum: weather.today.precipSum,
+        windMs: current.windMs,
+        uv: weather.today.uvMax,
+        sunset: weather.today.sunset,
+      })
+    : null;
+
+const visibleDays = compact ? days.slice(0, 4) : days;
+const metrics = weather
+  ? [
+      ['体感', `${current?.apparent ?? weather.today.tMax}℃`],
+      ['湿度', `${current?.humidity ?? '-'}%`],
+      ['風', `${(current?.windMs ?? 0).toFixed(1)}m/s｜${windFeel(current?.windMs ?? 0)}`],
+      ['降水', rainLabel(weather.today.precipSum)],
+      ['紫外線', `${weather.today.uvMax}｜${uvLabel(weather.today.uvMax)}`],
+      ['日の入り', weather.today.sunset || '—'],
+    ]
+  : [];
+---
+
+<section id="weather" class:list={['section-space scroll-mt-24', compact ? 'bg-snow/60' : 'bg-paper']} aria-labelledby="weather-title">
+  <div class="container-site">
+    <SectionHeading
+      eyebrow="LIVE WEATHER"
+      title={compact ? '八幡坂の天気' : '八幡坂の天気と７日間の予報'}
+      lead={
+        compact
+          ? '海に面した坂は風と天気の変化が早い場所です。出発前に今日の服装と持ち物を確認してください。'
+          : '気温・降水確率・風・紫外線・日の入り時刻から、今日の坂歩きに必要な服装と持ち物を自動で表示します。海沿いの斜面は天気が変わりやすいため、現地の状況と合わせてご覧ください。'
+      }
+    />
+
+    {
+      weather && current && advice ? (
+        <div class="mt-12">
+          <div class="paper-card overflow-hidden">
+            <div class="grid gap-8 p-7 md:p-9 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12">
+              <div>
+                <p class="text-[10px] font-bold tracking-[0.2em] text-brick">CURRENT</p>
+                <div class="mt-5 flex items-center gap-5">
+                  <span class="flex h-16 w-16 shrink-0 items-center justify-center text-harbor" set:html={iconFor(current.category, current.isDay)}></span>
+                  <div>
+                    <p class="font-mincho text-5xl font-semibold leading-none tracking-[0.02em]">{current.temp}<span class="text-2xl">℃</span></p>
+                    <p class="mt-2 text-sm font-bold text-ink-soft">{current.label}｜体感 {current.apparent}℃</p>
+                  </div>
+                </div>
+                <dl class="mt-7 grid gap-3 border-t border-ink/10 pt-6 sm:grid-cols-2 lg:grid-cols-1">
+                  {metrics.slice(0, compact ? 3 : metrics.length).map(([label, value]) => (
+                    <div class="flex items-baseline justify-between gap-4">
+                      <dt class="text-[11px] font-bold tracking-[0.14em] text-harbor">{label}</dt>
+                      <dd class="text-sm font-bold text-ink">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div>
+                <p class="text-[10px] font-bold tracking-[0.2em] text-brick">{compact ? 'TODAY & TOMORROW' : '7-DAY FORECAST'}</p>
+                <ul class:list={['mt-5 grid gap-3', visibleDays.length > 4 ? 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-7' : 'sm:grid-cols-4']}>
+                  {visibleDays.map((day) => (
+                    <li
+                      class:list={[
+                        'rounded-2xl border px-3 py-4 text-center',
+                        day.isToday ? 'border-harbor/40 bg-snow/70' : 'border-ink/10 bg-white/70',
+                      ]}
+                    >
+                      <p class="text-[11px] font-bold tracking-[0.1em] text-brick">{day.isToday ? '今日' : day.shortDate}</p>
+                      <p class="mt-0.5 text-[10px] tracking-[0.1em] text-ink-soft">{day.isToday ? day.shortDate : `${day.weekday}曜`}</p>
+                      <span class="mx-auto mt-2 block h-10 w-10 text-harbor" set:html={iconFor(day.category)}></span>
+                      <p class="mt-2 text-sm font-bold text-ink">
+                        {day.tMax}°<span class="font-normal text-ink-soft"> / {day.tMin}°</span>
+                      </p>
+                      <p class="mt-1 text-[11px] text-ink-soft">{day.label}</p>
+                      <p class="mt-1 text-[11px] font-bold text-harbor">降水 {day.precipProb}%</p>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-6 grid gap-4 sm:grid-cols-3">
+                  <div class="rounded-2xl border border-ink/10 bg-white/75 p-5">
+                    <p class="text-[10px] font-bold tracking-[0.16em] text-brick">OUTFIT</p>
+                    <h3 id="weather-title" class="font-mincho mt-2 text-base font-semibold tracking-[0.04em]">服装・動き方</h3>
+                    <ul class="mt-3 grid gap-2 text-xs leading-6 text-ink-soft">
+                      {advice.outfit.map((line) => <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-harbor"></span><span>{line}</span></li>)}
+                    </ul>
+                  </div>
+                  {!compact && (
+                    <div class="rounded-2xl border border-ink/10 bg-white/75 p-5">
+                      <p class="text-[10px] font-bold tracking-[0.16em] text-brick">HOW TO WALK</p>
+                      <h3 class="font-mincho mt-2 text-base font-semibold tracking-[0.04em]">今日の過ごし方</h3>
+                      <ul class="mt-3 grid gap-2 text-xs leading-6 text-ink-soft">
+                        {advice.plan.map((line) => <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-harbor"></span><span>{line}</span></li>)}
+                      </ul>
+                    </div>
+                  )}
+                  <div class="rounded-2xl border border-ink/10 bg-white/75 p-5">
+                    <p class="text-[10px] font-bold tracking-[0.16em] text-brick">ITEMS</p>
+                    <h3 class="font-mincho mt-2 text-base font-semibold tracking-[0.04em]">持ち物チェック</h3>
+                    <ul class="mt-3 grid gap-2 text-xs leading-6 text-ink-soft">
+                      {advice.items.length > 0 ? (
+                        advice.items.map((line) => <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span>{line}</span></li>)
+                      ) : (
+                        <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span><span>特別な持ち物は不要です</span></li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+
+                {advice.risk && (
+                  <div class="mt-5 rounded-2xl border border-brick/35 bg-brick/10 p-5">
+                    <p class="text-[10px] font-bold tracking-[0.16em] text-brick">NOTICE</p>
+                    <p class="mt-2 text-sm leading-7 text-ink">{advice.risk}</p>
+                  </div>
+                )}
+
+                {compact && <a href="/weather" class="btn-secondary mt-6">７日間の天気と詳しい目安を見る</a>}
+              </div>
+            </div>
+            <p class="border-t border-ink/10 px-7 py-4 text-[11px] leading-6 text-ink-soft md:px-9">
+              表示地点：{weather.pointLabel}／更新 {weather.updatedAt}（Asia/Tokyo）。予報値は数値予測に基づく参考値で、坂の上と海側で体感が変わることがあります。最新の警報・注意報は公式の気象情報でご確認ください。
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div class="paper-card mt-12 p-8 text-center">
+          <p class="font-mincho text-xl font-semibold tracking-[0.06em]">現在、天候データを取得できません</p>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">
+            しばらくしてから再度ご確認ください。季節ごとの服装・持ち物の目安は<a href="/seasons" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">季節の楽しみ方</a>にまとめています。
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

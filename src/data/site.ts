@@ -1,6 +1,8 @@
 export interface NavigationItem {
   href: string;
   label: string;
+  /** デスクトップの横並びメニューで使う短い表記 */
+  short?: string;
 }
 
 export interface FoodSpot {
@@ -24,12 +26,16 @@ export interface NearbySpot {
 }
 
 export const navigation: NavigationItem[] = [
-  { href: '/', label: 'ホーム' },
-  { href: '/about', label: '八幡坂を知る' },
-  { href: '/access', label: '交通案内' },
-  { href: '/food', label: '周辺グルメ' },
-  { href: '/nearby', label: '周辺散策' },
-  { href: '/memory-card', label: '旅の記念カード' },
+  { href: '/', label: 'ホーム', short: 'ホーム' },
+  { href: '/about', label: '八幡坂を知る', short: '坂を知る' },
+  { href: '/history', label: '歴史と地形', short: '歴史' },
+  { href: '/seasons', label: '季節の楽しみ方', short: '季節' },
+  { href: '/weather', label: '天気予報', short: '天気' },
+  { href: '/access', label: '交通案内', short: '交通' },
+  { href: '/facilities', label: '施設・サービス', short: '施設' },
+  { href: '/food', label: '周辺グルメ', short: '食事' },
+  { href: '/nearby', label: '周辺散策', short: '散策' },
+  { href: '/memory-card', label: '旅の記念カード', short: '記念カード' },
 ];
 
 export const foodSpots: FoodSpot[] = [

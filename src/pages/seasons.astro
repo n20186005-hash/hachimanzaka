@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WeatherSection from '../components/WeatherSection.astro';
+import { attraction } from '../data/entity';
+import {
+  audiencePlans,
+  coursePlans,
+  environmentNotes,
+  monthlyNotes,
+  seasonalStrategies,
+} from '../data/seasons';
+---
+<BaseLayout
+  title="季節の楽しみ方"
+  description={`八幡坂（${attraction.shortNameEn}）を季節ごとに楽しむための戦略表。気候・服装・見どころ・注意点、月ごとの目安、気象・海・生きものの総合的な読み解きと、目的別・時間別のモデルコースを案内します。`}
+>
+  <PageHero
+    eyebrow="SEASONS & PLANS"
+    title="季節の楽しみ方"
+    lead="同じ坂でも、季節と時間帯で表情が変わります。いつ・どの服装で・どの順に歩くかを、四半期ごとの戦略とモデルコースにまとめました。"
+    image="/images/public-hall-winter.webp"
+    imageAlt="旧函館区公会堂 near 八幡坂（Hachimanzaka）｜雪の日の外観"
+    position="center 45%"
+  />
+
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading eyebrow="QUARTERLY STRATEGY" title="四半期ごとの游览策略" lead="気候・服装・見どころ・注意点・向いている時間帯を一覧にしました。旅程づくりの最初の判断材料としてご利用ください。" />
+      <div class="mt-12 hidden overflow-x-auto md:block">
+        <table class="w-full min-w-[900px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-ink/15">
+              <th class="w-[7rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">季節</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">気候の目安</th>
+              <th class="w-[12rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">服装</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">見どころ</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">注意点</th>
+              <th class="w-[14rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">向いている時間帯</th>
+            </tr>
+          </thead>
+          <tbody>
+            {seasonalStrategies.map((season) => (
+              <tr id={season.id} class="border-b border-ink/10 align-top">
+                <td class="px-4 py-6">
+                  <p class="font-mincho text-xl font-semibold tracking-[0.04em]">{season.quarter}</p>
+                  <p class="mt-1 text-[11px] tracking-[0.08em] text-ink-soft">{season.months}</p>
+                </td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink-soft">{season.climate}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink">{season.clothing}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink-soft">{season.highlights}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-brick">{season.cautions}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink-soft">{season.bestTime}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:hidden">
+        {seasonalStrategies.map((season) => (
+          <article class="paper-card p-7">
+            <p class="font-mincho text-2xl font-semibold tracking-[0.04em]">{season.quarter}</p>
+            <p class="mt-1 text-[11px] tracking-[0.08em] text-ink-soft">{season.months}</p>
+            <dl class="mt-5 grid gap-4">
+              {[
+                ['気候の目安', season.climate],
+                ['服装', season.clothing],
+                ['見どころ', season.highlights],
+                ['注意点', season.cautions],
+                ['向いている時間帯', season.bestTime],
+              ].map(([label, value]) => (
+                <div>
+                  <dt class="text-[10px] font-bold tracking-[0.16em] text-brick">{label}</dt>
+                  <dd class="mt-1.5 text-sm leading-7 text-ink-soft">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12">
+        <h2 class="font-mincho text-2xl font-semibold tracking-[0.05em]">月ごとの目安</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {monthlyNotes.map((month) => (
+            <li class="paper-card p-6">
+              <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{month.month}</p>
+              <p class="mt-2 text-sm leading-7 text-ink">{month.outlook}</p>
+              <p class="mt-3 border-l-2 border-harbor/35 pl-3 text-xs leading-6 text-ink-soft">{month.tip}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <WeatherSection compact />
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="ENVIRONMENTAL ANALYSIS"
+        title="気象・海・生きものを重ねて読む"
+        lead="当日の天気だけでなく、この場所の自然条件を立体的に把握しておくと、同じ滞在でも選べる行動が増えます。"
+      />
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {environmentNotes.map((note) => (
+          <article id={note.id} class="paper-card flex h-full flex-col p-8">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{note.eyebrow}</p>
+            <h2 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{note.title}</h2>
+            <dl class="mt-6 grid gap-5">
+              {note.points.map((point) => (
+                <div>
+                  <dt class="flex items-center gap-2 text-sm font-bold text-ink">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-harbor"></span>
+                    {point.label}
+                  </dt>
+                  <dd class="mt-2 pl-3.5 text-sm leading-7 text-ink-soft">{point.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="mt-6 border-t border-ink/10 pt-5 text-xs leading-6 text-harbor">{note.howToUse}</p>
+            <div class="mt-5 flex flex-wrap gap-3 pt-1">
+              {note.sources.map((source) => (
+                <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold tracking-[0.06em] text-harbor underline decoration-harbor/40 underline-offset-4 hover:text-ink">
+                  {source.name}
+                  <svg viewBox="0 0 20 20" class="ml-1 inline h-3.5 w-3.5" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-xs leading-6 text-ink-soft">
+        ※ 記載した傾向は公表されている統計・観測資料に基づく一般的な目安です。実際の天候・海況・生物の出現は年ごとに変わります。最新の値は上記機関の公表資料・観測データでご確認ください。詳しい参考資料は<a href="/credits" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">写真・情報の出典</a>にまとめています。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="FOR EVERY TRAVELER" title="目的・体力に合わせた3つのプラン" lead="同じ坂でも、同行者の構成によって快適な順路は変わります。出発前に、最も近いものをひとつ選んでください。" />
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {audiencePlans.map((plan) => (
+          <article id={plan.id} class="paper-card flex h-full flex-col p-8">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{plan.eyebrow}</p>
+            <h2 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{plan.title}</h2>
+            <p class="mt-3 text-sm leading-7 text-ink-soft">{plan.target}</p>
+            <p class="mt-3 text-xs font-bold tracking-[0.08em] text-harbor">{plan.duration}</p>
+            <ol class="mt-6 grid gap-4 border-t border-ink/10 pt-6">
+              {plan.route.map((step, index) => (
+                <li class="flex gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-paper">{index + 1}</span>
+                  <span>
+                    <strong class="block text-sm tracking-[0.04em]">{step.step}</strong>
+                    <span class="mt-1 block text-xs leading-6 text-ink-soft">{step.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ul class="mt-6 grid gap-2.5 border-t border-ink/10 pt-6">
+              {plan.tips.map((tip) => (
+                <li class="flex gap-2 text-xs leading-6 text-brick">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brick"></span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading eyebrow="MODEL COURSES" title="滞在時間から選ぶモデルコース" lead="与えられた時間から逆算した順路です。天気と体力に合わせて、どちらかを土台に組み替えてください。" />
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {coursePlans.map((course) => (
+          <article id={course.id} class="paper-card flex h-full flex-col p-8">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{course.eyebrow}</p>
+            <h2 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{course.title}</h2>
+            <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-bold tracking-[0.06em] text-harbor">
+              <span>{course.duration}</span>
+              <span>{course.level}</span>
+            </div>
+            <ol class="mt-7 grid gap-6">
+              {course.steps.map((step) => (
+                <li class="slope-rule md:pl-6">
+                  <p class="text-[11px] font-bold tracking-[0.16em] text-brick">{step.time}</p>
+                  <p class="font-mincho mt-1 text-lg font-semibold tracking-[0.04em]">{step.place}</p>
+                  <p class="mt-2 text-sm leading-7 text-ink-soft">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-7 border-t border-ink/10 pt-5 text-xs leading-6 text-ink-soft">{course.note}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/weather" class="btn-primary">
+          当日の天気と服装を確認する
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <a href="/facilities" class="btn-secondary">施設・サービスを確認する</a>
+        <a href="/access" class="btn-secondary">交通アクセスを見る</a>
+        <a href="/history" class="btn-secondary">歴史と地形を読む</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

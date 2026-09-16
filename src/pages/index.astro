@@ -7,6 +7,7 @@ import ReviewSummary from '../components/ReviewSummary.astro';
 import MapLocation from '../components/MapLocation.astro';
 import FaqSection from '../components/FaqSection.astro';
 import SourcesSection from '../components/SourcesSection.astro';
+import WeatherSection from '../components/WeatherSection.astro';
 import { foodSpots, nearbySpots } from '../data/site';
 import { attraction, faqs, sources } from '../data/entity';
 
@@ -89,6 +90,8 @@ const breadcrumbSchema = {
   </section>
 
   <ReviewSummary />
+
+  <WeatherSection compact />
 
   <section class="section-space overflow-hidden">
     <div class="container-site grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr] lg:gap-20">
@@ -182,6 +185,44 @@ const breadcrumbSchema = {
   </section>
 
   <MapLocation />
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="PLAN YOUR VISIT" title="もっと深く、計画する。" lead="訪れる前に背景を知っておくと、同じ坂でも見えてくるものが増えます。目的に合わせて次の中からどうぞ。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {[
+          {
+            href: '/history',
+            eyebrow: 'HISTORY &amp; GEOLOGY',
+            title: '歴史と地形を読む',
+            body: '陸繋砂州の地形、開港期の教会と洋館、坂の名の由来。背景を知ると風景の解像度が上がります。',
+          },
+          {
+            href: '/seasons',
+            eyebrow: 'SEASONS &amp; PLANS',
+            title: '季節と時間を選ぶ',
+            body: '四半期ごとの戦略表、気象・海・生きものの総合分析、目的別のモデルコースをまとめています。',
+          },
+          {
+            href: '/facilities',
+            eyebrow: 'FACILITIES',
+            title: '施設・サービスを知る',
+            body: 'トイレ・休憩・駐車・給油・充電などを、店名に偏らず種類で中立的に整理しました。',
+          },
+        ].map((card) => (
+          <a href={card.href} class="group paper-card flex h-full flex-col p-8 transition hover:-translate-y-1 hover:shadow-[0_2rem_4rem_rgba(24,52,61,.14)]">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick" set:html={card.eyebrow}></p>
+            <h2 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{card.title}</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{card.body}</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-[0.08em] text-harbor">
+              詳しく見る
+              <svg viewBox="0 0 20 20" class="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="section-space overflow-hidden">
     <div class="container-site grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">

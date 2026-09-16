@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import RouteStep from '../components/RouteStep.astro';
 import { googleMapsUrl } from '../data/site';
+import { gatewayPlans, transportModes, transportNotes } from '../data/transport';
 ---
 <BaseLayout
   title="交通案内"
@@ -95,6 +96,103 @@ import { googleMapsUrl } from '../data/site';
           </ol>
           <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-6 text-ink-soft">列車と市電の接続には余裕を持ち、帰路の最終列車時刻も先に確認しましょう。</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="TRANSPORT MATRIX" title="移動手段を比較する" lead="所要時間・乗り換え・向いている人を並べました。旅程の条件に合う手段をひとつ選んでください。" />
+      <div class="mt-12 hidden overflow-x-auto md:block">
+        <table class="w-full min-w-[820px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-ink/15">
+              <th class="w-[12rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">手段</th>
+              <th class="w-[14rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">所要の目安</th>
+              <th class="w-[12rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">乗り換え</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">向いている人</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            {transportModes.map((mode) => (
+              <tr class="border-b border-ink/10 align-top">
+                <td class="px-4 py-6 font-mincho text-lg font-semibold tracking-[0.04em]">{mode.method}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink">{mode.duration}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink-soft">{mode.transfers}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-ink-soft">{mode.forWhom}</td>
+                <td class="px-4 py-6 text-sm leading-7 text-brick">{mode.caution}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-8 grid gap-5 md:hidden">
+        {transportModes.map((mode) => (
+          <article class="paper-card p-6">
+            <h2 class="font-mincho text-xl font-semibold tracking-[0.04em]">{mode.method}</h2>
+            <dl class="mt-4 grid gap-3">
+              {[
+                ['所要の目安', mode.duration],
+                ['乗り換え', mode.transfers],
+                ['向いている人', mode.forWhom],
+                ['注意点', mode.caution],
+              ].map(([label, value]) => (
+                <div>
+                  <dt class="text-[10px] font-bold tracking-[0.16em] text-brick">{label}</dt>
+                  <dd class="mt-1.5 text-sm leading-7 text-ink-soft">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <ul class="mt-10 grid gap-3">
+        {transportNotes.map((note) => (
+          <li class="flex gap-3 text-xs leading-6 text-ink-soft">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-harbor"></span>
+            <span>{note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="DETAILED ROUTES" title="旅の起点別・詳しい攻略" lead="それぞれの起点から、どの手段をどう組み合わせるかを具体的にまとめました。所要は目安として扱ってください。" />
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {gatewayPlans.map((plan) => (
+          <article id={plan.id} class="paper-card flex h-full flex-col p-8">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">{plan.eyebrow}</p>
+            <h2 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{plan.gateway}</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">{plan.summary}</p>
+            <dl class="mt-6 grid gap-5 border-t border-ink/10 pt-6">
+              {plan.routes.map((route) => (
+                <div>
+                  <dt class="text-sm font-bold tracking-[0.04em] text-ink">{route.label}</dt>
+                  <dd class="mt-1.5 text-sm leading-7 text-ink-soft">{route.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul class="mt-6 grid gap-2.5 border-t border-ink/10 pt-6">
+              {plan.tips.map((tip) => (
+                <li class="flex gap-2 text-xs leading-6 text-brick">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brick"></span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/facilities" class="btn-primary">
+          駐車場・トイレ・休憩場所を確認する
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <a href="/weather" class="btn-secondary">当日の天気と服装を確認する</a>
+        <a href="/seasons" class="btn-secondary">季節ごとの計画を立てる</a>
       </div>
     </div>
   </section>

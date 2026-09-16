@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { facilityDisclaimer, facilityGroups } from '../data/facilities';
+import { attraction } from '../data/entity';
+
+const premises = [
+  { title: '坂そのものに設備はありません', body: '八幡坂は観光施設ではなく生活道路です。トイレ・休憩・駐車・売店は、すべて周辺エリアの公共・民間施設を利用します。' },
+  { title: '店名ではなく「種類」で案内します', body: '非営利の案内サイトとして、特定の店舗・施設を推薦しません。どの種類の施設がどこにあるかを中立にまとめています。' },
+  { title: '最終確認は現地表示で', body: '営業時間・料金・休業日・設備状況は季節や年次で変わります。訪問前に必ず最新情報をご確認ください。' },
+];
+---
+<BaseLayout
+  title="施設案内"
+  description={`八幡坂（${attraction.shortNameEn}）周辺のトイレ・休憩・駐車場・食事・宿泊・買い物・給油・充電・医療など、旅の前に知っておきたい施設の種類を中立的に案内します。`}
+>
+  <PageHero
+    eyebrow="FACILITIES & SERVICES"
+    title="施設・サービス案内"
+    lead="坂を歩く前に把握しておきたい設備を、種類ごとにまとめました。具体的な店名は紹介せず、エリアの傾向と使い方だけを中立的に案内します。"
+    image="/images/orthodox-church.webp"
+    imageAlt="函館ハリストス正教会 near 八幡坂（Hachimanzaka）｜雪景色の外観"
+    position="center 45%"
+  />
+
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading eyebrow="BEFORE YOU GO" title="使い方の前提" lead="このページの方針を最初に共有します。旅の計画づくりの下地としてご利用ください。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {premises.map((item, index) => (
+          <article class="paper-card p-7">
+            <p class="font-mincho text-xl text-harbor/50">0{index + 1}</p>
+            <h2 class="font-mincho mt-3 text-xl font-semibold leading-[1.5] tracking-[0.04em]">{item.title}</h2>
+            <p class="mt-3 text-sm leading-7 text-ink-soft">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {facilityGroups.map((group, index) => (
+    <section id={group.id} class:list={['section-space scroll-mt-24', index % 2 === 0 ? 'bg-snow/65' : 'bg-paper']} aria-labelledby={`${group.id}-title`}>
+      <div class="container-site">
+        <SectionHeading eyebrow={group.eyebrow} title={group.title} lead={group.lead} />
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          {group.items.map((item) => (
+            <article class="paper-card p-7">
+              <h3 id={`${group.id}-title`} class="font-mincho text-lg font-semibold leading-[1.6] tracking-[0.04em]">{item.type}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink-soft">{item.detail}</p>
+              {item.note && <p class="mt-3 border-l-2 border-harbor/35 pl-3 text-xs leading-6 text-brick">{item.note}</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section-space bg-cream">
+    <div class="container-site max-w-4xl">
+      <SectionHeading eyebrow="DISCLAIMER" title="掲載方針について" lead="中立性を保つための約束ごとです。内容の更新にあわせて見直しています。" />
+      <ul class="mt-10 grid gap-4">
+        {facilityDisclaimer.map((line) => (
+          <li class="paper-card flex gap-4 p-6">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-harbor"></span>
+            <p class="text-sm leading-7 text-ink-soft">{line}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/access" class="btn-primary">
+          交通案内（空港・鉄道・市電・タクシー）
+          <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <a href="/food" class="btn-secondary">周辺グルメの傾向を見る</a>
+        <a href="/weather" class="btn-secondary">天気と服装の目安</a>
+        <a href="/nearby" class="btn-secondary">周辺スポット</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -2,7 +2,20 @@ import type { APIRoute } from 'astro';
 
 export const prerender = true;
 
-const paths = ['/', '/about', '/access', '/food', '/nearby', '/memory-card', '/credits', '/privacy'];
+const paths = [
+  '/',
+  '/about',
+  '/history',
+  '/seasons',
+  '/weather',
+  '/access',
+  '/facilities',
+  '/food',
+  '/nearby',
+  '/memory-card',
+  '/credits',
+  '/privacy',
+];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://hachimanzaka.com');

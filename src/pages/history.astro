@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import { attraction, sources } from '../data/entity';
+import { folkloreNote, historyTimeline, responsibilities, scienceTopics } from '../data/history';
+
+const historySources = sources.filter((source) => !source.name.includes('Google マップ'));
+---
+<BaseLayout
+  title="歴史と地形"
+  description={`八幡坂（${attraction.shortNameEn}）と函館・元町の歴史を地形から読み解きます。陸繋砂州と火山地形、開港期の教会・洋館、坂の名の由来、自然観察と訪問者の責任までを解説します。`}
+>
+  <PageHero
+    eyebrow="HISTORY & GEOLOGY"
+    title="歴史と地形"
+    lead="一本の坂の背後には、火山と海の地形学、開港都市の都市史、そして暮らしの時間があります。風景を読み解く手がかりをまとめました。"
+    image="/images/public-hall-winter.webp"
+    imageAlt="旧函館区公会堂 near 八幡坂（Hachimanzaka）｜雪の日の外観"
+    position="center 45%"
+  />
+
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading eyebrow="TIMELINE" title="時代をたどる" lead="地形の形成から現代まで、この場所に関わる出来事を時系列で整理しました。" />
+      <ol class="mt-12 grid gap-8">
+        {historyTimeline.map((event, index) => (
+          <li class="paper-card grid gap-4 p-7 md:grid-cols-[11rem_1fr] md:gap-8 md:p-8">
+            <div>
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-paper">{index + 1}</span>
+              <p class="mt-3 text-[11px] font-bold tracking-[0.14em] text-brick">{event.year}</p>
+            </div>
+            <div>
+              <h2 class="font-mincho text-2xl font-semibold leading-[1.5] tracking-[0.04em]">{event.title}</h2>
+              <p class="mt-4 text-sm leading-8 text-ink-soft">{event.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 rounded-2xl border border-harbor/25 bg-white/70 p-6 text-sm leading-7 text-ink-soft">{folkloreNote}</p>
+    </div>
+  </section>
+
+  {scienceTopics.map((topic, index) => (
+    <section id={topic.id} class:list={['section-space scroll-mt-24', index % 2 === 0 ? 'bg-snow/65' : 'bg-paper']} aria-labelledby={`${topic.id}-title`}>
+      <div class="container-site">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+          <div>
+            <p class="text-[10px] font-bold tracking-[0.2em] text-brick">{topic.eyebrow}</p>
+            <h2 id={`${topic.id}-title`} class="font-mincho mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.4] tracking-[0.04em]">{topic.title}</h2>
+            <p class="mt-5 text-sm leading-8 text-ink-soft">{topic.lead}</p>
+          </div>
+          <dl class="grid gap-6 sm:grid-cols-2">
+            {topic.points.map((point) => (
+              <div class="paper-card p-7">
+                <dt class="font-mincho text-lg font-semibold leading-[1.6] tracking-[0.04em]">{point.term}</dt>
+                <dd class="mt-3 text-sm leading-7 text-ink-soft">{point.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section id="responsibility" class="section-space bg-ink scroll-mt-24" aria-labelledby="responsibility-title">
+    <div class="container-site">
+      <p class="text-[10px] font-bold tracking-[0.2em] text-gold">VISITOR RESPONSIBILITY</p>
+      <h2 id="responsibility-title" class="font-mincho mt-4 max-w-3xl text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.4] tracking-[0.04em] text-paper">訪問者の責任</h2>
+      <p class="mt-5 max-w-3xl text-sm leading-8 text-paper/75">
+        この場所は観光地であると同時に生活の場であり、公共の道路でもあります。風景を楽しむ権利は、そこに暮らす人の日常と安全を守る責任と同じ重さで成り立っています。
+      </p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {responsibilities.map((item) => (
+          <article class="rounded-3xl border border-paper/15 bg-paper/5 p-7">
+            <p class="font-mincho text-xl font-semibold leading-[1.5] tracking-[0.04em] text-paper">{item.title}</p>
+            <p class="mt-3 text-sm leading-7 text-paper/75">{item.body}</p>
+            {item.reason && <p class="mt-4 border-t border-paper/15 pt-4 text-xs leading-6 text-gold/90">{item.reason}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SourcesSection
+    items={historySources}
+    title="この記事の参考資料"
+    lead="歴史・地形・自然環境の記述は以下の公的情報をもとにしています。最新の解釈・公開状況は各機関の案内をご確認ください。"
+  />
+
+  <section class="section-space bg-cream">
+    <div class="container-site flex flex-wrap gap-3">
+      <a href="/seasons" class="btn-primary">
+        季節ごとの歩き方を見る
+        <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+      <a href="/about" class="btn-secondary">八幡坂の基本情報へ戻る</a>
+      <a href="/nearby" class="btn-secondary">周辺の建築・スポット</a>
+      <a href="/weather" class="btn-secondary">天気と服装の目安</a>
+    </div>
+  </section>
+</BaseLayout>
