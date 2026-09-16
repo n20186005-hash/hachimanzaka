@@ -1,46 +1,79 @@
 ---
 import '../styles/global.css';
 import { navigation } from '../data/site';
+import { attraction, mapsLinks } from '../data/entity';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
   noindex?: boolean;
+  /** FAQPage や BreadcrumbList など、ページ固有の構造化データを追加する */
+  extraSchemas?: Record<string, unknown>[];
 }
 
 const {
   title,
   description,
-  image = '/images/hachimanzaka-summer.webp',
+  image = attraction.image,
   noindex = false,
+  extraSchemas = [],
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const canonical = Astro.site ? new URL(pathname, Astro.site) : Astro.url;
-const fullTitle = title === '八幡坂' ? '八幡坂｜港へほどける、函館の坂' : `${title}｜八幡坂`;
+const fullTitle =
+  title === attraction.fullNameJa
+    ? `${attraction.fullNameJa}（${attraction.shortNameEn}）｜${attraction.regionJa}${attraction.cityJa}・元町の観光ガイドと行き方`
+    : `${title}｜${attraction.fullNameJa}（${attraction.cityJa}・${attraction.shortNameEn}）`;
 const ogImage = Astro.site ? new URL(image, Astro.site) : new URL(image, Astro.url);
+const ogImageAlt = image === attraction.image ? attraction.imageAlt : `${attraction.fullNameJa}｜${attraction.cityJa}の観光ガイド`;
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 
-const jsonLd = {
+const absoluteImageList = attraction.images.map((src) => new URL(src, attraction.siteUrl).href);
+
+/** JSON-LD 1：景点エンティティの定義（評価・レビューは掲載ポリシー上 JSON-LD に入れない） */
+const entitySchema = {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
-  name: '八幡坂',
-  alternateName: 'Hachimanzaka',
-  description: '函館山の麓・元町から函館港へまっすぐ延びる坂道。港と街並みを一望できる函館を代表する景観スポット。',
+  '@id': `${attraction.siteUrl}/#attraction`,
+  name: attraction.fullNameJa,
+  alternateName: [
+    attraction.shortNameEn,
+    `${attraction.cityJa}${attraction.fullNameJa}`,
+    attraction.fullNameEn,
+    `${attraction.cityEn} ${attraction.fullNameEn}`,
+  ],
+  description: `Comprehensive visitor guide to ${attraction.fullNameJa}（${attraction.shortNameEn}）in ${attraction.cityJa}, ${attraction.regionJa}, ${attraction.countryJa}.`,
+  url: attraction.siteUrl,
+  image: absoluteImageList,
+  isAccessibleForFree: true,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: '函館市',
-    addressRegion: '北海道',
-    streetAddress: '末広町',
-    addressCountry: 'JP',
+    streetAddress: `${attraction.cityJa}${attraction.streetAddressJa}`,
+    addressLocality: attraction.cityJa,
+    addressRegion: attraction.regionJa,
+    postalCode: attraction.postalCode,
+    addressCountry: attraction.countryCode,
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 41.7639012,
-    longitude: 140.7118043,
+    latitude: attraction.latitude,
+    longitude: attraction.longitude,
   },
-  isAccessibleForFree: true,
+  containedInPlace: {
+    '@type': 'City',
+    name: attraction.cityJa,
+    alternateName: attraction.cityEn,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: attraction.regionJa,
+      alternateName: attraction.regionEn,
+      containedInPlace: { '@type': 'Country', name: attraction.countryJa, alternateName: attraction.countryEn },
+    },
+  },
+  hasMap: mapsLinks.place,
+  sameAs: [mapsLinks.place, mapsLinks.share, attraction.govtTourismUrl, attraction.spotPageUrl],
 };
 ---
 <!doctype html>
@@ -57,12 +90,27 @@ const jsonLd = {
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={`${attraction.fullNameJa}｜${attraction.cityJa}・${attraction.shortNameEn}`} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content={attraction.fullNameJa} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content={attraction.fullNameJa} />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    {[entitySchema, ...extraSchemas].map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
     <script is:inline>
@@ -168,6 +216,15 @@ const jsonLd = {
       </div>
     </footer>
 
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            /* PWA 非対応環境では静かに失敗させる */
+          });
+        });
+      }
+    </script>
     <script>
       const button = document.querySelector<HTMLButtonElement>('#menu-button');
       const menu = document.querySelector<HTMLElement>('#mobile-menu');

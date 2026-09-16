@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#18343d" />
+    <meta name="robots" content="noindex" />
+    <title>オフライン｜八幡坂</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #fffdf7 0%, #edf3f2 100%);
+        color: #18343d;
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", system-ui, sans-serif;
+        line-height: 1.9;
+      }
+      main { width: min(560px, calc(100% - 2.5rem)); padding: 3rem 0; text-align: center; }
+      h1 { font-size: 1.75rem; letter-spacing: 0.08em; margin: 1.5rem 0 1rem; }
+      p { margin: 0; color: #31515a; font-size: 0.95rem; }
+      ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+      a {
+        display: block;
+        padding: 0.9rem 1.25rem;
+        border: 1px solid rgb(24 52 61 / 0.18);
+        border-radius: 999px;
+        background: #fffdf7;
+        color: #18343d;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      small { display: block; margin-top: 2.5rem; color: #527f88; letter-spacing: 0.08em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 48 48" width="72" height="72" role="img" aria-label="オフライン">
+        <circle cx="24" cy="24" r="23" fill="#18343d" />
+        <path d="M12 28c3-7 6-10 12-10s9 3 12 10" fill="none" stroke="#fffdf7" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="24" cy="34" r="2.2" fill="#c3a067" />
+      </svg>
+      <h1>現在オフラインです</h1>
+      <p>接続を復旧すると、以前に開いた八幡坂のページを再読み込みできます。以下はキャッシュ済みのページです。</p>
+      <ul>
+        <li><a href="/">ホームへ戻る</a></li>
+        <li><a href="/access">交通案内を見る</a></li>
+        <li><a href="/memory-card">旅の記念カードを作る</a></li>
+      </ul>
+      <small>八幡坂（Hachimanzaka）｜北海道函館市・元町</small>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { attraction, mapsLinks } from '../data/entity';
+
+const {
+  cityJa,
+  cityEn,
+  regionJa,
+  regionEn,
+  countryJa,
+  countryEn,
+  postalCode,
+  streetAddressJa,
+  streetAddressEn,
+  plusCode,
+  latitude,
+  longitude,
+  nearestStation,
+  govtTourismName,
+  govtTourismUrl,
+} = attraction;
+
+const info = [
+  ['住所', `${regionJa}${cityJa}${streetAddressJa}（〒${postalCode}）`],
+  ['Google マップ表記', `${streetAddressEn}, ${cityEn}, ${regionEn} ${postalCode}`],
+  ['Plus コード', plusCode],
+  ['座標', `${latitude.toFixed(6)}° N, ${longitude.toFixed(6)}° E`],
+  ['最寄り', nearestStation],
+];
+---
+
+<section id="location" class="section-space bg-snow/65 scroll-mt-24" aria-label="八幡坂の位置と地図">
+  <div class="container-site">
+    <SectionHeading
+      eyebrow="LOCATION & MAP"
+      title="八幡坂の位置と地図（北海道函館市）"
+      lead={`Google マップの埋め込み地図と所在地情報を掲載しています。詳細な交通ルートは「交通案内」ページにまとめています。`}
+    />
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-start lg:gap-14">
+      <div class="overflow-hidden rounded-[2rem] border border-ink/10 bg-paper shadow-[0_2rem_5rem_rgba(24,52,61,.12)]">
+        <iframe
+          src={mapsLinks.embed}
+          title={`八幡坂（${cityEn}）の位置を示す Google マップの埋め込み地図`}
+          width="100%"
+          height="450"
+          style="border:0;"
+          loading="lazy"
+          allowfullscreen=""
+          referrerpolicy="strict-origin-when-cross-origin"
+          class="min-h-[380px] w-full"
+        ></iframe>
+      </div>
+      <div>
+        <h3 id="location-title" class="font-mincho text-2xl font-semibold tracking-[0.06em]">所在地データ</h3>
+        <dl class="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+          {info.map(([label, value]) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
+              <dt class="text-[10px] font-bold tracking-[0.18em] text-brick sm:text-xs">{label}</dt>
+              <dd class="text-sm leading-7 text-ink-soft">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-6 text-sm leading-7 text-ink-soft">
+          {countryJa}の{cityJa}{' '}
+          <a href="/access" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">交通案内</a>
+          ページでは、市電・JR・空港・車からの行き方を詳しく案内しています。
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={mapsLinks.share} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Google マップで位置を開く
+            <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </a>
+          <a href={mapsLinks.place} target="_blank" rel="noopener noreferrer" class="btn-secondary">Google マップの場所詳細</a>
+        </div>
+        <p class="mt-6 border-t border-ink/10 pt-5 text-xs leading-6 text-ink-soft">
+          地図データは Google マップの埋め込み機能を利用しています。公式の観光情報・規制は
+          <a href={govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">{govtTourismName}</a>
+          をご確認ください（{countryEn} / {regionEn} 公式観光ポータル）。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

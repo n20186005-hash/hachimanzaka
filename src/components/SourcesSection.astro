@@ -1,0 +1,46 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { sources as defaultSources } from '../data/entity';
+
+interface Props {
+  items?: typeof defaultSources;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  items = defaultSources,
+  eyebrow = 'SOURCES',
+  title = '資料来源（出典）',
+  lead = '評価、所在地、交通、撮影マナーは以下の一次情報源を確認して作成しています。最新情報は各出典サイトをご確認ください。',
+} = Astro.props;
+---
+
+<section id="sources" class="section-space bg-snow/70 scroll-mt-24" aria-label="資料来源（出典）">
+  <div class="container-site">
+    <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
+    <ul class="mt-10 grid gap-4">
+      {items.map((item, index) => (
+        <li>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group grid gap-4 rounded-2xl border border-ink/10 bg-paper p-6 transition hover:-translate-y-0.5 hover:border-harbor/35 hover:shadow-lg md:grid-cols-[3rem_1fr_auto] md:items-center"
+          >
+            <span class="font-mincho text-2xl text-harbor/45">0{index + 1}</span>
+            <span>
+              <strong class="block font-mincho text-lg tracking-[0.04em]">{item.name}</strong>
+              <small class="mt-2 block text-xs leading-6 text-ink-soft">{item.detail}</small>
+            </span>
+            <svg viewBox="0 0 20 20" class="h-5 w-5 text-harbor transition group-hover:translate-x-1" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-xs leading-6 text-ink-soft">
+      Google マップの評価・レビューは引用元の表示と同期時期（2026 年 9 月）を明記して掲載しています。著作権は各投稿者および Google マップに帰属します。
+    </p>
+  </div>
+</section>

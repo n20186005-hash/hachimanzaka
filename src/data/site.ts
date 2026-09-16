@@ -88,7 +88,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '歴史的建造物',
     description: '白壁と緑の屋根が印象的な元町の象徴。鐘の音から「ガンガン寺」の愛称でも親しまれています。',
     image: '/images/orthodox-church.webp',
-    imageAlt: '雪に包まれた函館ハリストス正教会',
+    imageAlt: '函館ハリストス正教会 near 八幡坂（Hachimanzaka）｜雪景色の外観',
   },
   {
     name: '旧函館区公会堂',
@@ -96,7 +96,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '重要文化財',
     description: '1910年築。ブルーグレーと黄色の華やかな外観、港を望むバルコニーが元町散歩のハイライトです。',
     image: '/images/public-hall-winter.webp',
-    imageAlt: '雪の日の旧函館区公会堂',
+    imageAlt: '旧函館区公会堂 near 八幡坂（Hachimanzaka）｜雪の日の外観',
   },
   {
     name: '金森赤レンガ倉庫',
@@ -104,7 +104,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '港町・買い物',
     description: '明治期の倉庫群を活用したベイエリア。買い物、食事、運河沿いの夕景をまとめて楽しめます。',
     image: '/images/kanemori-winter.webp',
-    imageAlt: '冬の金森赤レンガ倉庫と函館山',
+    imageAlt: '金森赤レンガ倉庫 near 八幡坂（Hachimanzaka）｜冬の倉庫群と函館山',
   },
   {
     name: '元町公園',
@@ -112,7 +112,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '公園・眺望',
     description: '港を見下ろす高台の公園。旧北海道庁函館支庁庁舎など、開港都市の記憶が残ります。',
     image: '/images/hachimanzaka-summer.webp',
-    imageAlt: '夏の八幡坂から望む函館港',
+    imageAlt: '元町公園から望む函館港｜八幡坂（Hachimanzaka）周辺の夏景色',
   },
   {
     name: 'カトリック元町教会',
@@ -120,7 +120,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '教会建築',
     description: '大三坂沿いに立つゴシック風の教会。正教会とあわせて歩くと、元町の多文化的な景観が見えてきます。',
     image: '/images/orthodox-church.webp',
-    imageAlt: '元町の教会群を象徴する冬景色',
+    imageAlt: 'カトリック元町教会 near 八幡坂（Hachimanzaka）｜元町の教会群の冬景色',
   },
   {
     name: '函館山ロープウェイ山麓駅',
@@ -128,7 +128,7 @@ export const nearbySpots: NearbySpot[] = [
     category: '夜景・展望',
     description: '坂と教会を巡った後、そのまま函館山の夜景へつなげられる定番ルートの起点です。',
     image: '/images/hachimanzaka-night.webp',
-    imageAlt: '冬のイルミネーションに彩られた八幡坂',
+    imageAlt: '冬のイルミネーションに彩られた八幡坂（Hachimanzaka）｜函館山ロープウェイ山麓駅方面',
   },
 ];
 

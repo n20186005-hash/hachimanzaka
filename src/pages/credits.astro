@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import { googleRating } from '../data/entity';
 
 const photos = [
   {
@@ -75,25 +77,11 @@ const photos = [
     </div>
   </section>
 
-  <section class="section-space bg-cream">
-    <div class="container-site max-w-5xl">
-      <SectionHeading eyebrow="INFORMATION SOURCES" title="主な確認先" lead="営業時間、交通、イベント、入館条件は変更されるため、現地訪問時は各公式サイトの最新情報を優先してください。" />
-      <div class="mt-10 grid gap-4">
-        {[
-          ['函館市公式観光サイト「はこぶら」｜八幡坂', '坂名の由来、眺望、所在地、市電末広町から徒歩約1分、冬季ロードヒーティング、撮影マナー', 'https://www.hakobura.jp/spots/478'],
-          ['函館市｜八幡坂で写真撮影をされる皆様へ', '八幡坂が歩行者天国ではないこと、車道撮影への安全注意', 'https://www.city.hakodate.hokkaido.jp/docs/2024052800031/'],
-          ['函館市公式観光サイト「はこぶら」｜元町・教会・洋館・ベイエリア各スポット', '周辺スポットの沿革、所在地、観光区分', 'https://www.hakobura.jp/'],
-          ['各飲食店の公式案内', '所在地、代表メニュー、営業案内の確認', 'https://www.hakobura.jp/eat/'],
-        ].map(([name, detail, url], index) => (
-          <a href={url} target="_blank" rel="noreferrer" class="group grid gap-4 rounded-2xl border border-ink/10 bg-paper p-6 transition hover:-translate-y-0.5 hover:border-harbor/35 hover:shadow-lg md:grid-cols-[3rem_1fr_auto] md:items-center">
-            <span class="font-mincho text-2xl text-harbor/45">0{index + 1}</span>
-            <span><strong class="block font-mincho text-lg tracking-[0.04em]">{name}</strong><small class="mt-2 block text-xs leading-6 text-ink-soft">{detail}</small></span>
-            <svg viewBox="0 0 20 20" class="h-5 w-5 text-harbor transition group-hover:translate-x-1" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <SourcesSection
+    eyebrow="INFORMATION SOURCES"
+    title="主な確認先"
+    lead="営業時間、交通、イベント、入館条件、Google マップの評価は更新されます。現地訪問時は各公式サイト・出典の最新情報を優先してください。"
+  />
 
   <section class="section-space">
     <div class="container-site max-w-4xl">
@@ -102,6 +90,7 @@ const photos = [
         <p>本サイトは、初めて八幡坂を訪れる人が安全に歩き、元町・ベイエリアへ旅を広げるための独立した案内サイトです。施設の順位付けや予約仲介を目的としていません。</p>
         <p>徒歩時間は地図上の位置と一般的な散策速度をもとにした目安です。坂、積雪、信号、混雑、施設への立ち寄り時間は含まれない場合があります。</p>
         <p>記念カード機能はブラウザ内でのみ画像処理を行います。詳しくは<a href="/privacy" class="font-bold underline decoration-harbor/50 underline-offset-4">プライバシー</a>をご覧ください。</p>
+        <p><strong>評価・レビューの引用について：</strong>トップページに表示している総合評価（{googleRating.rating} / {googleRating.maxRating}）とレビュー件数（{googleRating.reviewCountText} 件）は、{googleRating.sourceName}を引用したものです（同期時期：{googleRating.syncedAt}）。{googleRating.sourceNote} {googleRating.note}</p>
       </div>
     </div>
   </section>

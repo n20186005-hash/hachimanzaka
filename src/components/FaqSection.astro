@@ -1,0 +1,28 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { faqs } from '../data/entity';
+
+interface Props {
+  /** FAQPage 構造化データと同じ内容を表示する */
+  items?: typeof faqs;
+}
+
+const { items = faqs } = Astro.props;
+---
+
+<section id="faq" class="section-space scroll-mt-24" aria-labelledby="faq-title">
+  <div class="container-site max-w-4xl">
+    <SectionHeading eyebrow="FAQ" title="八幡坂についてのよくある質問" />
+    <div class="mt-9 divide-y divide-ink/10 border-y border-ink/10">
+      {items.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-mincho text-lg font-semibold tracking-[0.04em]">
+            {item.question}
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/15 transition group-open:rotate-45">＋</span>
+          </summary>
+          <p class="max-w-3xl pt-4 text-sm leading-8 text-ink-soft">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

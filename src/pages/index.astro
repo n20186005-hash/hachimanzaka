@@ -2,21 +2,56 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PlaceCard from '../components/PlaceCard.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ReviewSummary from '../components/ReviewSummary.astro';
+import MapLocation from '../components/MapLocation.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 import { foodSpots, nearbySpots } from '../data/site';
+import { attraction, faqs, sources } from '../data/entity';
+
+/** JSON-LD：FAQPage（ページに表示している FAQ と同一内容） */
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+/** JSON-LD：BreadcrumbList（画面に表示しているパンくずと同一内容） */
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: attraction.breadcrumb.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.name,
+    item: new URL(crumb.href, attraction.siteUrl).href,
+  })),
+};
+
 ---
 <BaseLayout
   title="八幡坂"
-  description="函館・元町の八幡坂を歩くための観光ガイド。見どころ、写真マナー、詳しい交通、周辺グルメ、近隣スポット、端末内だけで作れる旅の記念カードを案内します。"
+  description="八幡坂（Hachimanzaka）は北海道函館市元町から函館港へ下る坂道。Google マップの評価4.4（レビュー3,833件）、所在地と地図、行き方、見どころ、撮影マナー、旧函館区公会堂と函館ハリストス正教会などの周辺スポットを案内します。"
+  image={attraction.image}
+  extraSchemas={[faqSchema, breadcrumbSchema]}
 >
   <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
-    <img src="/images/hachimanzaka-summer.webp" alt="八幡坂から函館港へ続くまっすぐな眺め" width="2400" height="1595" class="absolute inset-0 h-full w-full object-cover object-center" fetchpriority="high" />
+    <img src={attraction.image} alt={attraction.imageAlt} width="2400" height="1595" class="absolute inset-0 h-full w-full object-cover object-center" fetchpriority="high" />
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,34,40,.74)_0%,rgba(12,34,40,.25)_56%,rgba(12,34,40,.08)_100%)]"></div>
     <div class="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-ink/75 to-transparent"></div>
     <div class="container-site relative z-10 flex min-h-[100svh] items-end pb-16 pt-32 md:pb-20">
       <div class="grid w-full items-end gap-10 md:grid-cols-[1fr_auto]">
         <div class="max-w-4xl">
           <p class="text-xs font-bold tracking-[0.3em] text-paper/75">HACHIMANZAKA · HAKODATE</p>
-          <h1 class="font-mincho mt-6 text-[clamp(3.3rem,10vw,8rem)] font-semibold leading-[1.02] tracking-[0.12em] [text-shadow:0_4px_32px_rgba(0,0,0,.28)]">八幡坂</h1>
+          <h1 class="font-mincho mt-6 text-[clamp(3.3rem,10vw,8rem)] font-semibold leading-[1.02] tracking-[0.12em] [text-shadow:0_4px_32px_rgba(0,0,0,.28)]">
+            八幡坂
+            <span class="mt-4 block text-[clamp(0.95rem,2.4vw,1.75rem)] font-normal tracking-[0.2em] text-paper/85 [text-shadow:none]">（{attraction.shortNameEn}）｜{attraction.regionJa}{attraction.cityJa}・元町</span>
+          </h1>
           <p class="font-mincho mt-6 text-lg leading-9 tracking-[0.14em] text-paper/90 md:text-2xl">港へほどける、函館の坂。</p>
           <p class="mt-6 max-w-xl text-sm leading-8 text-paper/75 md:text-base">石畳のような坂道の先に、函館港と旧青函連絡船「摩周丸」。元町の歴史を感じながら、海へ向かって歩く時間を案内します。</p>
           <div class="mt-9 flex flex-wrap gap-3">
@@ -30,6 +65,7 @@ import { foodSpots, nearbySpots } from '../data/site';
         <div class="hidden text-right md:block">
           <p class="text-[10px] tracking-[0.24em] text-paper/55">41.7639° N</p>
           <p class="mt-1 text-[10px] tracking-[0.24em] text-paper/55">140.7118° E</p>
+          <p class="mt-1 text-[10px] tracking-[0.24em] text-paper/45">{attraction.plusCode}</p>
           <div class="ml-auto mt-4 h-20 w-px bg-gradient-to-b from-paper/60 to-transparent"></div>
         </div>
       </div>
@@ -39,7 +75,7 @@ import { foodSpots, nearbySpots } from '../data/site';
   <section class="border-b border-ink/10 bg-paper">
     <div class="container-site grid divide-y divide-ink/10 md:grid-cols-4 md:divide-x md:divide-y-0">
       {[
-        ['所在地', '北海道函館市末広町'],
+        ['所在地', `${attraction.regionJa}${attraction.cityJa}${attraction.streetAddressJa}（〒${attraction.postalCode}）`],
         ['最寄り', '市電「末広町」徒歩約1分'],
         ['見学', '公道・散策自由'],
         ['おすすめ', '朝／夕暮れ／冬の灯り'],
@@ -52,20 +88,27 @@ import { foodSpots, nearbySpots } from '../data/site';
     </div>
   </section>
 
+  <ReviewSummary />
+
   <section class="section-space overflow-hidden">
     <div class="container-site grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr] lg:gap-20">
       <div class="slope-rule">
-        <SectionHeading eyebrow="THE VIEW" title="坂の先に、海がある。" lead="八幡坂の魅力は、見晴らしの良さだけではありません。坂の上の教会群、整った街路樹、港に浮かぶ船が一つの軸線に重なり、函館が歩んだ時間を一枚の風景にします。" />
+        <Breadcrumb />
+        <div class="mt-6">
+          <SectionHeading eyebrow="ABOUT THE SLOPE" title={`${attraction.fullNameJa}（${attraction.shortNameEn}）の見どころ｜坂の先に、海がある。`} lead="八幡坂の魅力は、見晴らしの良さだけではありません。坂の上の教会群、整った街路樹、港に浮かぶ船が一つの軸線に重なり、函館が歩んだ時間を一枚の風景にします。" />
+        </div>
         <div class="prose-jp mt-8 text-sm leading-8 text-ink-soft">
+          <p><strong>{attraction.fullNameJa}（{attraction.fullNameEn}）</strong>は、{attraction.regionJa}{attraction.cityJa}元町（〒{attraction.postalCode}）から函館港へ向かってまっすぐ下る坂道です。一般的には{attraction.shortNameJa}（{attraction.shortNameEn}）の名で呼ばれ、{attraction.cityEn}を代表する観光名所として知られています。{attraction.siteUrl} は、この坂とその周辺を歩くための独立した観光ガイドです。</p>
           <p>坂名は、かつて坂の上にあった函館八幡宮に由来します。現在は函館西高等学校の前あたりから港を見下ろす構図がよく知られ、季節や時刻でまったく異なる表情を見せます。</p>
           <p>ここは生活道路です。写真は歩道から、車や住民の通行を妨げない範囲で。静かな街にお邪魔する気持ちで歩くと、景色も旅の記憶もいっそう穏やかになります。</p>
+          <p>{attraction.fullNameJa}を訪ねたら、徒歩圏にある<strong>{attraction.nearbyLandmark1Ja}</strong>や<strong>{attraction.nearbyLandmark2Ja}</strong>など、元町の歴史的な建造物にも足をのばしてみてください。</p>
         </div>
         <a href="/about" class="btn-secondary mt-8">八幡坂の物語を読む</a>
       </div>
       <div class="relative">
         <div class="absolute -left-5 -top-5 h-28 w-28 rounded-full border border-gold/50"></div>
         <div class="relative overflow-hidden rounded-[2rem] shadow-[0_2rem_5rem_rgba(24,52,61,.18)]">
-          <img src="/images/hachimanzaka-night.webp" alt="イルミネーションが灯る冬の八幡坂" width="2400" height="1600" loading="lazy" class="aspect-[4/5] h-full w-full object-cover md:aspect-[5/4]" />
+          <img src="/images/hachimanzaka-night.webp" alt={`${attraction.fullNameJa}（${attraction.shortNameEn}）の冬のイルミネーション｜${attraction.regionJa}${attraction.cityJa}`} width="2400" height="1600" loading="lazy" class="aspect-[4/5] h-full w-full object-cover md:aspect-[5/4]" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent"></div>
           <div class="absolute bottom-0 left-0 p-7 text-paper md:p-10">
             <p class="text-[10px] font-bold tracking-[0.22em] text-paper/70">WINTER LIGHT</p>
@@ -125,7 +168,7 @@ import { foodSpots, nearbySpots } from '../data/site';
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-3xl">
           <p class="text-xs font-bold tracking-[0.24em] text-sea">AROUND THE SLOPE</p>
-          <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.06em] md:text-5xl">坂を起点に、元町と港へ。</h2>
+          <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.06em] md:text-5xl">{attraction.fullNameJa}を起点に、元町と港へ。</h2>
           <p class="mt-5 text-sm leading-8 text-paper/70 md:text-base">教会、洋館、赤レンガ倉庫、函館山。八幡坂だけで終わらせず、徒歩圏の景観を一本の散歩道として楽しめます。</p>
         </div>
         <a href="/nearby" class="btn-secondary !border-paper/30 !bg-paper/5 !text-paper hover:!bg-paper/10">散策コースを見る</a>
@@ -137,6 +180,8 @@ import { foodSpots, nearbySpots } from '../data/site';
       </div>
     </div>
   </section>
+
+  <MapLocation />
 
   <section class="section-space overflow-hidden">
     <div class="container-site grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
@@ -181,4 +226,8 @@ import { foodSpots, nearbySpots } from '../data/site';
       <a href="/about#manners" class="btn-secondary !border-paper/40 !bg-transparent !text-paper hover:!bg-paper/10">撮影マナー</a>
     </div>
   </section>
+
+  <FaqSection items={faqs} />
+
+  <SourcesSection items={sources} lead="評価、所在地、交通、撮影マナーは以下の一次情報源を確認して作成しています。Google マップの評価は同期時期と出典を明記して掲載し、最新値は出典リンク先でご確認いただけます。" />
 </BaseLayout>

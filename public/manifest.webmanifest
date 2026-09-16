@@ -1,0 +1,42 @@
+{
+  "id": "/",
+  "name": "八幡坂（Hachimanzaka）｜北海道函館市・元町の観光ガイド",
+  "short_name": "八幡坂",
+  "description": "北海道函館市元町から函館港へ下る八幡坂（Hachimanzaka）の観光ガイド。評価と地図、交通、見どころ、撮影マナー、周辺スポットを案内します。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffdf7",
+  "theme_color": "#18343d",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "交通案内",
+      "short_name": "交通",
+      "url": "/access",
+      "description": "市電・JR函館駅・空港・車からの行き方"
+    },
+    {
+      "name": "旅の記念カード",
+      "short_name": "記念カード",
+      "url": "/memory-card",
+      "description": "写真から旅の記念カードを作る"
+    },
+    {
+      "name": "写真・情報出典",
+      "short_name": "出典",
+      "url": "/credits",
+      "description": "写真ライセンスと情報の出典"
+    }
+  ]
+}

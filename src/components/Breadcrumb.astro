@@ -1,0 +1,20 @@
+---
+import { attraction } from '../data/entity';
+
+const crumbs = attraction.breadcrumb;
+---
+
+<nav aria-label="階層パンくず" class="text-[11px] leading-6 text-ink-soft">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {crumbs.map((crumb, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true" class="text-harbor/60">&gt;</span>}
+        {index === crumbs.length - 1 ? (
+          <span aria-current="page" class="font-bold text-ink">{crumb.name}</span>
+        ) : (
+          <a href={crumb.href} class="transition hover:text-harbor">{crumb.name}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

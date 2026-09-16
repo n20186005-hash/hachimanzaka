@@ -48,10 +48,14 @@ import SectionHeading from '../components/SectionHeading.astro';
         </article>
         <article class="paper-card p-7">
           <h2 class="font-mincho text-xl font-semibold tracking-[0.05em]">位置情報</h2>
-          <p class="mt-3 text-sm leading-7 text-ink-soft">ブラウザのGPS位置情報を要求する機能はありません。交通ページの地図は固定の概略図です。</p>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">ブラウザのGPS位置情報を要求する機能はありません。交通ページの地図は固定の概略図です。トップページでは Google マップの埋め込み表示を利用する箇所があり、Google 側でCookieやアクセス解析が行われる場合があります。</p>
+        </article>
+        <article class="paper-card p-7">
+          <h2 class="font-mincho text-xl font-semibold tracking-[0.05em]">オフライン（PWA）のキャッシュ</h2>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">Service Workerが、閲覧したページや画像をお使いのブラウザ内に保存します。このデータは端末内にのみ保持され、CookieやGoogle Analyticsとは独立しています。ブラウザの設定からサイトデータを削除すると消去できます。</p>
         </article>
       </div>
-      <p class="mt-10 text-xs leading-6 text-ink-soft">本方針は、機能や利用サービスの変更に合わせて更新することがあります。最終更新：2026年7月30日</p>
+      <p class="mt-10 text-xs leading-6 text-ink-soft">本方針は、機能や利用サービスの変更に合わせて更新することがあります。最終更新：2026年9月16日</p>
     </div>
   </section>
 </BaseLayout>
