@@ -12,12 +12,12 @@ interface Props {
 const {
   items = defaultSources,
   eyebrow = 'SOURCES',
-  title = '資料来源（出典）',
+  title = '情報・資料の出典',
   lead = '評価、所在地、交通、撮影マナーは以下の一次情報源を確認して作成しています。最新情報は各出典サイトをご確認ください。',
 } = Astro.props;
 ---
 
-<section id="sources" class="section-space bg-snow/70 scroll-mt-24" aria-label="資料来源（出典）">
+<section id="sources" class="section-space bg-snow/70 scroll-mt-24" aria-label="情報・資料の出典">
   <div class="container-site">
     <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
     <ul class="mt-10 grid gap-4">

@@ -3,12 +3,72 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import RouteStep from '../components/RouteStep.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { googleMapsUrl } from '../data/site';
+import { attraction, mapsLinks, type FaqItem } from '../data/entity';
 import { gatewayPlans, transportModes, transportNotes } from '../data/transport';
+
+/** JR函館駅前から八幡坂への代表的な3ルート（所要はすべて目安） */
+const stationRoutes = [
+  {
+    title: '市電（最短・乗り換え1回）',
+    time: '約10分＋徒歩約1分',
+    forWhom: '初めての函館観光、荷物が少ない人',
+    caution: '「函館どつく前」行きを選ぶ。谷地頭行きは十字街で別方向へ進みます。',
+    accent: 'bg-ink',
+  },
+  {
+    title: '徒歩（ベイエリア経由）',
+    time: '坂の下まで約20分',
+    forWhom: '軽装で海側の町並みを楽しみたい人',
+    caution: '最後は上り坂です。冬季の歩道状況と日没時刻を確認してください。',
+    accent: 'bg-harbor',
+  },
+  {
+    title: 'タクシー',
+    time: '約5〜10分',
+    forWhom: '荷物が多い、雨・雪の日、時間を優先する人',
+    caution: '繁忙期・荒天時は待ち時間が発生します。行先は具体的な地点名で伝えます。',
+    accent: 'bg-brick',
+  },
+];
+
+/** このページ専用の FAQ（FAQPage 構造化データとしても出力する） */
+const accessFaqs: FaqItem[] = [
+  {
+    question: 'JR函館駅から八幡坂への行き方を教えてください。',
+    answer: `JR函館駅前の市電停留場から5系統・函館どつく前行きに乗車し、市電「末広町」電停で下車（約10分）。山側へ徒歩約1分で八幡坂の入口に着きます。荷物が多い場合はタクシー（約5〜10分）、軽装ならベイエリア経由の徒歩（坂の下まで約20分）も選べます。`,
+  },
+  {
+    question: '八幡坂の最寄り駅（市電の停留場）はどこですか？',
+    answer: '函館市電の「末広町」停留場です。JR函館駅前から約10分、下車後は山側へ徒歩約1分。停留場の横断歩道を渡ると、すぐに港へ下る坂が見えます。',
+  },
+  {
+    question: '車で行けますか？八幡坂の近くに駐車場はありますか？',
+    answer: `八幡坂自体は生活道路のため、路上駐車や坂上での長時間停車は避けてください。${attraction.nearbyLandmark1Ja}周辺の元町観光駐車場、またはベイエリアの有料駐車場に停めて徒歩で向かう方法が安心です。料金・営業時間・満空の状況は現地表示をご確認ください。`,
+  },
+  {
+    question: '冬でも八幡坂へ行けますか？',
+    answer: '八幡坂にはロードヒーティングが整備されている区間がありますが、周辺の歩道や坂へ続く路地は凍結が残る場合があります。滑り止め付きの靴と防寒具を用意し、日没後の移動は時間に余裕を持ってください。',
+  },
+];
+
+const accessFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${attraction.siteUrl}/access#faq`,
+  mainEntity: accessFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 <BaseLayout
   title="交通案内"
-  description="八幡坂への詳しい交通案内。函館市電、JR函館駅、函館空港、新函館北斗駅、車、徒歩での行き方と冬の注意点を紹介します。"
+  seoTitle="八幡坂へのアクセス完全ガイド｜函館駅・市電「末広町」からの行き方と徒歩時間"
+  description="函館の絶景「八幡坂（はちまんざか）」への行き方を解説。JR函館駅から市電で約10分、最寄りの市電「末広町」電停から徒歩約1分。徒歩・バス・タクシー・車の比較と所要時間、周辺駐車場への案内、冬の注意点までまとめました。"
+  extraSchemas={[accessFaqSchema]}
 >
   <PageHero
     eyebrow="ACCESS & WALKING GUIDE"
@@ -22,8 +82,8 @@ import { gatewayPlans, transportModes, transportNotes } from '../data/transport'
   <section class="border-b border-ink/10 bg-paper">
     <div class="container-site grid gap-0 md:grid-cols-3">
       {[
-        ['住所', '北海道函館市末広町'],
-        ['最寄り停留場', '函館市電「末広町」'],
+        ['住所', `北海道函館市元町14（〒${attraction.postalCode}）`],
+        ['最寄り停留場', '市電「末広町」'],
         ['停留場から', '徒歩約1分'],
       ].map(([label, value]) => (
         <div class="border-b border-ink/10 px-4 py-7 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:last:border-r-0">
@@ -31,6 +91,45 @@ import { gatewayPlans, transportModes, transportNotes } from '../data/transport'
           <p class="font-mincho mt-2 text-lg font-semibold tracking-[0.06em]">{value}</p>
         </div>
       ))}
+    </div>
+    <div class="container-site flex flex-wrap items-center gap-3 pb-7 md:pb-9">
+      <a href={mapsLinks.navigate.transit} target="_blank" rel="noopener noreferrer" class="btn-primary">
+        公共交通で経路検索
+        <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+      </a>
+      <a href={mapsLinks.navigate.walking} target="_blank" rel="noopener noreferrer" class="btn-secondary">徒歩ルートを開く</a>
+      <a href={mapsLinks.share} target="_blank" rel="noopener noreferrer" class="btn-secondary">{attraction.shortNameEn}の位置を地図で見る</a>
+    </div>
+  </section>
+
+  <section id="from-jr-hakodate" class="section-space scroll-mt-24">
+    <div class="container-site">
+      <SectionHeading eyebrow="FROM JR HAKODATE STATION" title="JR函館駅から八幡坂へ｜市電・徒歩・タクシーの3ルート" lead={`同じ函館駅前からでも、手段によって体力と時間の使い方が変わります。所要時間はいずれも目安で、乗り継ぎ・道路状況・季節によって変わります。`} />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {stationRoutes.map((route) => (
+          <article class="paper-card flex h-full flex-col p-7">
+            <div class:list={['flex h-11 w-11 items-center justify-center rounded-full text-paper', route.accent]}>
+              <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><path d="M4 17h16M8 17V6h8v11M9 20h.01M15 20h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+            </div>
+            <h2 class="font-mincho mt-6 text-xl font-semibold leading-[1.5] tracking-[0.04em]">{route.title}</h2>
+            <dl class="mt-4 grid gap-3 border-t border-ink/10 pt-4">
+              <div>
+                <dt class="text-[10px] font-bold tracking-[0.16em] text-brick">所要の目安</dt>
+                <dd class="mt-1 text-sm font-bold leading-7 text-ink">{route.time}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold tracking-[0.16em] text-brick">向いている人</dt>
+                <dd class="mt-1 text-sm leading-7 text-ink-soft">{route.forWhom}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold tracking-[0.16em] text-brick">注意点</dt>
+                <dd class="mt-1 text-sm leading-7 text-brick">{route.caution}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-xs leading-7 text-ink-soft">運賃・時刻・系統は随時見直されます。移動手段の全体比較は下の「移動手段を比較する」、<a href="#faq" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">よくある質問</a>もあわせてご確認ください。実際のご旅行では各事業者の公式案内で最終確認してください。</p>
     </div>
   </section>
 
@@ -252,7 +351,11 @@ import { gatewayPlans, transportModes, transportNotes } from '../data/transport'
         <div class="paper-card p-6">
           <p class="text-[10px] font-bold tracking-[0.18em] text-brick">PARKING</p>
           <h3 class="font-mincho mt-2 text-xl font-semibold">元町観光駐車場など</h3>
-          <p class="mt-3 text-sm leading-7 text-ink-soft">元町公園周辺の観光駐車場や、ベイエリアの有料駐車場を利用。料金・利用時間・満空情報は現地表示をご確認ください。</p>
+          <p class="mt-3 text-sm leading-7 text-ink-soft">函館山ロープウェイ山麓駅・元町公園周辺の観光向け有料駐車場から、教会群・{attraction.nearbyLandmark1Ja}・八幡坂を歩くのが定石です。料金・利用時間・満空情報は現地表示をご確認ください。</p>
+          <a href="/facilities#parking" class="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-harbor hover:text-ink">
+            駐車場の種類と選び方を見る
+            <svg viewBox="0 0 20 20" class="h-4 w-4" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
         </div>
         <div class="paper-card p-6">
           <p class="text-[10px] font-bold tracking-[0.18em] text-brick">DROP-OFF</p>
@@ -284,4 +387,11 @@ import { gatewayPlans, transportModes, transportNotes } from '../data/transport'
       </div>
     </div>
   </section>
+
+  <FaqSection
+    id="faq"
+    title="八幡坂への行き方｜よくある質問"
+    lead="交通手段について多く寄せられる質問をまとめました。最新の運行状況・道路状況は各事業者の案内でご確認ください。"
+    items={accessFaqs}
+  />
 </BaseLayout>

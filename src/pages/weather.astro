@@ -58,6 +58,47 @@ const tips = [
 
   <WeatherSection />
 
+  <section class="section-space bg-cream">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="HOW ADVICE IS DECIDED"
+        title="提案はどのように決まるか"
+        lead="ページ上部の服装・持ち物の提案は、予報値を次の基準で判定して組み立てています。当てはまらない提案は表示されません。基準は一般的な目安であり、公式の警報・注意報とは異なるため、最終判断は必ず公式の気象情報で行ってください。"
+      />
+      <div class="mt-12 overflow-x-auto">
+        <table class="w-full min-w-[720px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-ink/15">
+              <th class="w-[16rem] px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">予報値の条件</th>
+              <th class="px-4 py-4 text-[11px] font-bold tracking-[0.14em] text-brick">画面に出る提案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['降水確率 60%以上／すでに雨', '屋内中心の行程へ組み替え、折りたたみ傘またはレインウェアを提案'],
+              ['降水確率 30%以上', '「坂の上の眺めを先に」という順序の提案と、念のための傘'],
+              ['強い雨・雷雨', '警戒情報として赤く表示。開けた場所と樹木の下・岸壁を避ける案内'],
+              ['風 8m/s 以上', '長い傘ではなくレインウェア、飛ばされにくい帽子の提案'],
+              ['風 13.9m/s 以上／突風 20m/s 以上', '警戒情報として表示。看板・仮設物・岸壁から距離をとる案内'],
+              ['最高気温 32℃以上', '警戒情報として表示。日中の長時間の外出を避ける行程へ'],
+              ['最高気温 28℃以上', '通気性のある服装と、こまめな水分補給の提案'],
+              ['紫外線指数 5 以上', '日焼け止め・帽子・サングラスの提案'],
+              ['最高気温 10℃以下', '厚手の上着・手袋・マフラーの提案'],
+              ['最低気温 0℃以下', '路面凍結の注意を表示。滑りにくい靴と手すりの利用を案内'],
+              ['日の出／日の入り', '晴れ・晴れ時々くもりの日は、夕暮れ前後の時間に合わせた計画を提案'],
+              ['波の高さ 2m 以上（取得できた場合）', '岸壁での撮影を控え、高い位置からの眺めへ切り替える提案'],
+            ].map(([condition, advice]) => (
+              <tr class="border-b border-ink/10 align-top">
+                <td class="px-4 py-5 text-sm font-bold leading-7 text-ink">{condition}</td>
+                <td class="px-4 py-5 text-sm leading-7 text-ink-soft">{advice}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section-space bg-snow/60">
     <div class="container-site">
       <SectionHeading eyebrow="READ THE SLOPE" title="坂のある場所の天気の読み方" lead="同じ市内でも、坂の上・海側・元町の路地では体感が変わります。予報値をそのまま使わず、場所による違いを足して考えます。" />

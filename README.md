@@ -14,14 +14,48 @@
 
 ## ページ
 
-- `/` ホーム
+- `/` ホーム（評価、天気、見どころ、FAQ、出典）
 - `/about` 八幡坂の由来、季節、撮影マナー
-- `/access` 市電・駅・空港・車・冬季の詳しい交通
+- `/history` 歴史年表、地形の成り立ち、自然観察、訪問者の責任
+- `/seasons` 四半期の戦略表、月ごとの目安、気象・海・生きものの総合分析、目的別プラン、モデルコース
+- `/weather` 天気専用ページ（現在値と7日間の予報、服装・持ち物の目安）
+- `/access` 交通手段の比較表、JR函館駅からの3ルート比較、空港・駅・新函館北斗・港・温泉・タクシー別の詳しい経路、交通のFAQ
+- `/facilities` トイレ・休憩・駐車・食事・宿泊・買い物・給油充電・医療を種類の単位で中立的に案内
 - `/food` 周辺グルメ
 - `/nearby` 周辺スポットと散策コース
 - `/memory-card` 端末内Canvasで作る旅の記念カード
 - `/credits` 写真ライセンスと情報出典
 - `/privacy` プライバシー
+
+## コンテンツのデータファイル
+
+ページ本文のデータは `src/data/` に分離しています。更新時は該当ファイルだけを差し替えてください。
+
+| ファイル | 内容 |
+| --- | --- |
+| `entity.ts` | 景点エンティティ設定、Google マップの評価、FAQ、出典（SEO の唯一の設定箇所） |
+| `site.ts` | ナビゲーション、周辺スポット、メモリーカードのスタイル |
+| `transport.ts` | 交通手段の比較表、起点別の詳しい経路、共通の注意 |
+| `facilities.ts` | 施設・サービスの種別データ（店舗名は掲載しない方針） |
+| `seasons.ts` | 四半期戦略、月ごとの目安、環境分析、目的別プラン、モデルコース |
+| `history.ts` | 歴史年表、地形・自然・町並みの解説、訪問者の責任 |
+
+## 天気モジュール
+
+`/weather` とホーム（コンパクト版）で、サーバー側で取得した最新の天気と予報を表示します。
+
+- `src/lib/weather.ts`：サーバー側で取得。`output: 'server'`（Workers上でのオンデマンド描画）で動作します
+  - isolate 内のメモリキャッシュ 30分＋エッジキャッシュ（`cf.cacheTtl`）
+  - 取得失敗時は直前の値にフォールバックし、無い場合は代替案内を表示
+  - 海上の波の高さ・海水温も補足的に取得します（取れない場合はその項目だけ非表示）
+- `src/lib/weatherAdvice.ts`：`src/components/WeatherSection.astro` に渡す提案を生成します
+  - 降水確率・降水量・風・気温・紫外線・凍結・波のしきい値から、**服装 / 過ごし方 / 持ち物** の3分類を出力
+  - 当てはまらない提案は作らない（晴れの日に傘を出さない、雪の日には傘を出さない）
+  - 雷・強雨・強風・猛暑は赤い「警戒情報」として最優先表示。該当時は通常の提案を2件に絞る
+  - 専門用語を避け、湿度や紫外線は体感的な日本語に翻訳して表示
+- `src/components/WeatherSection.astro`：`compact` 指定で要点のみ表示（ホーム・`/seasons`）。7日カードには日ごとの要点タグを表示
+- `/weather` の「提案はどのように決まるか」で、しきい値と出力の対応表を公開しています（独自の目安であり公式の警報ではありません）
+- 観測地点の緯度経度は `entity.ts` の `latitude` / `longitude` を利用します
 
 ## 単一景点エンティティ設定
 
@@ -59,6 +93,42 @@ Google マップの評価・レビューは JSON-LD には入れず、ページ�
 - レビュー本文は転載せず、Google マップへのリンクのみ提示
 - 出典明記：「Google マップのユーザー評価より同期（同期時期：2026 年 9 月）。掲載している評価・レビューの著作権は各投稿者および Google マップに帰属します。」
 - 参考：`/credits` の「主な確認先」にも同じ出典・同期時期を掲載
+
+## SEO 運用メモ
+
+検索流入の多くが「アクセス」「行き方」系の日本語クエリのため、次の前提で運用します。
+
+**タイトルと説明文**
+
+- 各ページは `BaseLayout.astro` の `<BaseLayout seoTitle="..." description="...">` で検索結果用の文言を指定します（`seoTitle` なしの場合は自動生成のタイトル）
+- 目安：タイトル 30〜40文字（主要語を前に置く）、説明 110〜120文字
+- 主要ページの現在の狙い
+  - `/`：八幡坂（はちまんざか）観光ガイド｜函館・元町の絶景坂道と行き方
+  - `/access`：八幡坂へのアクセス完全ガイド｜函館駅・市電「末広町」からの行き方と徒歩時間
+  - `/about`：読み方・名前の由来
+  - `/facilities`：駐車場・トイレ・休憩所
+
+**コンテンツの対応キーワード**
+
+| クエリ意図 | 対応箇所 |
+| --- | --- |
+| `函館駅から八幡坂` / `徒歩` / `行き方` | `/access` の「JR函館駅から八幡坂へ｜市電・徒歩・タクシーの3ルート」と FAQ |
+| `八幡坂 市電` / `最寄り駅` | `/access` 上部の案内表示・ステップ、FAQ「最寄り駅（停留場）」 |
+| `八幡坂 駐車場` | `/access` の「BY CAR」→ `/facilities#parking`、`/facilities` の駐車種別 |
+| `八幡坂 読み方` | ホームのヒーローと本文、`/about` の導入、`entity.ts` の FAQ |
+
+**構造化データ**
+
+- 全ページ：`TouristAttraction`（`@id`、`image`、`address`、`geo`、`hasMap`、`sameAs`、`containedInPlace`）
+- トップページ：`FAQPage`（FAQブロックと同一内容）＋ `BreadcrumbList`
+- `/access`：`FAQPage`（このページ専用の質問。追加スキーマは `access.astro` の `extraSchemas`）
+- 追加方法は `BaseLayout.astro` の `extraSchemas` 配列
+
+**URL の正規化（https・www有無の統一）**
+
+- `src/middleware.ts`：`http` → `https`、`www.hachimanzaka.com` → `hachimanzaka.com` を 301 で返します（localhost とプレビュードメインは対象外）。https の応答には HSTS ヘッダーを付与します
+- `public/_headers`：静的アセット向けに `Strict-Transport-Security` を設定
+- デプロイ先の Cloudflare でも「Always Use HTTPS」と HSTS を有効にしてください（二重の保険）
 
 ## PWA
 
@@ -99,6 +169,8 @@ SITE_URL=https://hachimanzaka.com pnpm build
 pnpm wrangler login
 SITE_URL=https://hachimanzaka.com pnpm deploy
 ```
+
+手動デプロイの場合は、`pnpm build` で生成された `dist/` をWorkersの静的アセットとして配置します。`.gitignore` で依存・ビルド成果物・ローカル状態を除外しているため、リポジトリには配布に必要なソースのみが入ります。
 
 Cloudflare Workers Buildsを使う場合：
 

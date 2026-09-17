@@ -37,7 +37,8 @@ const breadcrumbSchema = {
 ---
 <BaseLayout
   title="八幡坂"
-  description="八幡坂（Hachimanzaka）は北海道函館市元町から函館港へ下る坂道。Google マップの評価4.4（レビュー3,833件）、所在地と地図、行き方、見どころ、撮影マナー、旧函館区公会堂と函館ハリストス正教会などの周辺スポットを案内します。"
+  seoTitle="八幡坂（はちまんざか）観光ガイド｜函館・元町の絶景坂道と行き方"
+  description="北海道函館市・元町から函館港へ下る「八幡坂（はちまんざか）」。Google マップ評価4.4（レビュー3,833件）。市電「末広町」から徒歩約1分の行き方、地図、見どころ、撮影に向く時間帯、周辺カフェと駐車場情報を案内します。"
   image={attraction.image}
   extraSchemas={[faqSchema, breadcrumbSchema]}
 >
@@ -51,7 +52,7 @@ const breadcrumbSchema = {
           <p class="text-xs font-bold tracking-[0.3em] text-paper/75">HACHIMANZAKA · HAKODATE</p>
           <h1 class="font-mincho mt-6 text-[clamp(3.3rem,10vw,8rem)] font-semibold leading-[1.02] tracking-[0.12em] [text-shadow:0_4px_32px_rgba(0,0,0,.28)]">
             八幡坂
-            <span class="mt-4 block text-[clamp(0.95rem,2.4vw,1.75rem)] font-normal tracking-[0.2em] text-paper/85 [text-shadow:none]">（{attraction.shortNameEn}）｜{attraction.regionJa}{attraction.cityJa}・元町</span>
+            <span class="mt-4 block text-[clamp(0.95rem,2.4vw,1.75rem)] font-normal tracking-[0.2em] text-paper/85 [text-shadow:none]">（{attraction.readingJa}／{attraction.shortNameEn}）｜{attraction.regionJa}{attraction.cityJa}・元町</span>
           </h1>
           <p class="font-mincho mt-6 text-lg leading-9 tracking-[0.14em] text-paper/90 md:text-2xl">港へほどける、函館の坂。</p>
           <p class="mt-6 max-w-xl text-sm leading-8 text-paper/75 md:text-base">石畳のような坂道の先に、函館港と旧青函連絡船「摩周丸」。元町の歴史を感じながら、海へ向かって歩く時間を案内します。</p>
@@ -101,7 +102,7 @@ const breadcrumbSchema = {
           <SectionHeading eyebrow="ABOUT THE SLOPE" title={`${attraction.fullNameJa}（${attraction.shortNameEn}）の見どころ｜坂の先に、海がある。`} lead="八幡坂の魅力は、見晴らしの良さだけではありません。坂の上の教会群、整った街路樹、港に浮かぶ船が一つの軸線に重なり、函館が歩んだ時間を一枚の風景にします。" />
         </div>
         <div class="prose-jp mt-8 text-sm leading-8 text-ink-soft">
-          <p><strong>{attraction.fullNameJa}（{attraction.fullNameEn}）</strong>は、{attraction.regionJa}{attraction.cityJa}元町（〒{attraction.postalCode}）から函館港へ向かってまっすぐ下る坂道です。一般的には{attraction.shortNameJa}（{attraction.shortNameEn}）の名で呼ばれ、{attraction.cityEn}を代表する観光名所として知られています。{attraction.siteUrl} は、この坂とその周辺を歩くための独立した観光ガイドです。</p>
+          <p><strong>{attraction.fullNameJa}（読み：{attraction.readingJa}・{attraction.fullNameEn}）</strong>は、{attraction.regionJa}{attraction.cityJa}元町（〒{attraction.postalCode}）から函館港へ向かってまっすぐ下る坂道です。一般的には{attraction.shortNameJa}（{attraction.shortNameEn}）の名で呼ばれ、{attraction.cityEn}を代表する観光名所として知られています。{attraction.siteUrl} は、この坂とその周辺を歩くための独立した観光ガイドです。</p>
           <p>坂名は、かつて坂の上にあった函館八幡宮に由来します。現在は函館西高等学校の前あたりから港を見下ろす構図がよく知られ、季節や時刻でまったく異なる表情を見せます。</p>
           <p>ここは生活道路です。写真は歩道から、車や住民の通行を妨げない範囲で。静かな街にお邪魔する気持ちで歩くと、景色も旅の記憶もいっそう穏やかになります。</p>
           <p>{attraction.fullNameJa}を訪ねたら、徒歩圏にある<strong>{attraction.nearbyLandmark1Ja}</strong>や<strong>{attraction.nearbyLandmark2Ja}</strong>など、元町の歴史的な建造物にも足をのばしてみてください。</p>

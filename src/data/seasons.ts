@@ -17,7 +17,7 @@ export interface SeasonStrategy {
   bestTime: string;
 }
 
-/** 四半期ごとの游览策略 */
+/** 四半期ごとの戦略表 */
 export const seasonalStrategies: SeasonStrategy[] = [
   {
     id: 'spring',

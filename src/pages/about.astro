@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import { attraction } from '../data/entity';
 ---
 <BaseLayout
   title="八幡坂を知る"
-  description="八幡坂の名前の由来、港へ続く眺め、季節ごとの見どころ、撮影時の安全とマナーを紹介します。"
+  seoTitle="八幡坂の読み方と名前の由来｜函館・元町の坂の歴史と見どころ"
+  description="八幡坂（はちまんざか）の読み方と名前の由来、函館八幡宮との関係、港へ続く眺めの成り立ち、季節ごとの見どころ、撮影時の安全とマナーを紹介します。"
   image="/images/hachimanzaka-night.webp"
 >
   <PageHero
@@ -23,6 +25,7 @@ import SectionHeading from '../components/SectionHeading.astro';
         <SectionHeading eyebrow="ORIGIN" title="名は、かつての八幡宮から。" />
       </div>
       <div class="prose-jp text-sm leading-8 text-ink-soft md:text-base md:leading-9">
+        <p><strong>八幡坂</strong>は「<strong>{attraction.readingJa}</strong>」と読みます。英語表記は {attraction.fullNameEn}。読み方を尋ねる方も多い坂ですが、呼び名はこの一通りです。</p>
         <p>「八幡坂」という名は、かつて坂の上に函館八幡宮があったことに由来します。神社が移転した後も、坂の名として土地の記憶が残りました。</p>
         <p>現在よく知られるのは、函館西高等学校前付近から海側を見下ろす景色です。街路樹の間をまっすぐ下る道の先に函館港が開き、旧青函連絡船「摩周丸」が風景の目印になります。</p>
         <p>観光写真では一瞬の景色に見えますが、ここは今も車と人が行き交う生活道路です。坂の両側には学校や住宅があり、観光地と日常が近い距離で共存しています。</p>

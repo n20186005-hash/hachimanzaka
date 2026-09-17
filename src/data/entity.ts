@@ -1,8 +1,8 @@
 import { googleMapsUrl } from './site';
 
 /**
- * 単一景点の SEO エンティティ束縛テーブル。
- * 別の景点へ転用する場合は、このファイルの変数だけを差し替える。
+ * 単一の観光スポットを SEO エンティティに束縛するための設定テーブル。
+ * 別のスポットへ転用する場合は、このファイルの変数だけを差し替える。
  *
  * | 変数               | 本サイトの値              |
  * | ------------------ | ------------------------- |
@@ -34,6 +34,12 @@ export const mapsLinks = {
   share: mapsShareUrl,
   /** Google マップ埋め込み用 src（API キー不要形式） */
   embed: `https://www.google.com/maps?q=${mapsQuery}&hl=ja&z=16&output=embed`,
+  /** 経路検索（公共交通・徒歩・車）へのダイレクトリンク */
+  navigate: {
+    transit: `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}&travelmode=transit`,
+    walking: `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}&travelmode=walking`,
+    driving: `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}&travelmode=driving`,
+  },
 };
 
 export const attraction = {
@@ -45,6 +51,8 @@ export const attraction = {
   /** {{ATTRACTION_SHORT_NAME}}＝ドメイン名の示す意味 */
   shortNameJa: '八幡坂',
   shortNameEn: 'Hachimanzaka',
+  /** {{ATTRACTION_READING}}＝読み方」 */
+  readingJa: 'はちまんざか',
   /** {{CITY_NAME}} */
   cityJa: '函館市',
   cityEn: 'Hakodate',
@@ -140,14 +148,34 @@ export const faqs: FaqItem[] = [
       'はい。八幡坂は公道のため入場料はかからず、時間を問わず歩けます。夜間は街灯が少ない区間があるため、暗さと足元に注意してください。',
   },
   {
+    question: '八幡坂の読み方は？なんと読みますか？',
+    answer:
+      '「はちまんざか」と読みます。英語表記は Hachimanzaka、正式な所在地は北海道函館市元町14（〒040-0054）です。名前はかつてこの坂の上にあった函館八幡宮に由来します。',
+  },
+  {
     question: '見学にかかる時間はどのくらいですか？',
     answer:
       '市電「末広町」停留場から坂を上って眺望点を往復するだけなら15〜30分程度です。旧函館区公会堂や函館ハリストス正教会などの元町散策を組み合わせると半日ほど楽しめます。',
   },
   {
-    question: '最寄りの交通機関は何ですか？',
+    question: '八幡坂の最寄り駅（市電の停留場）はどこですか？',
     answer:
-      '函館市電「末広町」停留場が最寄りで、そこから徒歩約1分です。JR函館駅からは市電（函館どつく前行き）で約10分、その後徒歩约1分で坂の入口に着きます。',
+      '函館市電の「末広町」停留場が最寄りです。JR函館駅前の停留場から5系統・函館どつく前行きに乗車（約10分）、下車後は山側へ徒歩約1分で坂の入口に着きます。停留場からすぐに港方向の坂が見えます。',
+  },
+  {
+    question: 'JR函館駅から八幡坂まで歩くと何分かかりますか？',
+    answer:
+      'ベイエリア経由で坂の下まで、目安 約20分です。金森赤レンガ倉庫群に寄りながら海へ向かう道順で、観光と移動を兼ねられます。荷物が多い場合や急ぐ場合は、市電（約10分＋徒歩約1分）かタクシー（約5〜10分）が現実的です。',
+  },
+  {
+    question: '函館駅からの行き方は、どの手段が便利ですか？',
+    answer:
+      '最短で分かりやすいのは市電です（函館駅前〜末広町 約10分＋徒歩約1分）。軽装で港の町並みを楽しみたい日は徒歩（約20分）、荷物が多い場合・雨天や積雪時はタクシー（約5〜10分）が向いています。運賃・時刻・系統は変動するため、最新の案内でご確認ください。',
+  },
+  {
+    question: '坂を上るのにどのくらいかかりますか？',
+    answer:
+      '末広町停留場から八幡坂の入口まではほぼ平坦で約1分です。代表的な港の眺めは坂の上、函館西高等学校前付近からのもので、入口から上り坂を数分歩きます。勾配があるため、途中で振り返りながら休む前提で計画してください。',
   },
   {
     question: '車で行けますか？駐車場はありますか？',
@@ -172,7 +200,7 @@ export interface SourceEntry {
   url: string;
 }
 
-/** 資料来源ブロック（E-E-A-T）。評価は同期元と同期時期を明記する。 */
+/** 資料の出典ブロック（E-E-A-T）。評価は同期元と同期時期を明記する。 */
 export const sources: SourceEntry[] = [
   {
     name: 'Google マップ｜八幡坂のユーザー評価',

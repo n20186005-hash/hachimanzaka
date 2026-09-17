@@ -5,14 +5,19 @@ import { faqs } from '../data/entity';
 interface Props {
   /** FAQPage 構造化データと同じ内容を表示する */
   items?: typeof faqs;
+  /** ページごとの見出し（省略時は全体向けの見出し） */
+  title?: string;
+  lead?: string;
+  /** JSON-LD 側の @id をページごとに分けるための識別子 */
+  id?: string;
 }
 
-const { items = faqs } = Astro.props;
+const { items = faqs, title = '八幡坂についてのよくある質問', lead, id = 'faq' } = Astro.props;
 ---
 
-<section id="faq" class="section-space scroll-mt-24" aria-labelledby="faq-title">
+<section id={id} class="section-space scroll-mt-24" aria-label={title}>
   <div class="container-site max-w-4xl">
-    <SectionHeading eyebrow="FAQ" title="八幡坂についてのよくある質問" />
+    <SectionHeading eyebrow="FAQ" title={title} lead={lead} />
     <div class="mt-9 divide-y divide-ink/10 border-y border-ink/10">
       {items.map((item) => (
         <details class="group py-5">

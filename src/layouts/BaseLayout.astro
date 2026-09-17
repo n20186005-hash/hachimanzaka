@@ -5,6 +5,8 @@ import { attraction, mapsLinks } from '../data/entity';
 
 interface Props {
   title: string;
+  /** 検索結果用に `<title>` を最適化したいページで指定する（キーワードを前に置く用途） */
+  seoTitle?: string;
   description: string;
   image?: string;
   noindex?: boolean;
@@ -14,6 +16,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   image = attraction.image,
   noindex = false,
@@ -26,13 +29,14 @@ const fullTitle =
   title === attraction.fullNameJa
     ? `${attraction.fullNameJa}（${attraction.shortNameEn}）｜${attraction.regionJa}${attraction.cityJa}・元町の観光ガイドと行き方`
     : `${title}｜${attraction.fullNameJa}（${attraction.cityJa}・${attraction.shortNameEn}）`;
+const displayTitle = seoTitle ?? fullTitle;
 const ogImage = Astro.site ? new URL(image, Astro.site) : new URL(image, Astro.url);
 const ogImageAlt = image === attraction.image ? attraction.imageAlt : `${attraction.fullNameJa}｜${attraction.cityJa}の観光ガイド`;
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 const absoluteImageList = attraction.images.map((src) => new URL(src, attraction.siteUrl).href);
 
-/** JSON-LD 1：景点エンティティの定義（評価・レビューは掲載ポリシー上 JSON-LD に入れない） */
+/** JSON-LD 1：観光スポットのエンティティ定義（評価・レビューは掲載方針上 JSON-LD には入れない） */
 const entitySchema = {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
@@ -83,7 +87,7 @@ const entitySchema = {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#18343d" />
-    <title>{fullTitle}</title>
+    <title>{displayTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -91,13 +95,13 @@ const entitySchema = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content={`${attraction.fullNameJa}｜${attraction.cityJa}・${attraction.shortNameEn}`} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={displayTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={displayTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />

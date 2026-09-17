@@ -30,6 +30,13 @@ export interface CategoryInfo {
   isFog: boolean;
 }
 
+/** 海の状態。取得できた場合のみ画面で使う */
+export interface SeaState {
+  waveM: number;
+  surfaceTempC: number | null;
+  updatedAt: string | null;
+}
+
 export interface WeatherNow {
   temp: number;
   apparent: number;
@@ -37,6 +44,8 @@ export interface WeatherNow {
   code: number;
   label: string;
   category: WeatherCategory;
+  /** 判定用のフラグ一式 */
+  info: CategoryInfo;
   windMs: number;
   gustMs: number;
   isDay: boolean;
@@ -52,10 +61,14 @@ export interface WeatherDay {
   category: WeatherCategory;
   tMax: number;
   tMin: number;
+  apparentMax: number;
+  apparentMin: number;
   precipProb: number;
   precipSum: number;
   windMax: number;
+  gustMax: number;
   uvMax: number;
+  humidityMean: number;
   sunrise: string;
   sunset: string;
 }
@@ -67,19 +80,16 @@ export interface WeatherBundle {
   now: WeatherNow;
   today: WeatherDay;
   days: WeatherDay[];
-}
-
-export interface WeatherAdvice {
-  plan: string[];
-  outfit: string[];
-  items: string[];
-  risk: string | null;
+  sea: SeaState | null;
 }
 
 /** 観測地点として表示する場所名 */
 export const WEATHER_POINT_LABEL = '八幡坂周辺（北海道函館市元町）';
 
 const ENDPOINT = 'https://api.open-meteo.com/v1/forecast';
+/** 海上の状態は、八幡坂から見える港の沖合を代表点として参照する */
+const MARINE_ENDPOINT = 'https://marine.open-meteo.com/v1/marine';
+const SEA_POINT = { latitude: 41.7725, longitude: 140.7264 };
 /** isolate 内のメモリキャッシュの有効時間（30分） */
 const REVALIDATE_MS = 30 * 60 * 1000;
 const TOKYO_OFFSET_MINUTES = 9 * 60;
@@ -113,35 +123,6 @@ export function categorize(code: number): CategoryInfo {
   if (code === 86) return { ...base, category: 'snow', label: '強いにわか雪', isSnow: true, heavyRain: true };
   if (code >= 95) return { ...base, category: 'thunder', label: '雷雨', isThunder: true, isRain: true };
   return base;
-}
-
-/** 風速(m/s)から体感の目安を返す */
-export function windFeel(ms: number): string {
-  if (ms < 1.6) return 'ほとんど無風';
-  if (ms < 3.4) return '風がややある';
-  if (ms < 5.5) return '風が心地よい';
-  if (ms < 8) return 'やや強い風';
-  if (ms < 10.8) return '強い風';
-  if (ms < 13.9) return 'かなり強い風';
-  return '非常に強い風';
-}
-
-/** 紫外線指数の目安 */
-export function uvLabel(uv: number): string {
-  if (uv >= 8) return '非常に強い';
-  if (uv >= 6) return '強い';
-  if (uv >= 3) return '中程度';
-  if (uv > 0) return '弱い';
-  return 'ごく弱い';
-}
-
-/** 降水量(mm)を傘の要否レベルへ */
-export function rainLabel(mm: number): string {
-  if (mm >= 10) return '傘が必要な雨';
-  if (mm >= 3) return '本降りになる時間がありそう';
-  if (mm >= 1) return '一時的な雨';
-  if (mm > 0) return '弱い雨程度';
-  return '降水の予報なし';
 }
 
 /** 現在地のローカル日付（Asia/Tokyo） */
@@ -178,97 +159,6 @@ const num = (value: unknown, fallback = 0): number => {
 
 const pick = (values: unknown, index: number): unknown => (Array.isArray(values) ? values[index] : undefined);
 
-/**
- * 八幡坂の立地（海へ下る急坂・風の通り道・冬の凍結）に合わせ、
- * 予測値から「今日どう歩くか」に直結する短い目安を作る。
- */
-export function buildAdvice(input: {
-  category: CategoryInfo;
-  temp: number;
-  apparent: number;
-  tMax: number;
-  tMin: number;
-  precipProb: number;
-  precipSum: number;
-  windMs: number;
-  uv: number;
-  sunset: string;
-}): WeatherAdvice {
-  const { category, apparent, tMax, tMin, precipProb, precipSum, windMs, uv } = input;
-  const plan: string[] = [];
-  const outfit: string[] = [];
-  const items: string[] = [];
-  let risk: string | null = null;
-
-  const raise = (message: string) => {
-    risk = risk ? `${risk} ${message}` : message;
-  };
-
-  if (precipProb >= 60 || precipSum >= 3) {
-    plan.push('坂歩きは短めに切り上げ、屋内施設やカフェを組み合わせるのが無難です。');
-    items.push('折りたたみ傘またはレインウェア');
-  } else if (precipProb >= 30) {
-    plan.push('天気が崩れる前に坂上からの眺めを先に楽しむのがおすすめです。');
-    items.push('折りたたみ傘');
-  }
-
-  if (category.isRain) {
-    plan.push('濡れた路面と白線・歩道の段差が滑りやすくなります。足元を確認して歩いてください。');
-  }
-  if (category.heavyRain) {
-    raise('雨が強い日は視界と足元が悪くなります。坂の下りでは手すりや建物側を選んで歩いてください。');
-  }
-  if (category.isThunder) {
-    raise('落雷のおそれがあります。傘や木の下を避け、屋内の安全な場所に移れるよう計画してください。');
-  }
-  if (category.isSnow) {
-    outfit.push('雪道は滑りやすく、転倒しやすい状態です。');
-    items.push('滑りにくい靴', '防寒着');
-    plan.push('歩幅を小さくして、時間に余裕を持った行動を。');
-  }
-  if (category.isFog) {
-    plan.push('海霧などで視界が弱い日は、港の展望を後回しにして町歩きを先に楽しむ方法もあります。');
-  }
-
-  if (tMin <= 0) {
-    raise('未明から朝は氷点下になりやすく、路面凍結が残ることがあります。階段と歩道の日陰に注意してください。');
-  }
-  if (tMax - tMin >= 8) {
-    outfit.push('昼夜の寒暖差が大きいので、羽織れるものを一枚。');
-  }
-  if (apparent <= 3) {
-    outfit.push('体感的に冷える状態です。首元と手先を温める準備を。');
-    items.push('手袋・マフラー');
-  } else if (apparent <= 12) {
-    outfit.push('風を通しにくい上着が頼りになります。');
-  } else if (apparent >= 27) {
-    outfit.push('蒸し暑さを感じやすい状態です。吸湿性のある服装で。');
-    items.push('飲み物', '帽子');
-  }
-
-  if (windMs >= 8) {
-    raise('強い風が予想されます。坂上は体感風が強まり、帽子や荷物が飛ばされやすくなります。');
-  } else if (windMs >= 5.5) {
-    outfit.push('坂の上部では風を強く感じます。飛ばされにくい帽子が安心です。');
-  }
-
-  if (uv >= 6) {
-    items.push('日焼け止め', 'サングラス');
-  } else if (uv >= 3) {
-    items.push('日焼け止め');
-  }
-
-  if (plan.length === 0) {
-    plan.push('天候は穏やかで、海へ下る坂の散策に向いています。');
-  }
-  if (outfit.length === 0) {
-    outfit.push('特別な装備は不要で、歩きやすい服装で十分楽しめます。');
-  }
-
-  const uniq = (values: string[]) => [...new Set(values)];
-  return { plan: uniq(plan), outfit: uniq(outfit), items: uniq(items), risk };
-}
-
 function buildDays(payload: ForecastPayload): WeatherDay[] {
   const daily = payload.daily ?? {};
   const dates = Array.isArray(daily.time) ? (daily.time as string[]) : [];
@@ -288,10 +178,14 @@ function buildDays(payload: ForecastPayload): WeatherDay[] {
       category: category.category,
       tMax: Math.round(num(pick(daily.temperature_2m_max, index))),
       tMin: Math.round(num(pick(daily.temperature_2m_min, index))),
+      apparentMax: Math.round(num(pick(daily.apparent_temperature_max, index), pick(daily.temperature_2m_max, index) as number)),
+      apparentMin: Math.round(num(pick(daily.apparent_temperature_min, index), pick(daily.temperature_2m_min, index) as number)),
       precipProb: Math.round(num(pick(daily.precipitation_probability_max, index))),
       precipSum: Math.round(num(pick(daily.precipitation_sum, index)) * 10) / 10,
       windMax: Math.round(num(pick(daily.wind_speed_10m_max, index)) * 10) / 10,
+      gustMax: Math.round(num(pick(daily.wind_gusts_10m_max, index)) * 10) / 10,
       uvMax: Math.round(num(pick(daily.uv_index_max, index)) * 10) / 10,
+      humidityMean: Math.round(num(pick(daily.relative_humidity_2m_mean, index), 70)),
       sunrise: localClock(String(pick(daily.sunrise, index) ?? '')),
       sunset: localClock(String(pick(daily.sunset, index) ?? '')),
     };
@@ -299,6 +193,49 @@ function buildDays(payload: ForecastPayload): WeatherDay[] {
 }
 
 let memo: { at: number; value: WeatherBundle } | null = null;
+
+/** 付与データを取れない場合の待ち時間上限 */
+const OPTIONAL_TIMEOUT_MS = 3_000;
+
+interface MarinePayload {
+  current?: Record<string, unknown>;
+}
+
+/**
+ * 海上の波の高さと海水温を取得する。
+ * 補足情報なので取れない場合は null を返し、画面側では項目ごと出し分ける。
+ */
+async function getSeaState(): Promise<SeaState | null> {
+  const query = new URLSearchParams({
+    latitude: String(SEA_POINT.latitude),
+    longitude: String(SEA_POINT.longitude),
+    current: 'wave_height,sea_surface_temperature',
+    timezone: 'Asia/Tokyo',
+  });
+
+  try {
+    const response = await fetch(`${MARINE_ENDPOINT}?${query.toString()}`, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(OPTIONAL_TIMEOUT_MS),
+      cf: { cacheEverything: true, cacheTtl: Math.floor(REVALIDATE_MS / 1000) },
+    } as RequestInit & { cf?: Record<string, unknown> });
+    if (!response.ok) return null;
+
+    const payload = (await response.json()) as MarinePayload;
+    const current = payload.current ?? {};
+    const wave = num(current.wave_height);
+    if (!Number.isFinite(wave) || wave < 0) return null;
+    const rawTemp = num(current.sea_surface_temperature, Number.NaN);
+
+    return {
+      waveM: Math.round(num(current.wave_height) * 10) / 10,
+      surfaceTempC: Number.isFinite(rawTemp) ? Math.round(rawTemp) : null,
+      updatedAt: typeof current.time === 'string' ? current.time.slice(11, 16) : null,
+    };
+  } catch {
+    return null;
+  }
+}
 
 /**
  * 最新の天候を取得する。取得できない場合は直前の値があればそれを、
@@ -314,17 +251,20 @@ export async function getWeather(): Promise<WeatherBundle | null> {
     current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_gusts_10m',
     hourly: 'temperature_2m',
     daily:
-      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset',
+      'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_sum,precipitation_probability_max,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max,relative_humidity_2m_mean,sunrise,sunset',
     timezone: 'Asia/Tokyo',
     forecast_days: '7',
     wind_speed_unit: 'ms',
   });
 
   try {
-    const response = await fetch(`${ENDPOINT}?${query.toString()}`, {
-      headers: { accept: 'application/json' },
-      cf: { cacheEverything: true, cacheTtl: Math.floor(REVALIDATE_MS / 1000) },
-    } as RequestInit & { cf?: Record<string, unknown> });
+    const [response, sea] = await Promise.all([
+      fetch(`${ENDPOINT}?${query.toString()}`, {
+        headers: { accept: 'application/json' },
+        cf: { cacheEverything: true, cacheTtl: Math.floor(REVALIDATE_MS / 1000) },
+      } as RequestInit & { cf?: Record<string, unknown> }),
+      getSeaState(),
+    ]);
     if (!response.ok) throw new Error(`upstream ${response.status}`);
 
     const payload = (await response.json()) as ForecastPayload;
@@ -336,10 +276,11 @@ export async function getWeather(): Promise<WeatherBundle | null> {
     const now: WeatherNow = {
       temp: Math.round(num(current.temperature_2m, days[0].tMax)),
       apparent: Math.round(num(current.apparent_temperature, days[0].tMax)),
-      humidity: Math.round(num(current.relative_humidity_2m, 70)),
+      humidity: Math.round(num(current.relative_humidity_2m, days[0].humidityMean)),
       code: num(current.weather_code, days[0].code),
       label: nowCategory.label,
       category: nowCategory.category,
+      info: nowCategory,
       windMs: Math.round(num(current.wind_speed_10m) * 10) / 10,
       gustMs: Math.round(num(current.wind_gusts_10m) * 10) / 10,
       isDay: num(current.is_day, 1) === 1,
@@ -352,6 +293,7 @@ export async function getWeather(): Promise<WeatherBundle | null> {
       now,
       today: days[0],
       days,
+      sea,
     };
     memo = { at: Date.now(), value: bundle };
     return bundle;
