@@ -37,8 +37,8 @@ const breadcrumbSchema = {
 ---
 <BaseLayout
   title="八幡坂"
-  seoTitle="八幡坂（はちまんざか）観光ガイド｜函館・元町の絶景坂道と行き方"
-  description="北海道函館市・元町から函館港へ下る「八幡坂（はちまんざか）」。Google マップ評価4.4（レビュー3,833件）。市電「末広町」から徒歩約1分の行き方、地図、見どころ、撮影に向く時間帯、周辺カフェと駐車場情報を案内します。"
+  seoTitle="函館・八幡坂の観光ガイド｜アクセス・見どころ・撮影スポット"
+  description="函館の人気観光スポット「八幡坂」を詳しく紹介。港を望む絶景、写真撮影のおすすめ場所、函館駅からの市電アクセス、駐車場、周辺の元町散策まで、初めての観光に役立つ情報をまとめました。"
   image={attraction.image}
   extraSchemas={[faqSchema, breadcrumbSchema]}
 >
@@ -190,7 +190,7 @@ const breadcrumbSchema = {
   <section class="section-space bg-snow/65">
     <div class="container-site">
       <SectionHeading eyebrow="PLAN YOUR VISIT" title="もっと深く、計画する。" lead="訪れる前に背景を知っておくと、同じ坂でも見えてくるものが増えます。目的に合わせて次の中からどうぞ。" />
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {[
           {
             href: '/history',
@@ -209,6 +209,12 @@ const breadcrumbSchema = {
             eyebrow: 'FACILITIES',
             title: '施設・サービスを知る',
             body: 'トイレ・休憩・駐車・給油・充電などを、店名に偏らず種類で中立的に整理しました。',
+          },
+          {
+            href: '/photo-spots',
+            eyebrow: 'PHOTO SPOTS',
+            title: '撮影スポットを探す',
+            body: '坂上からの港の眺め、坂下の入口、冬の灯り。時間帯と構図で選ぶ撮影ポイントをまとめました。',
           },
         ].map((card) => (
           <a href={card.href} class="group paper-card flex h-full flex-col p-8 transition hover:-translate-y-1 hover:shadow-[0_2rem_4rem_rgba(24,52,61,.14)]">

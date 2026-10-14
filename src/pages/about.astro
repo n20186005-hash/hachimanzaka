@@ -6,8 +6,8 @@ import { attraction } from '../data/entity';
 ---
 <BaseLayout
   title="八幡坂を知る"
-  seoTitle="八幡坂の読み方と名前の由来｜函館・元町の坂の歴史と見どころ"
-  description="八幡坂（はちまんざか）の読み方と名前の由来、函館八幡宮との関係、港へ続く眺めの成り立ち、季節ごとの見どころ、撮影時の安全とマナーを紹介します。"
+  seoTitle="函館・八幡坂の歴史と見どころ｜名前の由来・絶景・写真"
+  description="八幡坂（はちまんざか）の読み方と名前の由来、かつての愛称「チャーミーグリーンの坂」、函館八幡宮との関係、港へ続く眺めの成り立ち、季節ごとの見どころ、撮影時の安全とマナーを紹介します。"
   image="/images/hachimanzaka-night.webp"
 >
   <PageHero
@@ -27,6 +27,7 @@ import { attraction } from '../data/entity';
       <div class="prose-jp text-sm leading-8 text-ink-soft md:text-base md:leading-9">
         <p><strong>八幡坂</strong>は「<strong>{attraction.readingJa}</strong>」と読みます。英語表記は {attraction.fullNameEn}。読み方を尋ねる方も多い坂ですが、呼び名はこの一通りです。</p>
         <p>「八幡坂」という名は、かつて坂の上に函館八幡宮があったことに由来します。神社が移転した後も、坂の名として土地の記憶が残りました。</p>
+        <p>函館の風景を伝える愛称として、かつては「<strong>チャーミーグリーンの坂</strong>」とも呼ばれた時期があります。この呼び名の由来は函館市公式観光サイトなどの資料に記録されています（<a href={attraction.govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-harbor/50 underline-offset-4 hover:text-harbor">函館市公式観光サイト「はこぶら」</a>）。現在は「八幡坂」の名で観光案内の表記が統一されています。</p>
         <p>現在よく知られるのは、函館西高等学校前付近から海側を見下ろす景色です。街路樹の間をまっすぐ下る道の先に函館港が開き、旧青函連絡船「摩周丸」が風景の目印になります。</p>
         <p>観光写真では一瞬の景色に見えますが、ここは今も車と人が行き交う生活道路です。坂の両側には学校や住宅があり、観光地と日常が近い距離で共存しています。</p>
       </div>
@@ -62,6 +63,9 @@ import { attraction } from '../data/entity';
   <section class="section-space">
     <div class="container-site">
       <SectionHeading eyebrow="TIME OF DAY" title="光を選んで歩く。" lead="八幡坂は、時間帯で光の方向と街の音が変わります。撮りたい景色と過ごし方から選んでください。" align="center" />
+      <div class="mt-8 flex justify-center">
+        <a href="/photo-spots" class="btn-secondary">撮影スポットとおすすめの時間帯を見る</a>
+      </div>
       <div class="mt-14 grid gap-5 md:grid-cols-3">
         <article class="paper-card p-7 md:p-9">
           <p class="font-mincho text-5xl text-harbor/35">朝</p>

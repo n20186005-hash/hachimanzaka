@@ -12,6 +12,7 @@ const paths = [
   '/facilities',
   '/food',
   '/nearby',
+  '/photo-spots',
   '/memory-card',
   '/credits',
   '/privacy',

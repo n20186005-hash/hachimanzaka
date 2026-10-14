@@ -102,14 +102,14 @@ export const googleRating = {
   rating: 4.4,
   maxRating: 5,
   /** 最新レビュー総件数 */
-  reviewCount: 3833,
-  reviewCountText: '3,833',
+  reviewCount: 3895,
+  reviewCountText: '3,895',
   sourceName: 'Google マップ（Google Maps）のユーザー評価',
-  syncedAt: '2026 年 9 月',
+  syncedAt: '2026 年 10 月',
   sourceNote:
-    'Google マップのユーザー評価より同期（同期時期：2026 年 9 月）。掲載している評価・レビューの著作権は各投稿者および Google マップに帰属します。',
+    'Google マップのユーザー評価より同期（同期時期：2026 年 10 月）。掲載している評価・レビューの著作権は各投稿者および Google マップに帰属します。',
   caption:
-    '評価とレビュー数は Google マップ（Google Maps）のユーザー評価を同期｜同期時期：2026 年 9 月｜Google マップで全評価を見る↗',
+    '評価とレビュー数は Google マップ（Google Maps）のユーザー評価を同期｜同期時期：2026 年 10 月｜Google マップで全評価を見る↗',
   viewAllLabel: 'Google マップで全評価を見る',
   /** 個々のレビュー本文は転載せず、出典リンクのみ提示する（Google 掲載ポリシー対策） */
   note: 'レビュー本文は転載していません。内容は Google マップ上のユーザー投稿をご確認ください。',
@@ -204,7 +204,7 @@ export interface SourceEntry {
 export const sources: SourceEntry[] = [
   {
     name: 'Google マップ｜八幡坂のユーザー評価',
-    detail: '評価・レビュー数｜同期時期：2026 年 9 月｜出典：Google マップのユーザー評価（著作権は各投稿者および Google マップに帰属）',
+    detail: '評価・レビュー数｜同期時期：2026 年 10 月｜出典：Google マップのユーザー評価（著作権は各投稿者および Google マップに帰属）',
     url: mapsShareUrl,
   },
   {

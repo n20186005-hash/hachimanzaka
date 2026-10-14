@@ -35,6 +35,7 @@ export const navigation: NavigationItem[] = [
   { href: '/facilities', label: '施設・サービス', short: '施設' },
   { href: '/food', label: '周辺グルメ', short: '食事' },
   { href: '/nearby', label: '周辺散策', short: '散策' },
+  { href: '/photo-spots', label: '撮影スポット', short: '撮影' },
   { href: '/memory-card', label: '旅の記念カード', short: '記念カード' },
 ];
 

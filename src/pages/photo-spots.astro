@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import { attraction, type FaqItem } from '../data/entity';
+
+/** このページ専用の FAQ（FAQPage 構造化データとしても出力する） */
+const photoFaqs: FaqItem[] = [
+  {
+    question: '八幡坂で一番良い写真が撮れる場所はどこですか？',
+    answer: '代表的な構図は、函館西高等学校前付近から坂を上がって振り返り、まっすぐ下る道の先に函館港を収めるものです。坂の下・末広町停留場からは、坂が海へ向かって延びる全体像が撮れます。どちらも歩道から、車道に出ずに撮影してください。',
+  },
+  {
+    question: '八幡坂の夜の撮影はいつがおすすめですか？',
+    answer: '冬の期間に周辺でイルミネーションが点灯すると、雪と灯りの青い時間が生まれます。開催時期は年ごとに変わるため、訪問前に函館市の公式情報でご確認ください。点灯していない季節でも、日没後の街灯と港の光が穏やかな夜の風景になります。',
+  },
+  {
+    question: '三脚を使ってもいいですか？',
+    answer: '八幡坂は歩行者専用道路ではなく、車と人が行き交う生活道路です。混雑時の大型三脚や長時間の場所占有は避け、通行できる幅を常に残してください。冬は凍結や積雪があるため、足元より先に画面を見ないよう注意しましょう。',
+  },
+  {
+    question: '一番きれいに撮れる時間帯は？',
+    answer: '朝は人通りが比較的少なく、港側の空気も澄みやすい時間です。夕方は建物や街路樹に斜めの光が入り、立体感が増します。撮りたい表情によって朝と夕方を使い分けるのがおすすめです。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${attraction.siteUrl}/photo-spots#faq`,
+  mainEntity: photoFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: new URL('/', attraction.siteUrl).href },
+    { '@type': 'ListItem', position: 2, name: '八幡坂の撮影スポット', item: new URL('/photo-spots', attraction.siteUrl).href },
+  ],
+};
+---
+<BaseLayout
+  title="撮影スポット"
+  seoTitle="八幡坂の撮影スポット｜写真・夜・夕景のおすすめ時間帯"
+  description="八幡坂（はちまんざか）で写真を撮るなら。坂上からの港の眺め、坂下の入口、冬のイルミネーション、朝と夕方の光。構図と時間帯で選ぶ撮影ポイントとマナーをまとめました。"
+  image="/images/hachimanzaka-night.webp"
+  extraSchemas={[faqSchema, breadcrumbSchema]}
+>
+  <PageHero
+    eyebrow="PHOTO SPOTS OF HACHIMANZAKA"
+    title="八幡坂の撮影スポット"
+    lead="一本の坂が、時間と季節で全く違う表情になります。どこから撮り、いつ訪れるか。構図と光で選ぶポイントをまとめました。"
+    image="/images/hachimanzaka-summer.webp"
+    imageAlt="夏の八幡坂と函館港の眺め"
+    position="center 55%"
+  />
+
+  <section class="section-space">
+    <div class="container-site">
+      <SectionHeading eyebrow="WHERE TO SHOOT" title="三つの視点で、構図を選ぶ。" lead="八幡坂は「坂上」「坂下」「夜の灯り」で撮れる景色が変わります。安全な歩道から、車道には出ずに撮影してください。" />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="paper-card overflow-hidden">
+          <img src="/images/hachimanzaka-summer.webp" alt="函館西高等学校前付近から望む八幡坂と函館港" width="2400" height="1600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+          <div class="p-7">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">坂の上</p>
+            <h2 class="font-mincho mt-2 text-2xl font-semibold tracking-[0.05em]">港を見下ろす定番構図</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">函館西高等学校前付近から坂を上がり、振り返るとまっすぐ下る道の先に函館港が開きます。街路樹の間を抜ける軸線が、八幡坂を代表する一枚になります。</p>
+          </div>
+        </article>
+        <article class="paper-card overflow-hidden">
+          <img src="/images/orthodox-church.webp" alt="末広町停留場から見上げる八幡坂" width="2400" height="1600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+          <div class="p-7">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">坂の下</p>
+            <h2 class="font-mincho mt-2 text-2xl font-semibold tracking-[0.05em]">入口からの全体像</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">市電「末広町」から坂の入口へ。山側を見上げると、坂が海へ向かって延びる全体のラインが撮れます。ベイエリアへのつながりもこの位置から分かりやすいです。</p>
+          </div>
+        </article>
+        <article class="paper-card overflow-hidden">
+          <img src="/images/hachimanzaka-night.webp" alt="冬のイルミネーションに彩られた八幡坂" width="2400" height="1600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+          <div class="p-7">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-brick">夜の灯り</p>
+            <h2 class="font-mincho mt-2 text-2xl font-semibold tracking-[0.05em]">雪と青い時間</h2>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">冬のイルミネーション期間は、雪面に灯りがにじむ幻想的な夜になります。点灯時期は年ごとに変わるため、事前に公式情報をご確認ください。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/70">
+    <div class="container-site">
+      <SectionHeading eyebrow="TIME OF DAY" title="光の向きで、撮る時間を。" lead="同じ場所でも、朝と夕方では街の表情が変わります。過ごし方と撮りたい一枚から選んでください。" align="center" />
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        <article class="paper-card p-7 md:p-9">
+          <p class="font-mincho text-5xl text-harbor/35">朝</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">静かな輪郭</h3>
+          <p class="mt-4 text-sm leading-7 text-ink-soft">人通りが比較的少なく、港側の空気も澄みやすい時間。道路の安全を確認しながら、歩道から落ち着いて撮影できます。</p>
+        </article>
+        <article class="paper-card p-7 md:p-9">
+          <p class="font-mincho text-5xl text-gold/55">夕</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">海へ落ちる光</h3>
+          <p class="mt-4 text-sm leading-7 text-ink-soft">建物や街路樹に斜めの光が入り、立体感が増す頃。日没前後は混みやすいため、通行を最優先にしてください。</p>
+        </article>
+        <article class="paper-card bg-ink p-7 text-paper md:p-9">
+          <p class="font-mincho text-5xl text-sea/55">夜</p>
+          <h3 class="font-mincho mt-5 text-xl font-semibold tracking-[0.08em]">灯りの青</h3>
+          <p class="mt-4 text-sm leading-7 text-paper/70">冬のイルミネーション期間は周辺が灯ります。点灯期間は年ごとに変わるため、直前に公式情報をご確認ください。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+      <figure class="overflow-hidden rounded-[2rem] shadow-[0_2rem_5rem_rgba(24,52,61,.15)]">
+        <img src="/images/hachimanzaka-summer.webp" alt="四季で色が変わる八幡坂の街路樹" width="2400" height="1595" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+      </figure>
+      <div>
+        <SectionHeading eyebrow="FOUR SEASONS" title="季節が、坂の色を変える。" />
+        <div class="mt-9 grid gap-4 sm:grid-cols-2">
+          {[
+            ['春', '雪解けの水気を含んだ空気と、淡い街路樹。朝の散策向きです。'],
+            ['夏', '濃い緑と港の青。日差しを避けるなら朝か夕方がおすすめです。'],
+            ['秋', '街路樹の色と煉瓦の赤が響き合い、元町の建築散歩に合います。'],
+            ['冬', '雪で音が吸われ、坂の直線が際立ちます。防滑靴と防寒を忘れずに。'],
+          ].map(([season, text]) => (
+            <div class="rounded-2xl border border-ink/10 bg-paper p-5">
+              <p class="font-mincho text-lg font-semibold text-brick">{season}</p>
+              <p class="mt-2 text-sm leading-7 text-ink-soft">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="manners" class="section-space scroll-mt-24">
+    <div class="container-site">
+      <div class="rounded-[2rem] border border-brick/25 bg-[linear-gradient(135deg,#fffdf7,#f3ede1)] p-7 md:p-12">
+        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p class="eyebrow">PHOTO MANNERS</p>
+            <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.07em] md:text-5xl">景色より先に、<br />安全を見る。</h2>
+            <a href="/about#manners" class="btn-secondary mt-7">撮影マナーの詳細を見る</a>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {[
+              ['車道に入らない', '八幡坂は歩行者専用道路ではありません。撮影は歩道上から行い、車の往来を妨げないでください。'],
+              ['学校・私有地に入らない', '周辺には学校や住宅があります。門、敷地、駐車場などへの無断立ち入りは避けましょう。'],
+              ['三脚は周囲を確認', '混雑時の大型三脚や長時間の場所占有は控え、通行できる幅を常に残してください。'],
+              ['冬は足元を優先', '雪面や凍結路で画面を見ながら歩かず、立ち止まってから撮影してください。'],
+            ].map(([title, text], index) => (
+              <div class="rounded-2xl bg-paper p-5 shadow-sm">
+                <span class="text-[10px] font-bold tracking-[0.18em] text-brick">0{index + 1}</span>
+                <h3 class="font-mincho mt-2 text-lg font-semibold tracking-[0.05em]">{title}</h3>
+                <p class="mt-2 text-sm leading-7 text-ink-soft">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-ink text-paper">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold tracking-[0.24em] text-sea">PLAN YOUR SHOOT</p>
+          <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.06em] md:text-5xl">撮影の前に、行き方と時期を。</h2>
+          <p class="mt-5 text-sm leading-8 text-paper/70 md:text-base">最寄りの市電「末広町」から徒歩約1分。天候や積雪、イルミネーションの時期を確認してから出かけましょう。</p>
+        </div>
+        <a href="/access" class="btn-secondary !border-paper/30 !bg-paper/5 !text-paper hover:!bg-paper/10">交通案内を見る</a>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <a href="/access" class="group paper-card flex h-full flex-col p-8 transition hover:-translate-y-1 hover:shadow-[0_2rem_4rem_rgba(24,52,61,.14)]">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-sea">ACCESS</p>
+          <h3 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">函館駅からの行き方</h3>
+          <p class="mt-4 text-sm leading-7 text-paper/70">市電「末広町」から徒歩約1分。坂の入口と眺望点の違いも確認できます。</p>
+        </a>
+        <a href="/seasons" class="group paper-card flex h-full flex-col p-8 transition hover:-translate-y-1 hover:shadow-[0_2rem_4rem_rgba(24,52,61,.14)]">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-sea">SEASONS</p>
+          <h3 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">季節と時間を選ぶ</h3>
+          <p class="mt-4 text-sm leading-7 text-paper/70">四半期の戦略表と、気象・海の総合分析から最適な訪問時期を読みます。</p>
+        </a>
+        <a href="/about" class="group paper-card flex h-full flex-col p-8 transition hover:-translate-y-1 hover:shadow-[0_2rem_4rem_rgba(24,52,61,.14)]">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-sea">ABOUT</p>
+          <h3 class="font-mincho mt-3 text-2xl font-semibold leading-[1.5] tracking-[0.04em]">坂の名前と見どころ</h3>
+          <p class="mt-4 text-sm leading-7 text-paper/70">名前の由来や、かつての愛称「チャーミーグリーンの坂」についても紹介しています。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    id="faq"
+    title="八幡坂の撮影｜よくある質問"
+    lead="撮影場所・時間帯・マナーについて多く寄せられる質問をまとめました。"
+    items={photoFaqs}
+  />
+
+  <SourcesSection
+    lead="所在地、市電末広町から徒歩約1分、撮影マナー、イルミネーションの時期は以下の一次情報源を確認して作成しています。最新情報は各出典サイトをご確認ください。"
+  />
+</BaseLayout>
