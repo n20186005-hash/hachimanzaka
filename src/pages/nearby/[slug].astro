@@ -11,9 +11,10 @@ export function getStaticPaths() {
 }
 const { spot } = Astro.props as { spot: (typeof guides)[number] };
 const map = mapUrl(spot);
+const imageAlt = spot.imageAlt ?? spot.name;
 const [latitude, longitude] = spot.coords.split(',').map(Number);
 const directions = new URL('https://www.google.com/maps/dir/');
-directions.search = new URLSearchParams({ api: '1', destination: spot.coords }).toString();
+directions.search = new URLSearchParams({ api: '1', destination: spot.visitorCoords ?? spot.coords }).toString();
 const url = new URL(guidePath(spot), Astro.site ?? Astro.url).href;
 const related = spot.related.map((slug) => guides.find((guide) => guide.slug === slug)).filter((guide) => guide !== undefined);
 const faq = [
@@ -37,8 +38,8 @@ const schema = {
   sameAs: spot.source,
 };
 ---
-<BaseLayout title={spot.name} seoTitle={`${spot.name}｜見どころ・行き方・見学の目安｜函館`} description={spot.lead} image={spot.image} imageAlt={spot.name} extraSchemas={[schema]}>
-  <PageHero eyebrow={spot.area} title={spot.name} lead={spot.lead} image={spot.image} imageAlt={spot.name}>
+<BaseLayout title={spot.name} seoTitle={`${spot.name}｜見どころ・行き方・見学の目安｜函館`} description={spot.lead} image={spot.image} imageAlt={imageAlt} extraSchemas={[schema]}>
+  <PageHero eyebrow={spot.area} title={spot.name} lead={spot.lead} image={spot.image} imageAlt={imageAlt}>
     <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
       <a href={map} class="btn-primary" target="_blank" rel="noopener noreferrer">地図・口コミを見る</a>
       {spot.hours && <a class="underline underline-offset-4" href="#visit">見学時間</a>}
@@ -58,6 +59,7 @@ const schema = {
         <div><dt class="font-bold">料金</dt><dd>{spot.fee ?? '料金の案内は下記の施設情報をご覧ください。'}</dd></div>
         <div><dt class="font-bold">交通</dt><dd>{spot.access}</dd></div>
       </dl>
+      {spot.imageNote && <p class="mt-5 text-sm text-ink-soft">{spot.imageNote}</p>}
       <ul class="mt-5 flex flex-wrap gap-4 text-sm">
         {spot.official && <li><a class="underline underline-offset-4" href={spot.official}>施設の案内</a></li>}
         <li><a class="underline underline-offset-4" href={spot.source}>施設情報・写真掲載元（はこぶら{spot.photoCredit && `・${spot.photoCredit}`}）</a></li>
@@ -75,7 +77,7 @@ const schema = {
       <p class="mt-4 leading-8">市電で西部地区を巡る旅なら函館駅前、夜の港にも立ち寄るならベイエリアを宿の候補に。</p>
       <div class="mt-6 flex flex-wrap gap-4">
         <a class="btn-secondary" href={map} target="_blank" rel="noopener noreferrer">{spot.name}の地図・評価・口コミ</a>
-        <a class="btn-secondary" href={directions.href} target="_blank" rel="noopener noreferrer">{spot.name}への経路</a>
+        <a class="btn-secondary" href={directions.href} target="_blank" rel="noopener noreferrer">{spot.visitorLabel ?? `${spot.name}への経路`}</a>
         <a class="btn-secondary" href="/access">八幡坂の交通案内</a>
       </div>
       <ul class="mt-6 flex flex-wrap gap-4 text-sm">{related.map((guide) => <li><a class="underline" href={guidePath(guide)}>{guide.name}</a></li>)}</ul>

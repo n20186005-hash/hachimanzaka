@@ -841,7 +841,8 @@
     "next": "旧ロシア領事館と山上大神宮を同じ船見町の散歩に組み込めます。",
     "related": [
       "old-russian-consulate",
-      "yamanoue-shrine"
+      "yamanoue-shrine",
+      "funami-park"
     ],
     "source": "https://www.hakobura.jp/spots/581",
     "image": "/images/nearby/saiwaizaka.webp",
@@ -1115,5 +1116,100 @@
     "manager": "住三吉神社",
     "managerSource": "https://www.hakobura.jp/spots/652",
     "photoCredit": "函館新聞社"
+  },
+  {
+    "slug": "benten-daiba-site",
+    "lead": "函館どつく前で、箱館港を守った砲台の跡と入舟児童公園の説明板をたどります。",
+    "about": "弁天台場は武田斐三郎が設計し、1863年に完成した海防の砲台です。箱館戦争で旧幕府軍が守備し、明治期の港湾改良に伴って解体されました。跡地は現在の函館どつくの敷地にあり、石材の一部が入舟町の防波堤に使われています。",
+    "tip": "観光の立ち寄り先は入舟児童公園です。公園の説明板と新選組最後の地碑を見て、電車通りの向かいにあった台場を地図で確認します。造船所の敷地や職員用通路には入らないでください。",
+    "duration": "説明板・碑の見学に10〜15分。",
+    "route": [
+      "函館どつく前電停で下車し、入舟児童公園へ",
+      "説明板と新選組最後の地碑を見学する",
+      "公道から造船所側を見て、台場の位置と港との関係を確認する"
+    ],
+    "photo": "公園内で説明板を撮影できます。掲載写真は撤去前の標柱を写した記録写真です。",
+    "next": "船入澗防波堤へ進むと、台場が解体された後に石材がどう使われたかをたどれます。",
+    "related": [
+      "funairima-breakwater",
+      "funami-park"
+    ],
+    "official": "https://www.hakobura.jp/spots/673",
+    "hours": "跡地への立ち入りはできません。説明板は入舟児童公園で見学できます。",
+    "fee": "入舟児童公園の見学は無料。",
+    "access": "函館市電「函館どつく前」電停から入舟児童公園へ。案内板の位置は下の経路リンクで確認できます。",
+    "visitorCoords": "41.772906,140.704188",
+    "visitorLabel": "入舟児童公園の説明板への経路",
+    "imageAlt": "弁天台場跡の撤去前の標柱（記録写真）",
+    "imageNote": "撤去前の標柱を写した記録写真。現在の説明板は入舟児童公園にあります。",
+    "name": "弁天台場跡",
+    "area": "船見・弁天",
+    "address": "函館市弁天町20",
+    "coords": "41.774202,140.704102",
+    "image": "/images/nearby/benten-daiba-site.webp",
+    "source": "https://www.hakobura.jp/spots/554"
+  },
+  {
+    "slug": "funairima-breakwater",
+    "lead": "入舟漁港で、弁天台場の石を受け継いだ明治の石積み防波堤を見ます。",
+    "about": "1899年に完成した防波堤です。廣井勇の設計・監督のもと、台場の石材とコンクリートブロックを組み合わせて造られました。土木学会の選奨土木遺産「旧函館港湾施設群」の一部です。",
+    "tip": "漁港の作業を優先し、陸側の通行できる場所から見学します。防波堤の先端、係留設備のそば、立入制限のある場所へ進まないでください。",
+    "duration": "陸側からの見学に15〜25分。",
+    "route": [
+      "函館どつく前電停から入舟漁港方面へ歩く",
+      "通行表示を確認し、陸側から石積みと港口の向きを見る",
+      "来た道を戻り、電停近くで弁天台場跡の説明板も読む"
+    ],
+    "photo": "通行できる陸側から、石積みと港口の水面を横長に収めましょう。防波堤上を撮影場所にしないでください。",
+    "next": "弁天台場跡の説明板と合わせると、幕末の砲台から明治の漁港へ石材が受け継がれた流れが分かります。",
+    "related": [
+      "benten-daiba-site",
+      "funami-park"
+    ],
+    "official": "https://www.hkd.mlit.go.jp/hk/tikkou/mt6nfj000000co30.html",
+    "manager": "国土交通省北海道開発局 函館開発建設部（土木学会の選定資料に記載）",
+    "managerSource": "https://www.jsce.or.jp/branch/hokkaido/_contents/isan/pdf/hakodate.pdf",
+    "hours": "陸側からの屋外見学。作業区域と通行の表示に従ってください。",
+    "fee": "陸側からの見学は無料。",
+    "access": "函館市電「函館どつく前」電停から函館漁港まで徒歩約5分。",
+    "imageAlt": "函館漁港の船入澗防波堤の石積みと港口",
+    "name": "函館漁港 船入澗防波堤",
+    "area": "船見・弁天",
+    "address": "函館市入舟町4-4",
+    "coords": "41.773492,140.700376",
+    "image": "/images/nearby/funairima-breakwater.webp",
+    "source": "https://www.hakobura.jp/spots/674"
+  },
+  {
+    "slug": "funami-park",
+    "lead": "幸坂の上にある旧小学校跡地の公園で、函館港と市街を見渡します。",
+    "about": "旧西小学校の跡地を整備した高台の公園です。海沿いの弁天・入舟を歩いた後に訪れると、造船所や市街と港の位置関係を見渡せます。",
+    "tip": "坂道を上る区間があります。園内で休憩し、雪や凍結がある日は坂の下りに余裕を取ってください。",
+    "duration": "園内散策に20〜30分。電停からの移動は別。",
+    "route": [
+      "大町電停から船見町の高台へ上る",
+      "公園の入口から見晴らしのよい園内へ進む",
+      "港と市街を見渡した後、幸坂方面へ戻る"
+    ],
+    "photo": "園内から港と対岸の山並みを横長に収めます。前景を入れたいときは、遊具の利用者を避けて構図を選びましょう。",
+    "next": "幸坂を下る途中で旧ロシア領事館の外観を眺め、函館どつく前から弁天と入舟の海沿いへ移れます。",
+    "related": [
+      "saiwaizaka",
+      "old-russian-consulate",
+      "benten-daiba-site"
+    ],
+    "official": "https://www.city.hakodate.hokkaido.jp/docs/2021062800092/",
+    "manager": "函館市公園管理コンソーシアム（指定管理者）",
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032900129/",
+    "hours": "通年開園。",
+    "fee": "入園無料。",
+    "access": "函館市電「大町」電停から徒歩約20分。現地に無料駐車場があります。",
+    "imageAlt": "船見公園から望む函館港とハート形のモニュメント",
+    "name": "船見公園",
+    "area": "船見・弁天",
+    "address": "函館市船見町14",
+    "coords": "41.766759,140.70228",
+    "image": "/images/nearby/funami-park.webp",
+    "source": "https://www.hakobura.jp/spots/969"
   }
 ]
