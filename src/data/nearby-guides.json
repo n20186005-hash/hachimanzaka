@@ -27,7 +27,20 @@
     "fee": "200円（拝観献金）",
     "official": "http://orthodox-hakodate.jp/",
     "manager": "函館ハリストス正教会",
-    "managerSource": "http://orthodox-hakodate.jp/"
+    "managerSource": "http://orthodox-hakodate.jp/",
+    "feature": "白い壁に緑の屋根が重なり、鐘楼は坂の下からでも教会の目印になります。正面だけでなく、境内の公開通路から聖堂の屋根が段をなす様子も見てみましょう。",
+    "planning": "市電からは坂を上るため、先に教会を訪ね、帰りに八幡坂を港側へ下ると上り返しを減らせます。",
+    "extraFaq": {
+      "question": "鐘はいつでも聞けますか？",
+      "answer": "鐘を聞くための時刻は、礼拝や教会の行事案内を確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/orthodox-church-detail.webp",
+      "alt": "夕暮れに白い壁と鐘楼が浮かぶ函館ハリストス正教会",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/524"
+    }
   },
   {
     "slug": "old-public-hall",
@@ -57,7 +70,20 @@
     "fee": "一般300円、学生・生徒・児童150円。共通券あり",
     "official": "https://hakodate-kokaido.jp/",
     "manager": "名美興業株式会社（指定管理者）",
-    "managerSource": "https://www.city.hakodate.hokkaido.jp/inspection/docs/2025121700200/"
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/inspection/docs/2025121700200/",
+    "feature": "正面の左右対称の構成を見たら、館内では天井の高さと大広間の広がりを比べてください。港に面したバルコニーの位置から、建物が高台にある意味も分かります。",
+    "planning": "入館する日は元町公園の散策より先に受付時刻を確認します。館内見学の時間を取った後なら、港側へ下る行程を組みやすくなります。",
+    "extraFaq": {
+      "question": "公園から建物の正面を見られますか？",
+      "answer": "元町公園側から建物の外観を見られます。大広間やバルコニーは館の公開案内をご確認ください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/old-public-hall-detail.webp",
+      "alt": "旧函館区公会堂の大広間と照明",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/512"
+    }
   },
   {
     "slug": "kanemori-red-brick",
@@ -87,7 +113,20 @@
     "fee": "倉庫街の散策は無料。買い物・食事・イベントは別料金。",
     "official": "https://hakodate-kanemori.com/",
     "manager": "金森商船株式会社",
-    "managerSource": "https://hakodate-kanemori.com/company"
+    "managerSource": "https://hakodate-kanemori.com/company",
+    "feature": "低い軒、繰り返す開口部、煉瓦の壁面は、店が入った今も倉庫としての骨格を伝えています。運河を渡る前後で、水際を向く壁と通りに面した壁の違いを比べられます。",
+    "planning": "写真を優先するなら先に七財橋と運河を歩き、買い物や食事を後に回すと荷物を持って移動する距離を減らせます。",
+    "extraFaq": {
+      "question": "店に入らずに運河を歩けますか？",
+      "answer": "屋外の歩行スペースから倉庫群と運河を見られます。店舗とイベントの利用は各施設の案内に従ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/kanemori-red-brick-detail.webp",
+      "alt": "夕暮れの運河を挟んで並ぶ金森赤レンガ倉庫",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/899"
+    }
   },
   {
     "slug": "motomachi-park",
@@ -117,7 +156,20 @@
     "fee": "入園無料。周辺の屋内施設は別料金の場合があります。",
     "manager": "函館市住宅都市施設公社",
     "managerSource": "https://www.hakodate-jts-kosya.jp/park/motomachi/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "園路の段差を上がると港が開け、山側には公会堂や旧庁舎の屋根が見えます。園そのものと園内外の建物を別々に眺めると、行政施設が集まった高台の構成が分かります。",
+    "planning": "基坂の上りと建物見学を同日に組むなら、園内の休憩を挟み、来た道を港へ下るか教会群の側へ進むかを選べます。",
+    "extraFaq": {
+      "question": "園内の建物も常時入れますか？",
+      "answer": "園路は常時開園です。旧公会堂などの建物には個別の開館時間と見学条件があります。"
+    },
+    "gallery": {
+      "image": "/images/nearby/motomachi-park-detail.webp",
+      "alt": "元町公園の園路から見える旧北海道庁函館支庁庁舎",
+      "width": 800,
+      "height": 536,
+      "source": "https://www.hakobura.jp/spots/365"
+    }
   },
   {
     "slug": "motomachi-catholic-church",
@@ -146,7 +198,20 @@
     "hours": "10:00～16:00（日曜日の午前中、礼拝時を除く）",
     "official": "http://motomachi.holy.jp/",
     "manager": "カトリック元町教会",
-    "managerSource": "http://motomachi.holy.jp/"
+    "managerSource": "http://motomachi.holy.jp/",
+    "feature": "大三坂からは尖塔が先に見えます。正面に近づいて塔の垂直線と入口まわりを見比べると、隣接する正教会とは異なる建物の輪郭がよく分かります。",
+    "planning": "内部見学を予定するなら、日曜午前や礼拝の時間と重ならないように公開案内を確認し、先に周辺の坂を歩く余裕を取ります。",
+    "extraFaq": {
+      "question": "聖堂内で写真を撮れますか？",
+      "answer": "撮影の可否は入口の掲示に従います。礼拝や祈りの妨げになるときは外観の見学に切り替えましょう。"
+    },
+    "gallery": {
+      "image": "/images/nearby/motomachi-catholic-church-detail.webp",
+      "alt": "灯りがともるカトリック元町教会の尖塔と側面",
+      "width": 800,
+      "height": 545,
+      "source": "https://www.hakobura.jp/spots/513"
+    }
   },
   {
     "slug": "mount-hakodate-ropeway",
@@ -176,7 +241,20 @@
     "fee": "有料。普通運賃、片道・往復運賃はロープウェイの運行案内へ。",
     "official": "https://334.co.jp/",
     "manager": "函館山ロープウェイ株式会社",
-    "managerSource": "https://334.co.jp/"
+    "managerSource": "https://334.co.jp/",
+    "feature": "山麓から上がると屋根が足元に広がり、山頂では港側と津軽海峡側の二つの水面を見分けられます。夜景を撮る前に、明るいうちに海岸線の形を眺めると地形が分かりやすくなります。",
+    "planning": "山麓駅に着いたら復路の最終時刻と混雑を確認し、下山の待ち時間を取ったうえで山頂を歩きます。",
+    "extraFaq": {
+      "question": "強風の日はどう予定を組みますか？",
+      "answer": "運行案内を出発前に確認します。見合わせの日は元町の教会や港側の散策に切り替えられます。"
+    },
+    "gallery": {
+      "image": "/images/nearby/mount-hakodate-ropeway-detail.webp",
+      "alt": "函館山ロープウェイのゴンドラと山麓側の設備",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/398"
+    }
   },
   {
     "slug": "british-consulate",
@@ -207,7 +285,20 @@
     "official": "https://www.fbcoh.net/",
     "manager": "函館市旧イギリス領事館（開港記念館）施設活用プロジェクトチーム",
     "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2026032600016/file_contents/D-1.pdf",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "基坂側から門と建物の距離を見たあと、公開中の庭から窓の並びを眺めると、外交施設が高台の街並みにどう収まっていたかが見えてきます。",
+    "planning": "旧公会堂も入館する場合は、両館の最終入館と当日の共通券の案内を確認します。坂を繰り返し上らずに二館を回れます。",
+    "extraFaq": {
+      "question": "庭と館内は同じように見学できますか？",
+      "answer": "庭と展示室の利用条件は施設案内で確認してください。館内を見る日は入館受付の時間を別に見込みます。"
+    },
+    "gallery": {
+      "image": "/images/nearby/british-consulate-detail.webp",
+      "alt": "旧イギリス領事館の室内展示",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/507"
+    }
   },
   {
     "slug": "st-johns-church",
@@ -237,7 +328,20 @@
     "official": "http://nskk-hokkaido.jp/church/hakodate.html",
     "manager": "日本聖公会 函館聖ヨハネ教会",
     "managerSource": "http://nskk-hokkaido.jp/church/hakodate.html",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "高い位置からは十字形の屋根が分かり、通りから近づくと壁面と入口の構成に目が移ります。尖塔や緑の屋根を持つ周辺の聖堂と比較すると違いがはっきりします。",
+    "planning": "チャチャ登りは勾配が急なので、教会の外観と同日に楽しむなら足元が乾いている日に短い区間だけ上ると回りやすくなります。",
+    "extraFaq": {
+      "question": "通年で内部を見学できますか？",
+      "answer": "公開には季節があります。館内を目的にするときは教会の案内を確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/st-johns-church-detail.webp",
+      "alt": "夜に照らされた函館聖ヨハネ教会",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/525"
+    }
   },
   {
     "slug": "motoizaka",
@@ -266,7 +370,20 @@
     "hours": "屋外の散策。現地の通行案内に従ってください。",
     "fee": "無料",
     "manager": "函館市（市道基坂通）",
-    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/"
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/",
+    "feature": "坂下から公会堂が正面に収まるのは、港と行政施設のあった高台を結ぶ道の向きによります。坂の途中では領事館の門、上では公園の入口と、視線の行き先が変わります。",
+    "planning": "上りを短くしたい日は元町公園側を先に訪ね、坂を下って末広町の電停へ向かいましょう。",
+    "extraFaq": {
+      "question": "公会堂を写真に入れるならどちらから？",
+      "answer": "坂下の歩道から見上げると公会堂を道の先に収められます。車道の正面に出る必要はありません。"
+    },
+    "gallery": {
+      "image": "/images/nearby/motoizaka-detail.webp",
+      "alt": "基坂の車道と沿道の並木",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/479"
+    }
   },
   {
     "slug": "daisanzaka",
@@ -295,7 +412,20 @@
     "hours": "屋外の散策。現地の通行案内に従ってください。",
     "fee": "無料",
     "manager": "函館市（市道末広8号線）",
-    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/"
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/",
+    "feature": "石畳の目地を手前に入れると坂の勾配が伝わります。上部で現れるカトリック教会の尖塔と、坂沿いの住宅の低い屋根の差にも注目してください。",
+    "planning": "坂を下る日も、濡れた石畳や凍結があるときは歩幅を小さくし、撮影は平らで人の流れを外れた位置で行います。",
+    "extraFaq": {
+      "question": "カトリック元町教会まで道なりに行けますか？",
+      "answer": "大三坂沿いに教会が立っています。見学入口は現地の門と掲示で確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/daisanzaka-detail.webp",
+      "alt": "大三坂沿いに立つ洋風建築",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/480"
+    }
   },
   {
     "slug": "nijukkenzaka",
@@ -324,7 +454,20 @@
     "hours": "屋外の散策。現地の通行案内に従ってください。",
     "fee": "無料",
     "manager": "函館市（市道二十間坂通）",
-    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/"
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2014022800539/",
+    "feature": "並木と広い道路がつくる長い見通しが、細い坂道の多い元町では際立ちます。坂上の寺院の大屋根を目印にすると、道幅と奥行きを一緒に観察できます。",
+    "planning": "十字街側から上るなら、寺院を見た後に教会群へ横移動する行程が組めます。下りを選ぶ場合は市電通りまで歩道を使います。",
+    "extraFaq": {
+      "question": "広い車道を途中で渡れますか？",
+      "answer": "反対側の歩道へ移るときは交差点の横断箇所を使ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/nijukkenzaka-detail.webp",
+      "alt": "二十間坂の上から見える函館別院の大屋根",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/487"
+    }
   },
   {
     "slug": "chacha-nobori",
@@ -351,7 +494,21 @@
     "access": "函館市電の「十字街」電停から徒歩約10分。",
     "coords": "41.762759,140.712795",
     "hours": "屋外の散策。現地の通行案内に従ってください。",
-    "fee": "無料"
+    "fee": "無料",
+    "feature": "短い距離で目の高さが変わり、教会の屋根が重なって見えるのがこの坂の特徴です。坂の入口で見える建物と少し上がった位置の見え方を比べてください。",
+    "planning": "凍結や雨で足元に不安がある日は、教会群の入口側で屋根を眺めて折り返すと急な下りを避けられます。",
+    "extraFaq": {
+      "question": "坂の上まで行かないと景色は見えませんか？",
+      "answer": "教会群の側からでも屋根が見えます。混雑や路面に応じて折り返す場所を決めましょう。"
+    },
+    "managementNote": "教会の敷地と坂道では見学範囲が異なります。坂を歩く場合も、教会へ入る場合も現地の掲示に従ってください。",
+    "gallery": {
+      "image": "/images/nearby/chacha-nobori-detail.webp",
+      "alt": "チャチャ登りの斜面と屋根が見える歩道",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/597"
+    }
   },
   {
     "slug": "funadama-shrine",
@@ -379,7 +536,20 @@
     "coords": "41.763496,140.710251",
     "manager": "船魂神社",
     "managerSource": "https://www.hakobura.jp/spots/646",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "洋館や教会が続く元町で、鳥居と石段が参道の軸をつくります。門前から社殿へ向かう見通しに目を向けると、街路と境内の違いが分かります。",
+    "planning": "元町公園から立ち寄るなら、参拝を済ませてから公会堂や基坂へ向かうと坂を上り返す回数を減らせます。",
+    "extraFaq": {
+      "question": "写真を撮る場所はどこですか？",
+      "answer": "参道の脇で鳥居と石段を収め、階段や社殿前で参拝者の通り道を塞がないようにしましょう。"
+    },
+    "gallery": {
+      "image": "/images/nearby/funadama-shrine-detail.webp",
+      "alt": "船魂神社の鳥居と参道入口",
+      "width": 800,
+      "height": 532,
+      "source": "https://www.hakobura.jp/spots/646"
+    }
   },
   {
     "slug": "old-soma-residence",
@@ -409,7 +579,20 @@
     "fee": "有料。公開期間と入館料は住宅の公式案内へ。",
     "official": "https://www.kyusoumake.com/",
     "manager": "バリューマネジメント株式会社（事業運営）",
-    "managerSource": "https://www.kyusoumake.com/information/357.html"
+    "managerSource": "https://www.kyusoumake.com/information/357.html",
+    "feature": "門と屋根の重なりから、港を見下ろす斜面に建てられた商家の規模が伝わります。公開日は主屋の意匠と、通りから見える外観との違いにも注目できます。",
+    "planning": "一般公開日と宿泊施設の利用範囲は別々に確認し、閉館日は元町公園から公道沿いの外観見学へ切り替えましょう。",
+    "extraFaq": {
+      "question": "宿泊の予約が必要ですか？",
+      "answer": "一般公開の案内がある日は見学条件に従えます。宿泊施設の利用案内とは分けて確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/old-soma-residence-detail.webp",
+      "alt": "旧相馬家住宅の庭と建物沿いの石の通路",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/491"
+    }
   },
   {
     "slug": "motomachi-waterworks",
@@ -439,7 +622,20 @@
     "official": "http://www.city.hakodate.hokkaido.jp/docs/2014022500477/",
     "manager": "函館市企業局上下水道部",
     "managerSource": "http://www.city.hakodate.hokkaido.jp/docs/2014022500477/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "教会や洋館の装飾とは異なり、配水施設は地形を利用する配置そのものが見どころです。公開園路から市街を見下ろすと、設備と高台の関係が分かります。",
+    "planning": "構内公開は季節によって変わります。元町散策の予定に入れる日は函館市企業局の案内を確認してください。",
+    "extraFaq": {
+      "question": "柵の先まで見学できますか？",
+      "answer": "構内の公開範囲は現地表示に従います。設備や作業区域の柵を越えないでください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/motomachi-waterworks-detail.webp",
+      "alt": "元町配水場の公開区域から望む函館山と煉瓦の建物",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/490"
+    }
   },
   {
     "slug": "higashi-honganji",
@@ -468,7 +664,20 @@
     "hours": "7:00～17:00",
     "manager": "真宗大谷派 函館別院",
     "managerSource": "https://www.hakobura.jp/spots/526",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "大屋根と幅の広い正面を見比べると、二十間坂の先に寺院がつくる景観が分かります。木造風に見える形と近代の鉄筋コンクリート構造の組み合わせにも注目してください。",
+    "planning": "法要の時間には見学より参拝の動線を優先し、境内の公開範囲から外観を眺めましょう。",
+    "extraFaq": {
+      "question": "参拝せず建物の外観を見られますか？",
+      "answer": "二十間坂の歩道から大屋根を見られます。境内に入る場合は当日の掲示に従ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/higashi-honganji-detail.webp",
+      "alt": "二十間坂側から望む函館別院の大屋根",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/526"
+    }
   },
   {
     "slug": "northern-peoples-museum",
@@ -499,7 +708,20 @@
     "official": "http://www.zaidan-hakodate.com/hoppominzoku/",
     "manager": "公益財団法人 函館市文化・スポーツ振興財団",
     "managerSource": "http://www.zaidan-hakodate.com/hoppominzoku/",
-    "photoCredit": "函館の画像ライブラリー"
+    "photoCredit": "函館の画像ライブラリー",
+    "feature": "展示では衣服の素材と縫い方、道具の使い方を合わせて読むと理解が深まります。退館時には旧銀行の外観に戻り、展示空間と建物が元々担った役割を見比べてください。",
+    "planning": "文学館と同日に巡るなら、両館の最終入館と休館日を先に確認し、読みたい展示には余裕を持たせましょう。",
+    "extraFaq": {
+      "question": "旧銀行の建物だけを撮影できますか？",
+      "answer": "末広町の歩道から正面を撮影できます。展示室の撮影については館内表示をご確認ください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/northern-peoples-museum-detail.webp",
+      "alt": "函館市北方民族資料館が入る旧日本銀行函館支店の外観",
+      "width": 800,
+      "height": 526,
+      "source": "https://www.hakobura.jp/spots/534"
+    }
   },
   {
     "slug": "local-history-museum",
@@ -530,7 +752,20 @@
     "official": "http://www.city.hakodate.hokkaido.jp/docs/2015121000073/",
     "manager": "市立函館博物館（郷土資料館）",
     "managerSource": "http://www.city.hakodate.hokkaido.jp/docs/2015121000073/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "旧洋物店の外では間口と窓に注目し、館内では品物と商いに関する資料を見てください。倉庫群と合わせると、港で扱われた荷と街の店舗を別の視点からたどれます。",
+    "planning": "同じ金森の名でも赤レンガ倉庫の中ではありません。郷土資料館を目的地にして末広町の入口へ向かいましょう。",
+    "extraFaq": {
+      "question": "赤レンガ倉庫と同じ施設ですか？",
+      "answer": "資料館は旧金森洋物店に入っています。倉庫群とは所在地も見学入口も異なります。"
+    },
+    "gallery": {
+      "image": "/images/nearby/local-history-museum-detail.webp",
+      "alt": "市立函館博物館郷土資料館にある商いの展示",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/536"
+    }
   },
   {
     "slug": "meijikan",
@@ -560,7 +795,20 @@
     "official": "http://www.hakodate-factory.com/meijikan/",
     "photoCredit": "函館の画像ライブラリー",
     "manager": "はこだてマルカツグループ（施設運営）",
-    "managerSource": "https://www.hakodate-factory.com/"
+    "managerSource": "https://www.hakodate-factory.com/",
+    "feature": "倉庫の大きな荷口と比べると、旧郵便局の窓や正面入口から街の利用者を迎えていた建物の役割が見えてきます。豊川町側の歩道から外壁の煉瓦と開口部を見比べましょう。",
+    "planning": "運河側から来る場合は七財橋を先に見て、店舗の営業時間に合わせて館内へ入ると屋外と屋内を無理なく回れます。",
+    "extraFaq": {
+      "question": "今もここで郵便を出せますか？",
+      "answer": "建物は旧郵便局を利用した商業施設です。郵便の用事では現役の郵便局を検索してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/meijikan-detail.webp",
+      "alt": "豊川町の通りから見るはこだて明治館の煉瓦の外壁",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/508"
+    }
   },
   {
     "slug": "community-design-center",
@@ -590,7 +838,20 @@
     "fee": "館内見学は無料。会議室などの使用は有料",
     "official": "http://hakomachi.com/",
     "manager": "まちセン（函館市指定管理者）",
-    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032600029/"
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032600029/",
+    "feature": "交差点に向く旧百貨店の外観から、電車通りが商業の中心だった時代を読み取れます。入口の案内を見てから館内へ進み、現在の交流施設としての使われ方も観察できます。",
+    "planning": "市電で移動する前後に立ち寄りやすい施設です。催しや貸室を利用する日は見学と受付の時間を分けてください。",
+    "extraFaq": {
+      "question": "館内のどの場所でも見学できますか？",
+      "answer": "貸室や催しの会場があります。入口の案内で自由に入れる場所を確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/community-design-center-detail.webp",
+      "alt": "地域交流まちづくりセンター内に残る旧百貨店のエレベーター",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/515"
+    }
   },
   {
     "slug": "hakodate-literature-museum",
@@ -621,7 +882,20 @@
     "official": "http://www.zaidan-hakodate.com/bungakukan/",
     "manager": "公益財団法人 函館市文化・スポーツ振興財団",
     "managerSource": "http://www.zaidan-hakodate.com/bungakukan/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "展示で作家と函館の関わりを読んだら、建物を出て旧銀行の窓や入口を観察します。文学の展示と電車通りに残る建築を、短い散策の中で一緒に見られます。",
+    "planning": "石川啄木を中心に見る日と、函館ゆかりの作家を広く巡る日で、展示を読む時間の配分を変えましょう。",
+    "extraFaq": {
+      "question": "文学館と北方民族資料館を続けて回れますか？",
+      "answer": "どちらも末広町電停の近くです。展示替えによる休館と最終入館は各館で確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/hakodate-literature-museum-detail.webp",
+      "alt": "函館市文学館の館内展示",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/541"
+    }
   },
   {
     "slug": "midori-island",
@@ -651,7 +925,20 @@
     "official": "http://www.city.hakodate.hokkaido.jp/docs/2014010700629/",
     "manager": "函館市港湾空港部管理課",
     "managerSource": "http://www.city.hakodate.hokkaido.jp/docs/2014010700629/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "島側から見ると倉庫街が湾の向こうに並び、その奥に函館山の稜線が重なります。元町の坂から港を見下ろす眺めと対になる視点です。",
+    "planning": "島へ渡る前に閉門時刻を確認し、水辺で風が強くなったら橋に戻れる距離で散策しましょう。",
+    "extraFaq": {
+      "question": "夕方にも入れますか？",
+      "answer": "閉門時刻は季節で変わります。日没と閉門の両方を見て、大町へ戻る時間を取ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/midori-island-detail.webp",
+      "alt": "函館山側から見下ろした緑の島と函館港",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/336"
+    }
   },
   {
     "slug": "shichizai-bridge",
@@ -679,7 +966,23 @@
     "coords": "41.767244,140.71732",
     "hours": "屋外の散策。現地の通行案内に従ってください。",
     "fee": "無料",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "橋の上からは掘割に面する倉庫の壁面を見通せます。渡った後に水辺側から橋を振り返ると、広場と倉庫街をつなぐ位置が分かります。",
+    "planning": "写真だけなら橋を渡る前後の短い立ち寄りで十分です。人が多いときは橋の上で立ち止まらず、運河沿いへ移りましょう。",
+    "extraFaq": {
+      "question": "橋の上で三脚を立ててもよいですか？",
+      "answer": "歩行の妨げになる設置を避け、混雑時は通行スペースを外れた場所で手持ち撮影してください。"
+    },
+    "manager": "函館市（橋梁の維持・修繕）",
+    "managerSource": "https://www.mlit.go.jp/road/ir/ir-yosan/R2yhai/pdf/ho/1201k.pdf#page=12",
+    "managementNote": "橋は車と人が行き交う公共の通路です。歩道内で見学し、欄干には乗ったり腰を掛けたりしないでください。",
+    "gallery": {
+      "image": "/images/nearby/shichizai-bridge-detail.webp",
+      "alt": "七財橋の石の欄干と運河沿いの赤レンガ倉庫",
+      "width": 800,
+      "height": 535,
+      "source": "https://www.hakobura.jp/spots/675"
+    }
   },
   {
     "slug": "old-east-pier",
@@ -706,7 +1009,23 @@
     "access": "函館市電の「末広町」電停から徒歩約3分。",
     "coords": "41.767375,140.713581",
     "hours": "屋外の散策。現地の通行案内に従ってください。",
-    "fee": "無料"
+    "fee": "無料",
+    "feature": "岸辺から伸びる桟橋の向きに目を向けると、船から陸へ人や荷が移った場所を想像できます。陸側の史跡案内を先に読むと、今の港の景色から往時の役割をたどれます。",
+    "planning": "港の作業区域との境目を確認し、桟橋側の通行が制限されている日は末広緑地側から眺めましょう。",
+    "extraFaq": {
+      "question": "船に乗る場所を探すときも旧桟橋を目指しますか？",
+      "answer": "旧桟橋は歴史散策の目印です。遊覧船に乗る場合は予約した事業者の乗り場をご確認ください。"
+    },
+    "manager": "函館市（函館港の港湾管理者）",
+    "managerSource": "https://www.hkd.mlit.go.jp/ky/kk/kou_kei/splaat000000hnsy.html",
+    "managementNote": "桟橋周辺には港の施設が並びます。立ち入れる範囲は現地の通行表示をご確認ください。",
+    "gallery": {
+      "image": "/images/nearby/old-east-pier-detail.webp",
+      "alt": "旧桟橋のたもとと函館港",
+      "width": 800,
+      "height": 534,
+      "source": "https://www.hakobura.jp/spots/584"
+    }
   },
   {
     "slug": "suehiro-waterfront",
@@ -736,7 +1055,20 @@
     "fee": "無料",
     "manager": "函館市港湾空港部管理課",
     "managerSource": "https://www.hakobura.jp/spots/686",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "倉庫の前から緑地へ出ると、建物の間で限られていた視界が水面に開きます。石積みの護岸は、ここが港の施設としても使われてきたことを伝えています。",
+    "planning": "買い物の途中で休憩するなら、水辺に出る前に風向きと帰りの電停を確認しておきましょう。",
+    "extraFaq": {
+      "question": "ここから旧桟橋へ続けて歩けますか？",
+      "answer": "水辺の園路から旧桟橋側へ回れます。工事や作業のある区間は現地の通行表示に従ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/suehiro-waterfront-detail.webp",
+      "alt": "函館港末広緑地の水際の遊歩道",
+      "width": 800,
+      "height": 531,
+      "source": "https://www.hakobura.jp/spots/686"
+    }
   },
   {
     "slug": "koryuji",
@@ -767,7 +1099,20 @@
     "official": "https://www.kokkasan.org/",
     "manager": "国華山 高龍寺",
     "managerSource": "https://www.kokkasan.org/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "山門では軒下を見上げて木彫の細部を探し、本堂の正面では屋根と柱の大きさを比べます。門前と境内で視点を変えると木造建築の構成が分かります。",
+    "planning": "本堂を見たい日は開門時刻だけでなく本堂の見学時間を確認します。称名寺と続けるならバスの帰り時刻も見ておきましょう。",
+    "extraFaq": {
+      "question": "朝早く本堂に入れますか？",
+      "answer": "境内の開門と本堂に入れる時間は異なります。本堂を目的にする日は施設案内を確認してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/koryuji-detail.webp",
+      "alt": "高龍寺の境内から見る建物の屋根と石段",
+      "width": 800,
+      "height": 598,
+      "source": "https://www.hakobura.jp/spots/520"
+    }
   },
   {
     "slug": "shomyoji",
@@ -796,7 +1141,20 @@
     "hours": "9:00～16:00",
     "fee": "無料",
     "manager": "称名寺",
-    "managerSource": "https://www.hakobura.jp/spots/493"
+    "managerSource": "https://www.hakobura.jp/spots/493",
+    "feature": "寺の歴史は供養碑と本堂の両方からたどれます。まず門前で境内の向きを確かめ、公開されている碑だけを無理なく巡ると参拝の流れを妨げません。",
+    "planning": "歴史散策の途中でも、墓参や法要の時間には門や通路を空け、見学順を変えましょう。",
+    "extraFaq": {
+      "question": "墓域を自由に歩けますか？",
+      "answer": "公開の案内がある通路を利用してください。個々の墓所には立ち入らず、供養の場として静かに見学します。"
+    },
+    "gallery": {
+      "image": "/images/nearby/shomyoji-detail.webp",
+      "alt": "称名寺の山門と石段",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/493"
+    }
   },
   {
     "slug": "foreign-cemetery",
@@ -822,7 +1180,21 @@
     "address": "函館市船見町23",
     "access": "函館市電の「函館どつく前」電停から徒歩約15分。",
     "coords": "41.768088,140.6971",
-    "photoCredit": "函館の画像ライブラリー"
+    "photoCredit": "函館の画像ライブラリー",
+    "feature": "区画ごとに墓石の形が異なり、港に面した傾斜地にさまざまな来歴を持つ人々が埋葬されてきたことが分かります。墓域の外から景色を見て、説明のある場所で歴史を読みましょう。",
+    "planning": "散策の時間は日中に取り、高龍寺前からのバスと函館どつく前からの市電で、行きと帰りの坂道を調整できます。",
+    "extraFaq": {
+      "question": "墓石を近くで撮影してもよいですか？",
+      "answer": "墓参の人や個別の墓所のプライバシーを尊重し、公開通路から景観を撮る程度にとどめてください。"
+    },
+    "managementNote": "墓地は区画に分かれています。観光で訪れるときは、現地の掲示と区画ごとの立入案内に従ってください。",
+    "gallery": {
+      "image": "/images/nearby/foreign-cemetery-detail.webp",
+      "alt": "柵越しに見える船見町の外国人墓地と墓標",
+      "width": 800,
+      "height": 536,
+      "source": "https://www.hakobura.jp/spots/596"
+    }
   },
   {
     "slug": "saiwaizaka",
@@ -850,7 +1222,21 @@
     "access": "函館市電の「函館どつく前」電停から徒歩約5分。",
     "coords": "41.770326,140.705063",
     "hours": "屋外の散策。現地の通行案内に従ってください。",
-    "fee": "無料"
+    "fee": "無料",
+    "feature": "坂の下と旧領事館付近では、同じ港を見ても屋根越しの見え方が異なります。八幡坂より住宅に近い道なので、沿道の出入口を避けて立ち止まりましょう。",
+    "planning": "上りが続くため、船見公園へ先に向かい幸坂を下ると、旧領事館に寄りながら港へ出られます。",
+    "extraFaq": {
+      "question": "船見公園と同じ散歩にできますか？",
+      "answer": "船見公園は坂の上の高台にあります。大町側から先に公園へ上がり、幸坂を下る組み方もできます。"
+    },
+    "managementNote": "住宅が並ぶ坂道です。沿道の出入口と車の通行を優先し、歩行者が通れる場所から景色を眺めてください。",
+    "gallery": {
+      "image": "/images/nearby/saiwaizaka-detail.webp",
+      "alt": "幸坂の高台から港へ続く坂を見下ろしたところ",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/581"
+    }
   },
   {
     "slug": "old-russian-consulate",
@@ -881,7 +1267,20 @@
     "official": "https://www.biaclyn.com/",
     "manager": "HOTEL 白林 HAKODATE",
     "managerSource": "https://www.biaclyn.com/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "坂の勾配の中に赤煉瓦と白い窓まわりが現れます。上りと下りで建物を見上げる角度が変わり、高台に領事館が置かれたことを体感できます。",
+    "planning": "宿泊の予定がない日は、公道から外観を眺め、幸坂か山上大神宮へ散策をつなげます。",
+    "extraFaq": {
+      "question": "泊まらずに館内へ入れますか？",
+      "answer": "現在はホテルとして営業しています。館内へ入る場合はホテルが案内する利用条件に従ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/old-russian-consulate-detail.webp",
+      "alt": "幸坂から見上げた旧ロシア領事館の外観",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/519"
+    }
   },
   {
     "slug": "yamanoue-shrine",
@@ -909,7 +1308,20 @@
     "coords": "41.766333,140.701113",
     "manager": "山上大神宮",
     "managerSource": "https://www.hakobura.jp/spots/644",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "住宅街から鳥居へ進むと石段の線が山側へ伸び、背後には港の方角が開けます。参道と周囲の斜面に注目すると、船見町の地形がよく分かります。",
+    "planning": "幸坂と合わせて歩くなら、急な区間を続けて歩くことになるので日中に時間を取り、凍った石段は避けてください。",
+    "extraFaq": {
+      "question": "港はどちらにありますか？",
+      "answer": "参拝後に参道の下り方向を振り返ると、港側へ向かう街の傾斜を確認できます。"
+    },
+    "gallery": {
+      "image": "/images/nearby/yamanoue-shrine-detail.webp",
+      "alt": "山上大神宮付近の高台から港側に下る坂道",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/644"
+    }
   },
   {
     "slug": "hakodate-park",
@@ -940,7 +1352,20 @@
     "official": "https://www.hakodate-jts-kosya.jp/park/hakodate/",
     "manager": "函館市住宅都市施設公社 西部公園事務所",
     "managerSource": "https://www.hakodate-jts-kosya.jp/park/hakodate/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "園路は平らな広場だけでなく斜面の途中にも続きます。歩く高さを変えると、樹木の間にある歴史建築と園内の施設の配置が見えてきます。",
+    "planning": "遊園地や博物館も予定するなら、先にそれぞれの開館日を確認し、園路散策の時間は別に見積もりましょう。",
+    "extraFaq": {
+      "question": "公園が開いている時間なら全施設を使えますか？",
+      "answer": "園路と園内施設の時間は異なります。動物施設、遊園地、博物館は個別の案内をご確認ください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/hakodate-park-detail.webp",
+      "alt": "桜の時期の函館公園と園内の歴史建築",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/356"
+    }
   },
   {
     "slug": "hakodate-city-museum",
@@ -971,7 +1396,20 @@
     "official": "http://hakohaku.com/",
     "manager": "函館市立函館博物館",
     "managerSource": "http://hakohaku.com/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "公園の中には旧博物館建築も残ります。展示は現在の本館で見学し、外へ出てから旧建物を見比べると、函館で博物館が受け継がれてきた様子をたどれます。",
+    "planning": "常設展と企画展で会期と料金が変わるため、行きたい展示を先に決めてから園路の回り方を選びましょう。",
+    "extraFaq": {
+      "question": "園内にある古い洋館が現在の展示入口ですか？",
+      "answer": "展示を見たいときは園内案内で市立函館博物館の本館を探します。旧建物とは入口が異なります。"
+    },
+    "gallery": {
+      "image": "/images/nearby/hakodate-city-museum-detail.webp",
+      "alt": "市立函館博物館の土器展示",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/537"
+    }
   },
   {
     "slug": "hakodate-hachimangu",
@@ -1000,7 +1438,20 @@
     "official": "https://hokkaidojinjacho.jp/%e5%87%bd%e9%a4%a8%e5%85%ab%e5%b9%a1%e5%ae%ae/",
     "manager": "函館八幡宮",
     "managerSource": "https://hokkaidojinjacho.jp/%e5%87%bd%e9%a4%a8%e5%85%ab%e5%b9%a1%e5%ae%ae/",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "高台へ向かう石段の上に社殿が現れ、街の坂とは異なる参道の正面性を感じられます。八幡坂を歩いた後で訪れると、坂名が伝える旧地と現在の境内の関係が見えてきます。",
+    "planning": "八幡坂から歩き通すより、時間に余裕がない日は市電で谷地頭へ移動し、参拝と周辺散策の時間を確保しましょう。",
+    "extraFaq": {
+      "question": "八幡坂の上に今も社殿がありますか？",
+      "answer": "現在の社殿は谷地頭町にあります。八幡坂はかつての鎮座地に由来する名称です。"
+    },
+    "gallery": {
+      "image": "/images/nearby/hakodate-hachimangu-detail.webp",
+      "alt": "函館八幡宮参道の鳥居と桜",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/496"
+    }
   },
   {
     "slug": "hakodate-gokoku-shrine",
@@ -1029,7 +1480,20 @@
     "hours": "9:00～16:00",
     "official": "http://hakodate-gokoku.jp/",
     "manager": "函館護國神社",
-    "managerSource": "http://hakodate-gokoku.jp/"
+    "managerSource": "http://hakodate-gokoku.jp/",
+    "feature": "大きな鳥居の先に石段が上がり、境内に着くと山麓の高さが分かります。帰りは鳥居越しに坂下の街を振り返ると、参道の向きが伝わります。",
+    "planning": "先に宝来町から上るか、公園側から寄り道するかで坂を歩く量が変わります。雪の日は明るいうちに参拝しましょう。",
+    "extraFaq": {
+      "question": "宝来町電停から平坦な道だけで行けますか？",
+      "answer": "境内へ向かう道に坂があります。足元や移動条件を考えて時間を取ってください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/hakodate-gokoku-shrine-detail.webp",
+      "alt": "函館護國神社の拝殿と境内",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/503"
+    }
   },
   {
     "slug": "hekketsuhi",
@@ -1058,7 +1522,23 @@
     "hours": "屋外の散策。現地の通行案内に従ってください。",
     "fee": "無料",
     "photoCredit": "函館新聞社",
-    "official": "https://www.hekketsu.org/"
+    "official": "https://www.hekketsu.org/",
+    "feature": "開けた広場とは違い、山側の緑の中に石碑が立っています。碑文と周囲の地形を一緒に見ると、慰霊のために設けられた場所の静けさが伝わります。",
+    "planning": "谷地頭へ戻る道を確かめてから上り、式典や献花が行われているときは通路を譲りましょう。",
+    "extraFaq": {
+      "question": "八幡宮と同じ敷地内にありますか？",
+      "answer": "碧血碑は谷地頭の山側にあります。八幡宮の参拝に続ける場合も、それぞれの地図と入口を確認してください。"
+    },
+    "manager": "函館碧血会（碑と周辺の環境保全・慰霊）",
+    "managerSource": "https://www.hekketsu.org/activity/",
+    "managementNote": "函館碧血会は碑と周辺の環境を守り、碑前慰霊祭を続けています。祭事や献花の際は参列者に通路を譲ります。",
+    "gallery": {
+      "image": "/images/nearby/hekketsuhi-detail.webp",
+      "alt": "碧血碑へ続く緑に囲まれた石段",
+      "width": 800,
+      "height": 534,
+      "source": "https://www.hakobura.jp/spots/566"
+    }
   },
   {
     "slug": "tachimachi-cape",
@@ -1087,7 +1567,23 @@
     "hours": "冬季は車両通行止め。徒歩も当日の通行案内を確認。",
     "fee": "屋外からの見学は無料。",
     "photoCredit": "函館の画像ライブラリー",
-    "official": "https://www.city.hakodate.hokkaido.jp/docs/2023102300012/"
+    "official": "https://www.city.hakodate.hokkaido.jp/docs/2023102300012/",
+    "feature": "港側とは異なり、津軽海峡に向けて視界が開けます。柵の内側の展望場所から、岬の斜面が海に落ちる地形と水平線を見比べられます。",
+    "planning": "往復の途中に坂があり、海風も強くなりやすい場所です。冬の車両通行止めと当日の歩行案内を出発前に確認しましょう。",
+    "extraFaq": {
+      "question": "冬も駐車場まで車で行けますか？",
+      "answer": "冬期は市道の車両通行止めがあります。規制区間と期間は函館市の案内をご確認ください。"
+    },
+    "manager": "函館市公園管理コンソーシアム（函館山緑地の指定管理者）",
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032900129/",
+    "managementNote": "立待岬は函館山緑地の一部として維持管理されています。市道の冬期通行規制は函館市の道路案内をご確認ください。",
+    "gallery": {
+      "image": "/images/nearby/tachimachi-cape-detail.webp",
+      "alt": "立待岬の岩場と津軽海峡",
+      "width": 800,
+      "height": 533,
+      "source": "https://www.hakobura.jp/spots/587"
+    }
   },
   {
     "slug": "sumiyoshi-shrine",
@@ -1115,7 +1611,20 @@
     "coords": "41.748909,140.715993",
     "manager": "住三吉神社",
     "managerSource": "https://www.hakobura.jp/spots/652",
-    "photoCredit": "函館新聞社"
+    "photoCredit": "函館新聞社",
+    "feature": "通りから石段を上がるにつれて街の車道から離れ、鳥居と木々に囲まれた参道へ入ります。開花時は花だけでなく、参道の奥行きと石段の線も見どころです。",
+    "planning": "立待岬を同日に訪ねる予定なら、岬の天候と規制を先に確認してから、往路か帰路のどちらで参拝するか決めましょう。",
+    "extraFaq": {
+      "question": "桜を見に行くときはどこで立ち止まれますか？",
+      "answer": "石段や参道の中央を空け、通行できる脇から撮影してください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/sumiyoshi-shrine-detail.webp",
+      "alt": "住三吉神社の社名が掲げられた額",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/652"
+    }
   },
   {
     "slug": "benten-daiba-site",
@@ -1147,7 +1656,16 @@
     "address": "函館市弁天町20",
     "coords": "41.774202,140.704102",
     "image": "/images/nearby/benten-daiba-site.webp",
-    "source": "https://www.hakobura.jp/spots/554"
+    "source": "https://www.hakobura.jp/spots/554",
+    "feature": "1863年に完成した台場の構造は現地の説明板と記録から読み取ります。通りを挟んで、現在の造船所と公共の見学場所が別々にあることを地図で確かめてください。",
+    "planning": "最初に入舟児童公園の説明板を読み、石材の行方を見たいときは船入澗防波堤へ進むと歴史がつながります。",
+    "extraFaq": {
+      "question": "台場の石垣はどこで見られますか？",
+      "answer": "台場は解体されています。転用された石材は函館漁港の船入澗防波堤で、通行できる陸側から観察できます。"
+    },
+    "manager": "函館市公園管理コンソーシアム（見学先の入舟児童公園）",
+    "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032900129/",
+    "managementNote": "指定管理の対象は説明板のある入舟児童公園です。台場があった造船所内は見学範囲に含まれません。"
   },
   {
     "slug": "funairima-breakwater",
@@ -1178,7 +1696,20 @@
     "address": "函館市入舟町4-4",
     "coords": "41.773492,140.700376",
     "image": "/images/nearby/funairima-breakwater.webp",
-    "source": "https://www.hakobura.jp/spots/674"
+    "source": "https://www.hakobura.jp/spots/674",
+    "feature": "港口の石積みと灯標を見比べ、波を防ぎながら船が入るための開口がどこにあるか探してください。石の由来は弁天台場跡の説明と読み合わせると分かりやすくなります。",
+    "planning": "係留ロープや作業車の動く場所を避け、公開の歩行範囲から短く見学しましょう。波や風が強い日は無理に水際に近づかないでください。",
+    "extraFaq": {
+      "question": "防波堤の先まで歩けますか？",
+      "answer": "陸側から見学し、防波堤の先端や係留設備のある作業区域には進まないでください。"
+    },
+    "gallery": {
+      "image": "/images/nearby/funairima-breakwater-detail.webp",
+      "alt": "陸側から見た船入澗防波堤の石積みと対岸",
+      "width": 800,
+      "height": 535,
+      "source": "https://www.hakobura.jp/spots/674"
+    }
   },
   {
     "slug": "funami-park",
@@ -1210,6 +1741,19 @@
     "address": "函館市船見町14",
     "coords": "41.766759,140.70228",
     "image": "/images/nearby/funami-park.webp",
-    "source": "https://www.hakobura.jp/spots/969"
+    "source": "https://www.hakobura.jp/spots/969",
+    "feature": "園内の芝生側からは港の手前に造船所や市街、向こうに山並みが見えます。幸坂の途中と高台とで、街の区画がどこまで見通せるかを比べられます。",
+    "planning": "歩く場合は坂の上りに時間を取り、帰りに旧ロシア領事館の外観を見ながら幸坂を下ると港側の散歩に続けられます。",
+    "extraFaq": {
+      "question": "弁天と入舟を同じ日に回るには？",
+      "answer": "大町から船見公園へ上がり、幸坂を下って函館どつく前へ。そこから入舟児童公園と漁港を回れます。"
+    },
+    "gallery": {
+      "image": "/images/nearby/funami-park-detail.webp",
+      "alt": "船見公園の芝生広場と眼下の函館港",
+      "width": 800,
+      "height": 600,
+      "source": "https://www.hakobura.jp/spots/969"
+    }
   }
 ]

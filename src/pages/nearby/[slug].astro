@@ -23,6 +23,7 @@ const faq = [
   { question: '写真を撮るなら、どこに注目するとよいですか？', answer: spot.photo },
   { question: 'どんな順序で見て回るとよいですか？', answer: spot.route.join(' → ') },
   { question: '次にどこへ立ち寄るとよいですか？', answer: spot.next },
+  spot.extraFaq,
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -48,10 +49,25 @@ const schema = {
   <section class="section-space">
     <div class="container-site max-w-4xl">
       <nav aria-label="パンくずリスト" class="mb-8 text-sm"><a class="underline" href="/">八幡坂</a> / <a class="underline" href="/nearby">周辺散策</a> / {spot.name}</nav>
-      <SectionHeading eyebrow="ABOUT" title={`${spot.name}について`} lead={spot.about} />
-      {spot.manager && <p class="mt-5 text-sm leading-8"><strong>管理・運営</strong>　<a class="underline" href={spot.managerSource ?? spot.source}>{spot.manager}</a></p>}
+      <section class="paper-card p-6 md:p-8" aria-label={`${spot.name}の概要と管理`}>
+        <SectionHeading eyebrow="ABOUT" title={`${spot.name}について`} />
+        {spot.manager ? (
+          <p class="mt-4 leading-8">
+            <strong>管理・運営</strong>　<a class="underline underline-offset-4" href={spot.managerSource ?? spot.source}>{spot.manager}</a>
+          </p>
+        ) : (
+          <p class="mt-4 leading-8">
+            <strong>見学案内</strong>　<a class="underline underline-offset-4" href={spot.source}>函館市公式観光情報</a>
+          </p>
+        )}
+        <p class="mt-4 leading-8">{spot.about}</p>
+        {spot.managementNote && <p class="mt-3 leading-8">{spot.managementNote}</p>}
+      </section>
       <h2 class="font-mincho mt-9 text-2xl font-semibold">見学のポイント</h2>
       <p class="mt-4 leading-8">{spot.tip}</p>
+      <p class="mt-3 leading-8">{spot.planning}</p>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">現地で注目したいこと</h2>
+      <p class="mt-4 leading-8">{spot.feature}</p>
       <dl id="visit" class="paper-card mt-8 grid gap-4 p-6 text-sm scroll-mt-24">
         <div><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
         <div><dt class="font-bold">所要時間の目安</dt><dd>{spot.duration}</dd></div>
@@ -72,9 +88,20 @@ const schema = {
       <ol class="mt-5 list-decimal space-y-3 pl-6 leading-8">{spot.route.map((step) => <li>{step}</li>)}</ol>
       <h2 class="font-mincho mt-9 text-2xl font-semibold">写真を撮るなら</h2>
       <p class="mt-4 leading-8">{spot.photo}</p>
+      {spot.gallery && (
+        <figure class="mt-7 overflow-hidden rounded-2xl border border-ink/10 bg-paper">
+          <img src={spot.gallery.image} alt={spot.gallery.alt} width={spot.gallery.width} height={spot.gallery.height} loading="lazy" class="block h-auto w-full" />
+          <figcaption class="p-4 text-sm leading-6 text-ink-soft">
+            {spot.gallery.alt}
+            <a class="ml-3 underline underline-offset-4" href={spot.gallery.source}>写真掲載元</a>
+          </figcaption>
+        </figure>
+      )}
       <h2 class="font-mincho mt-9 text-2xl font-semibold">散策の組み立て方</h2>
       <p class="mt-4 leading-8">{spot.next}</p>
       <p class="mt-4 leading-8">市電で西部地区を巡る旅なら函館駅前、夜の港にも立ち寄るならベイエリアを宿の候補に。</p>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">地図と現地への経路</h2>
+      <p class="mt-3 leading-8">{spot.address}</p>
       <div class="mt-6 flex flex-wrap gap-4">
         <a class="btn-secondary" href={map} target="_blank" rel="noopener noreferrer">{spot.name}の地図・評価・口コミ</a>
         <a class="btn-secondary" href={directions.href} target="_blank" rel="noopener noreferrer">{spot.visitorLabel ?? `${spot.name}への経路`}</a>

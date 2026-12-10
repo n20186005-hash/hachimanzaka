@@ -9,6 +9,7 @@ import FaqSection from '../components/FaqSection.astro';
 import SourcesSection from '../components/SourcesSection.astro';
 import WeatherSection from '../components/WeatherSection.astro';
 import { foodSpots, nearbySpots } from '../data/site';
+import { guides, guidePath } from '../data/nearby-guides';
 import { attraction, faqs, sources } from '../data/entity';
 
 /** JSON-LD：FAQPage（ページに表示している FAQ と同一内容） */
@@ -175,12 +176,31 @@ const breadcrumbSchema = {
           <h2 class="font-mincho mt-4 text-3xl font-semibold leading-[1.4] tracking-[0.06em] md:text-5xl">{attraction.fullNameJa}を起点に、元町と港へ。</h2>
           <p class="mt-5 text-sm leading-8 text-paper/70 md:text-base">教会、洋館、赤レンガ倉庫、函館山。八幡坂だけで終わらせず、徒歩圏の景観を一本の散歩道として楽しめます。</p>
         </div>
-        <a href="/nearby" class="btn-secondary !border-paper/30 !bg-paper/5 !text-paper hover:!bg-paper/10">散策コースを見る</a>
+        <a href="/nearby#guides" class="btn-secondary !border-paper/30 !bg-paper/5 !text-paper hover:!bg-paper/10">周辺スポット一覧を見る</a>
       </div>
       <div class="mt-12 grid gap-5 md:grid-cols-3">
-        {nearbySpots.slice(0, 3).map((spot) => (
-          <PlaceCard {...spot} />
+        {nearbySpots.slice(0, 3).map((spot) => {
+          const guide = guides.find((guide) => guide.name === spot.name);
+          return <PlaceCard {...spot} href={guide && guidePath(guide)} />;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="NEARBY GUIDES" title="八幡坂の周辺を巡る" lead="元町の洋館からベイエリア、船見の高台と入舟の漁港まで。立ち寄り先を決めて、行き方と見学時間を確認できます。" />
+      <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        {guides.filter((guide) => ['benten-daiba-site', 'funairima-breakwater', 'funami-park'].includes(guide.slug)).map((guide) => (
+          <li><a href={guidePath(guide)} class="paper-card block h-full p-5 hover:text-harbor">
+            <strong class="font-mincho text-lg">{guide.name}</strong>
+            <span class="mt-2 block text-sm leading-7 text-ink-soft">{guide.lead}</span>
+          </a></li>
         ))}
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="/nearby#guides" class="btn-primary">周辺ガイドをすべて見る</a>
+        <a href="/nearby" class="btn-secondary">散策コースを見る</a>
       </div>
     </div>
   </section>
