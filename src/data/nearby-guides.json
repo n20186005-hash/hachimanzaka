@@ -40,7 +40,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/524"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-7387",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "見学休止：12月25日午後〜3月24日。礼拝時の参祷などは教会の案内へ。"
   },
   {
     "slug": "old-public-hall",
@@ -83,7 +87,11 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/512"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-22-1001",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：12月31日〜1月3日。"
   },
   {
     "slug": "kanemori-red-brick",
@@ -126,7 +134,10 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/899"
-    }
+    },
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-27-5530",
+    "phoneLabel": "金森赤レンガ倉庫インフォメーション"
   },
   {
     "slug": "motomachi-park",
@@ -169,7 +180,10 @@
       "width": 800,
       "height": 536,
       "source": "https://www.hakobura.jp/spots/365"
-    }
+    },
+    "parking": "専用駐車場はありません。周辺の観光駐車場をご利用ください。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "motomachi-catholic-church",
@@ -211,7 +225,12 @@
       "width": 800,
       "height": 545,
       "source": "https://www.hakobura.jp/spots/513"
-    }
+    },
+    "fee": "聖堂の一般見学は無料。礼拝・聖堂使用時は見学案内に従ってください。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-22-6877",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "年末年始（12月30日〜1月5日）と聖堂の使用時は見学休止。"
   },
   {
     "slug": "mount-hakodate-ropeway",
@@ -238,8 +257,8 @@
     "access": "函館市電の「十字街」電停から徒歩約10分。",
     "coords": "41.760908,140.714301",
     "hours": "通常は10:00から。上りの最終時刻と下りの最終時刻は運行案内で確認。",
-    "fee": "有料。普通運賃、片道・往復運賃はロープウェイの運行案内へ。",
-    "official": "https://334.co.jp/",
+    "fee": "大人（中学生以上）片道1,200円、往復1,800円。小人運賃・運行時間は公式案内へ。",
+    "official": "https://334.co.jp/ropeway/price/",
     "manager": "函館山ロープウェイ株式会社",
     "managerSource": "https://334.co.jp/",
     "feature": "山麓から上がると屋根が足元に広がり、山頂では港側と津軽海峡側の二つの水面を見分けられます。夜景を撮る前に、明るいうちに海岸線の形を眺めると地形が分かりやすくなります。",
@@ -254,7 +273,10 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/398"
-    }
+    },
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-23-3105",
+    "phoneLabel": "函館山ロープウェイ"
   },
   {
     "slug": "british-consulate",
@@ -298,7 +320,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/507"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-83-1800",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：12月31日・1月1日。"
   },
   {
     "slug": "st-johns-church",
@@ -324,8 +350,8 @@
     "address": "函館市元町3-23",
     "access": "函館市電の「十字街」電停から徒歩約15分。",
     "coords": "41.76253,140.712789",
-    "hours": "通常の見学公開は大型連休から11月3日まで（10:00〜16:00）。",
-    "official": "http://nskk-hokkaido.jp/church/hakodate.html",
+    "hours": "内部の見学期間は5月2日〜11月3日。事前予約が必要です。",
+    "official": "https://hakodate-kankou.com/spot/548/",
     "manager": "日本聖公会 函館聖ヨハネ教会",
     "managerSource": "http://nskk-hokkaido.jp/church/hakodate.html",
     "photoCredit": "函館新聞社",
@@ -341,7 +367,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/525"
-    }
+    },
+    "fee": "聖堂内の見学は、公開期間中の入口案内をご覧ください。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5584",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "motoizaka",
@@ -383,7 +413,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/479"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "daisanzaka",
@@ -425,7 +458,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/480"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "nijukkenzaka",
@@ -467,7 +503,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/487"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "chacha-nobori",
@@ -508,7 +547,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/597"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "funadama-shrine",
@@ -549,7 +591,12 @@
       "width": 800,
       "height": 532,
       "source": "https://www.hakobura.jp/spots/646"
-    }
+    },
+    "hours": "参道と境内は日中の参拝がおすすめです。授与所の利用は境内の掲示をご覧ください。",
+    "fee": "参拝と、御朱印・授与品を受ける場合の初穂料は別です。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-2306",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "old-soma-residence",
@@ -575,9 +622,9 @@
     "address": "函館市元町33-2",
     "access": "函館市電の「末広町」電停から徒歩約5分。",
     "coords": "41.765335,140.710776",
-    "hours": "一般公開日・冬季休業は住宅の公式案内へ。",
-    "fee": "有料。公開期間と入館料は住宅の公式案内へ。",
-    "official": "https://www.kyusoumake.com/",
+    "hours": "通常11:00〜16:00（最終入館15:30）。開館日は公開カレンダーをご覧ください。",
+    "fee": "大人1,000円。その他の区分は施設の料金表へ。",
+    "official": "https://www.kyusoumake.com/about/guide",
     "manager": "バリューマネジメント株式会社（事業運営）",
     "managerSource": "https://www.kyusoumake.com/information/357.html",
     "feature": "門と屋根の重なりから、港を見下ろす斜面に建てられた商家の規模が伝わります。公開日は主屋の意匠と、通りから見える外観との違いにも注目できます。",
@@ -592,7 +639,10 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/491"
-    }
+    },
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-26-1560",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "motomachi-waterworks",
@@ -635,7 +685,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/490"
-    }
+    },
+    "fee": "屋外の一般公開区域を散策できます。公開区域と設備区域は入口でご確認ください。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-27-8753",
+    "phoneLabel": "函館市企業局 水道管路等維持担当"
   },
   {
     "slug": "higashi-honganji",
@@ -677,7 +731,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/526"
-    }
+    },
+    "fee": "参拝と、法要への参加や施設利用は別です。境内の案内をご覧ください。",
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-22-0134",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "northern-peoples-museum",
@@ -721,7 +779,11 @@
       "width": 800,
       "height": 526,
       "source": "https://www.hakobura.jp/spots/534"
-    }
+    },
+    "parking": "専用駐車場はありません。周辺の観光駐車場をご利用ください。",
+    "phone": "0138-22-4128",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：12月31日〜1月3日。展示替え・館内整理による休館日があります。"
   },
   {
     "slug": "local-history-museum",
@@ -765,7 +827,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/536"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-3095",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：月曜日、最終金曜日、祝日、年末年始、展示替え時。"
   },
   {
     "slug": "meijikan",
@@ -808,7 +874,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/508"
-    }
+    },
+    "fee": "館内での買い物や体験の料金は、各ショップの案内をご覧ください。",
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-27-7070",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "community-design-center",
@@ -851,7 +921,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/515"
-    }
+    },
+    "parking": "駐車場あり。現地の利用案内をご確認ください。",
+    "phone": "0138-22-9700",
+    "phoneLabel": "函館市地域交流まちづくりセンター",
+    "closure": "休館：12月30日〜1月3日。点検時に臨時休館があります。"
   },
   {
     "slug": "hakodate-literature-museum",
@@ -895,7 +969,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/541"
-    }
+    },
+    "parking": "専用駐車場はありません。周辺の観光駐車場をご利用ください。",
+    "phone": "0138-22-9014",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：12月31日〜1月3日。展示替え・館内整理による休館日があります。"
   },
   {
     "slug": "midori-island",
@@ -938,7 +1016,12 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/336"
-    }
+    },
+    "fee": "緑地の一般利用と、島で開かれる催しの料金は別です。",
+    "parking": "無料駐車場あり。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所",
+    "closure": "休場：1月1日〜3日。"
   },
   {
     "slug": "shichizai-bridge",
@@ -982,7 +1065,10 @@
       "width": 800,
       "height": 535,
       "source": "https://www.hakobura.jp/spots/675"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "old-east-pier",
@@ -1025,7 +1111,10 @@
       "width": 800,
       "height": 534,
       "source": "https://www.hakobura.jp/spots/584"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "suehiro-waterfront",
@@ -1068,7 +1157,10 @@
       "width": 800,
       "height": 531,
       "source": "https://www.hakobura.jp/spots/686"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-21-3486",
+    "phoneLabel": "函館市港湾空港部管理課"
   },
   {
     "slug": "koryuji",
@@ -1112,7 +1204,10 @@
       "width": 800,
       "height": 598,
       "source": "https://www.hakobura.jp/spots/520"
-    }
+    },
+    "parking": "無料駐車場あり。",
+    "phone": "0138-23-0631",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "shomyoji",
@@ -1154,7 +1249,10 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/493"
-    }
+    },
+    "parking": "無料駐車場あり。",
+    "phone": "0138-23-0574",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "foreign-cemetery",
@@ -1194,7 +1292,12 @@
       "width": 800,
       "height": 536,
       "source": "https://www.hakobura.jp/spots/596"
-    }
+    },
+    "hours": "日中に公開の通路から見学します。門の先は現地の案内に従ってください。",
+    "fee": "屋外からの見学。墓域には通行できる範囲から入ります。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "saiwaizaka",
@@ -1236,7 +1339,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/581"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "old-russian-consulate",
@@ -1280,7 +1386,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/519"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-83-2273",
+    "phoneLabel": "HOTEL 白林 HAKODATE"
   },
   {
     "slug": "yamanoue-shrine",
@@ -1321,7 +1430,12 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/644"
-    }
+    },
+    "hours": "石段を使うため、明るい時間帯の参拝が歩きやすくなります。",
+    "fee": "参拝と、御朱印・授与品を受ける場合の初穂料は別です。",
+    "parking": "専用駐車場なし。",
+    "phone": "0138-22-1819",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "hakodate-park",
@@ -1365,7 +1479,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/356"
-    }
+    },
+    "parking": "園内の駐車場は障がい者用です。",
+    "phone": "0138-22-6789",
+    "phoneLabel": "函館市住宅都市施設公社 公園管理部 西部公園事務所",
+    "closure": "ビジターセンター・動物施設は年末年始に休館。遊園地は冬季休園があります。"
   },
   {
     "slug": "hakodate-city-museum",
@@ -1409,7 +1527,11 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/537"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5480",
+    "phoneLabel": "施設の問い合わせ先",
+    "closure": "休館：月曜日、祝日、毎月最終金曜日、年末年始。展示替えによる臨時休館があります。"
   },
   {
     "slug": "hakodate-hachimangu",
@@ -1451,7 +1573,12 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/496"
-    }
+    },
+    "hours": "日中の参拝がおすすめです。御祈祷や授与所の受付は神社の案内をご覧ください。",
+    "fee": "御祈祷や授与品を希望する場合は神社の案内をご覧ください。",
+    "parking": "無料駐車場あり。",
+    "phone": "0138-22-3636",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "hakodate-gokoku-shrine",
@@ -1493,7 +1620,11 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/503"
-    }
+    },
+    "fee": "御朱印・授与品を受ける場合の初穂料は境内でご確認ください。",
+    "parking": "無料駐車場あり。",
+    "phone": "0138-23-0950",
+    "phoneLabel": "施設の問い合わせ先"
   },
   {
     "slug": "hekketsuhi",
@@ -1538,7 +1669,10 @@
       "width": 800,
       "height": 534,
       "source": "https://www.hakobura.jp/spots/566"
-    }
+    },
+    "parking": "専用駐車場なし。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "tachimachi-cape",
@@ -1583,7 +1717,10 @@
       "width": 800,
       "height": 533,
       "source": "https://www.hakobura.jp/spots/587"
-    }
+    },
+    "parking": "駐車場あり。冬季は車両通行止めの区間があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "sumiyoshi-shrine",
@@ -1624,7 +1761,12 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/652"
-    }
+    },
+    "hours": "鳥居と石段を通る参拝は日中が歩きやすく、花の時期も参道を空けて進みます。",
+    "fee": "御朱印や授与品の初穂料は境内の案内をご覧ください。",
+    "parking": "無料駐車場あり。",
+    "phone": "0138-22-2608",
+    "phoneLabel": "住三吉神社"
   },
   {
     "slug": "benten-daiba-site",
@@ -1665,7 +1807,10 @@
     },
     "manager": "函館市公園管理コンソーシアム（見学先の入舟児童公園）",
     "managerSource": "https://www.city.hakodate.hokkaido.jp/docs/2024032900129/",
-    "managementNote": "指定管理の対象は説明板のある入舟児童公園です。台場があった造船所内は見学範囲に含まれません。"
+    "managementNote": "指定管理の対象は説明板のある入舟児童公園です。台場があった造船所内は見学範囲に含まれません。",
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "funairima-breakwater",
@@ -1709,7 +1854,10 @@
       "width": 800,
       "height": 535,
       "source": "https://www.hakobura.jp/spots/674"
-    }
+    },
+    "parking": "周辺に有料駐車場があります。",
+    "phone": "0138-23-5440",
+    "phoneLabel": "函館市観光案内所"
   },
   {
     "slug": "funami-park",
@@ -1754,6 +1902,9 @@
       "width": 800,
       "height": 600,
       "source": "https://www.hakobura.jp/spots/969"
-    }
+    },
+    "parking": "無料駐車場あり。",
+    "phone": "0138-21-3431",
+    "phoneLabel": "函館市土木部公園河川管理課"
   }
 ]

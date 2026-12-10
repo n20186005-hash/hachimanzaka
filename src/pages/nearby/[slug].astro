@@ -11,6 +11,13 @@ export function getStaticPaths() {
 }
 const { spot } = Astro.props as { spot: (typeof guides)[number] };
 const map = mapUrl(spot);
+const visitorSource = spot.official ?? spot.source;
+const lodgingByArea: Record<string, string> = {
+  '元町の教会と洋館': '朝の元町を歩くなら元町・十字街周辺、荷物を置いて市電で動くなら函館駅前を拠点にしましょう。坂の上までスーツケースを運ぶ日は、宿と電停の高低差も地図で確認します。',
+  'ベイエリア': '夕方の運河や食事を楽しむならベイエリア、翌朝に鉄道を使うなら函館駅前が便利です。海沿いの散策はチェックイン後に回すと手荷物を減らせます。',
+  '船見・弁天': '船見の坂と弁天の港を歩くなら、函館駅前や十字街から市電で向かえます。高台で荷物を引く区間を減らしたい日は、電停に近い宿を選びましょう。',
+  '青柳・谷地頭と函館山': '谷地頭と函館山を組み合わせるなら市電で移動しやすい十字街・函館駅前が拠点になります。夜景の後はロープウェイの下山時刻と宿までの帰り道を先に見ておきましょう。',
+};
 const imageAlt = spot.imageAlt ?? spot.name;
 const [latitude, longitude] = spot.coords.split(',').map(Number);
 const directions = new URL('https://www.google.com/maps/dir/');
@@ -24,6 +31,8 @@ const faq = [
   { question: 'どんな順序で見て回るとよいですか？', answer: spot.route.join(' → ') },
   { question: '次にどこへ立ち寄るとよいですか？', answer: spot.next },
   spot.extraFaq,
+  { question: '見学時間と料金はどこで確認できますか？', answer: `${spot.hours} ${spot.fee}` },
+  { question: '車で行く場合、駐車場はありますか？', answer: spot.parking ?? '車でのアクセスは施設案内を確認し、公共交通で来る場合は交通案内の最寄り停留所をご覧ください。' },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -42,9 +51,11 @@ const schema = {
 <BaseLayout title={spot.name} seoTitle={`${spot.name}｜見どころ・行き方・見学の目安｜函館`} description={spot.lead} image={spot.image} imageAlt={imageAlt} extraSchemas={[schema]}>
   <PageHero eyebrow={spot.area} title={spot.name} lead={spot.lead} image={spot.image} imageAlt={imageAlt}>
     <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
-      <a href={map} class="btn-primary" target="_blank" rel="noopener noreferrer">地図・口コミを見る</a>
-      {spot.hours && <a class="underline underline-offset-4" href="#visit">見学時間</a>}
+      <a href={directions.href} class="btn-primary" target="_blank" rel="noopener noreferrer">{spot.visitorLabel ?? '入口への経路'}</a>
+      <a class="underline underline-offset-4" href="#hours">開館・見学時間</a>
+      <a class="underline underline-offset-4" href="#reviews">評価・口コミ</a>
     </div>
+    <p class="mt-3 max-w-2xl text-sm text-paper/85">{spot.hours}</p>
   </PageHero>
   <section class="section-space">
     <div class="container-site max-w-4xl">
@@ -63,18 +74,29 @@ const schema = {
         <p class="mt-4 leading-8">{spot.about}</p>
         {spot.managementNote && <p class="mt-3 leading-8">{spot.managementNote}</p>}
       </section>
-      <h2 class="font-mincho mt-9 text-2xl font-semibold">見学のポイント</h2>
-      <p class="mt-4 leading-8">{spot.tip}</p>
-      <p class="mt-3 leading-8">{spot.planning}</p>
-      <h2 class="font-mincho mt-9 text-2xl font-semibold">現地で注目したいこと</h2>
-      <p class="mt-4 leading-8">{spot.feature}</p>
-      <dl id="visit" class="paper-card mt-8 grid gap-4 p-6 text-sm scroll-mt-24">
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">散策を始める前に</h2>
+      <p class="mt-4 leading-8">{spot.planning}</p>
+
+      <h2 id="visit" class="font-mincho mt-9 scroll-mt-24 text-2xl font-semibold">基本情報</h2>
+      <dl class="paper-card mt-4 grid gap-4 p-6 text-sm sm:grid-cols-2">
+        <div><dt class="font-bold">名称</dt><dd>{spot.name}</dd></div>
+        <div><dt class="font-bold">エリア</dt><dd>{spot.area}</dd></div>
         <div><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
         <div><dt class="font-bold">所要時間の目安</dt><dd>{spot.duration}</dd></div>
-        <div><dt class="font-bold">見学時間</dt><dd>{spot.hours ?? '見学範囲と当日の案内は下記の施設情報をご覧ください。'}</dd></div>
-        <div><dt class="font-bold">料金</dt><dd>{spot.fee ?? '料金の案内は下記の施設情報をご覧ください。'}</dd></div>
-        <div><dt class="font-bold">交通</dt><dd>{spot.access}</dd></div>
+        {spot.manager && <div><dt class="font-bold">管理・運営</dt><dd>{spot.manager}</dd></div>}
+        {spot.phone && <div><dt class="font-bold">{spot.phoneLabel}</dt><dd><a class="underline" href={`tel:${spot.phone}`}>{spot.phone}</a></dd></div>}
       </dl>
+      <h2 id="hours" class="font-mincho mt-9 scroll-mt-24 text-2xl font-semibold">開館・見学時間</h2>
+      <p class="mt-4 leading-8">{spot.hours}</p>
+      {spot.closure && <p class="mt-2 leading-8">{spot.closure}</p>}
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">料金</h2>
+      <p class="mt-4 leading-8">{spot.fee}</p>
+      <p class="mt-3"><a class="underline underline-offset-4" href={visitorSource}>施設の開館・料金案内</a></p>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">交通手段</h2>
+      <p class="mt-4 leading-8">{spot.access}</p>
+      {spot.parking && <p class="mt-2 leading-8">{spot.parking}</p>}
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">見どころと現地で注目したいこと</h2>
+      <p class="mt-4 leading-8">{spot.feature}</p>
       {spot.imageNote && <p class="mt-5 text-sm text-ink-soft">{spot.imageNote}</p>}
       <ul class="mt-5 flex flex-wrap gap-4 text-sm">
         {spot.official && <li><a class="underline underline-offset-4" href={spot.official}>施設の案内</a></li>}
@@ -86,6 +108,8 @@ const schema = {
     <div class="container-site max-w-4xl">
       <SectionHeading eyebrow="WALKING ROUTE" title="見学の順番" />
       <ol class="mt-5 list-decimal space-y-3 pl-6 leading-8">{spot.route.map((step) => <li>{step}</li>)}</ol>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">見学のポイントと注意事項</h2>
+      <p class="mt-4 leading-8">{spot.tip}</p>
       <h2 class="font-mincho mt-9 text-2xl font-semibold">写真を撮るなら</h2>
       <p class="mt-4 leading-8">{spot.photo}</p>
       {spot.gallery && (
@@ -99,7 +123,11 @@ const schema = {
       )}
       <h2 class="font-mincho mt-9 text-2xl font-semibold">散策の組み立て方</h2>
       <p class="mt-4 leading-8">{spot.next}</p>
-      <p class="mt-4 leading-8">市電で西部地区を巡る旅なら函館駅前、夜の港にも立ち寄るならベイエリアを宿の候補に。</p>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">宿泊エリアの選び方</h2>
+      <p class="mt-4 leading-8">{lodgingByArea[spot.area]}</p>
+      <h2 id="reviews" class="font-mincho mt-9 scroll-mt-24 text-2xl font-semibold">訪問者の評価と口コミ</h2>
+      <p class="mt-4 leading-8">Google マップでこの場所の評価や口コミを開けます。訪問時期が近い投稿と写真をあわせて読むと、当日の見学をイメージしやすくなります。</p>
+      <p class="mt-3"><a class="underline underline-offset-4" href={map} target="_blank" rel="noopener noreferrer">{spot.name}の評価・口コミを開く</a></p>
       <h2 class="font-mincho mt-9 text-2xl font-semibold">地図と現地への経路</h2>
       <p class="mt-3 leading-8">{spot.address}</p>
       <div class="mt-6 flex flex-wrap gap-4">
