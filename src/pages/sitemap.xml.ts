@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { guides, guidePath } from '../data/nearby-guides';
 
 export const prerender = true;
 
@@ -16,6 +17,7 @@ const paths = [
   '/memory-card',
   '/credits',
   '/privacy',
+  ...guides.map(guidePath),
 ];
 
 export const GET: APIRoute = ({ site }) => {

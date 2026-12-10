@@ -9,6 +9,7 @@ interface Props {
   seoTitle?: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   /** FAQPage や BreadcrumbList など、ページ固有の構造化データを追加する */
   extraSchemas?: Record<string, unknown>[];
@@ -19,6 +20,7 @@ const {
   seoTitle,
   description,
   image = attraction.image,
+  imageAlt,
   noindex = false,
   extraSchemas = [],
 } = Astro.props;
@@ -31,7 +33,7 @@ const fullTitle =
     : `${title}｜${attraction.fullNameJa}（${attraction.cityJa}・${attraction.shortNameEn}）`;
 const displayTitle = seoTitle ?? fullTitle;
 const ogImage = Astro.site ? new URL(image, Astro.site) : new URL(image, Astro.url);
-const ogImageAlt = image === attraction.image ? attraction.imageAlt : `${attraction.fullNameJa}｜${attraction.cityJa}の観光ガイド`;
+const ogImageAlt = imageAlt ?? (image === attraction.image ? attraction.imageAlt : `${attraction.fullNameJa}｜${attraction.cityJa}の観光ガイド`);
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 const absoluteImageList = attraction.images.map((src) => new URL(src, attraction.siteUrl).href);

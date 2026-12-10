@@ -4,6 +4,16 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import { nearbySpots } from '../data/site';
+import { guides, guidePath } from '../data/nearby-guides';
+
+const featured = new Map([
+  ['函館ハリストス正教会', 'orthodox-church'],
+  ['旧函館区公会堂', 'old-public-hall'],
+  ['金森赤レンガ倉庫', 'kanemori-red-brick'],
+  ['元町公園', 'motomachi-park'],
+  ['カトリック元町教会', 'motomachi-catholic-church'],
+  ['函館山ロープウェイ山麓駅', 'mount-hakodate-ropeway'],
+]);
 ---
 <BaseLayout
   title="周辺散策"
@@ -24,8 +34,30 @@ import { nearbySpots } from '../data/site';
     <div class="container-site">
       <SectionHeading eyebrow="NEARBY SPOTS" title="歩いて出会う、六つの景色。" lead="徒歩時間は八幡坂の代表的な眺望位置からのおおよその目安です。坂道や信号待ち、積雪時は余裕を持ってください。" />
       <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {nearbySpots.map((spot) => <PlaceCard {...spot} />)}
+        {nearbySpots.map((spot) => {
+          const guide = guides.find((item) => item.slug === featured.get(spot.name));
+          return <PlaceCard {...spot} href={guide && guidePath(guide)} />;
+        })}
       </div>
+    </div>
+  </section>
+
+  <section id="guides" class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="PLACE GUIDES" title="函館西部の観光スポット" lead="場所ごとの行き方や見どころを選んで、散策ルートを組み立てましょう。" />
+      {Array.from(new Set(guides.map((spot) => spot.area))).map((area) => (
+        <div class="mt-10">
+          <h3 class="font-mincho text-2xl font-semibold">{area}</h3>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.filter((spot) => spot.area === area).map((spot) => (
+              <li><a class="paper-card block h-full p-5 hover:text-harbor" href={guidePath(spot)}>
+                <strong>{spot.name}</strong>
+                <span class="mt-2 block text-sm leading-7 text-ink-soft">{spot.lead}</span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 

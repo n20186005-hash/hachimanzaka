@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { guides, guidePath, mapUrl } from '../../data/nearby-guides';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return guides.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
+}
+const { spot } = Astro.props as { spot: (typeof guides)[number] };
+const map = mapUrl(spot);
+const [latitude, longitude] = spot.coords.split(',').map(Number);
+const directions = new URL('https://www.google.com/maps/dir/');
+directions.search = new URLSearchParams({ api: '1', destination: spot.coords }).toString();
+const url = new URL(guidePath(spot), Astro.site ?? Astro.url).href;
+const related = spot.related.map((slug) => guides.find((guide) => guide.slug === slug)).filter((guide) => guide !== undefined);
+const faq = [
+  { question: `${spot.name}へはどう行きますか？`, answer: spot.access },
+  { question: '見学にどのくらい時間を取ればよいですか？', answer: spot.duration },
+  { question: '写真を撮るなら、どこに注目するとよいですか？', answer: spot.photo },
+  { question: 'どんな順序で見て回るとよいですか？', answer: spot.route.join(' → ') },
+  { question: '次にどこへ立ち寄るとよいですか？', answer: spot.next },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': `${url}#place`,
+  name: spot.name,
+  description: spot.lead,
+  url,
+  image: new URL(spot.image, url).href,
+  address: { '@type': 'PostalAddress', streetAddress: spot.address, addressLocality: '函館市', addressRegion: '北海道', addressCountry: 'JP' },
+  geo: { '@type': 'GeoCoordinates', latitude, longitude },
+  hasMap: map,
+  sameAs: spot.source,
+};
+---
+<BaseLayout title={spot.name} seoTitle={`${spot.name}｜見どころ・行き方・見学の目安｜函館`} description={spot.lead} image={spot.image} imageAlt={spot.name} extraSchemas={[schema]}>
+  <PageHero eyebrow={spot.area} title={spot.name} lead={spot.lead} image={spot.image} imageAlt={spot.name}>
+    <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
+      <a href={map} class="btn-primary" target="_blank" rel="noopener noreferrer">地図・口コミを見る</a>
+      {spot.hours && <a class="underline underline-offset-4" href="#visit">見学時間</a>}
+    </div>
+  </PageHero>
+  <section class="section-space">
+    <div class="container-site max-w-4xl">
+      <nav aria-label="パンくずリスト" class="mb-8 text-sm"><a class="underline" href="/">八幡坂</a> / <a class="underline" href="/nearby">周辺散策</a> / {spot.name}</nav>
+      <SectionHeading eyebrow="ABOUT" title={`${spot.name}について`} lead={spot.about} />
+      {spot.manager && <p class="mt-5 text-sm leading-8"><strong>管理・運営</strong>　<a class="underline" href={spot.managerSource ?? spot.source}>{spot.manager}</a></p>}
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">見学のポイント</h2>
+      <p class="mt-4 leading-8">{spot.tip}</p>
+      <dl id="visit" class="paper-card mt-8 grid gap-4 p-6 text-sm scroll-mt-24">
+        <div><dt class="font-bold">所在地</dt><dd>{spot.address}</dd></div>
+        <div><dt class="font-bold">所要時間の目安</dt><dd>{spot.duration}</dd></div>
+        <div><dt class="font-bold">見学時間</dt><dd>{spot.hours ?? '見学範囲と当日の案内は下記の施設情報をご覧ください。'}</dd></div>
+        <div><dt class="font-bold">料金</dt><dd>{spot.fee ?? '料金の案内は下記の施設情報をご覧ください。'}</dd></div>
+        <div><dt class="font-bold">交通</dt><dd>{spot.access}</dd></div>
+      </dl>
+      <ul class="mt-5 flex flex-wrap gap-4 text-sm">
+        {spot.official && <li><a class="underline underline-offset-4" href={spot.official}>施設の案内</a></li>}
+        <li><a class="underline underline-offset-4" href={spot.source}>施設情報・写真掲載元（はこぶら{spot.photoCredit && `・${spot.photoCredit}`}）</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section-space bg-snow/65">
+    <div class="container-site max-w-4xl">
+      <SectionHeading eyebrow="WALKING ROUTE" title="見学の順番" />
+      <ol class="mt-5 list-decimal space-y-3 pl-6 leading-8">{spot.route.map((step) => <li>{step}</li>)}</ol>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">写真を撮るなら</h2>
+      <p class="mt-4 leading-8">{spot.photo}</p>
+      <h2 class="font-mincho mt-9 text-2xl font-semibold">散策の組み立て方</h2>
+      <p class="mt-4 leading-8">{spot.next}</p>
+      <p class="mt-4 leading-8">市電で西部地区を巡る旅なら函館駅前、夜の港にも立ち寄るならベイエリアを宿の候補に。</p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a class="btn-secondary" href={map} target="_blank" rel="noopener noreferrer">{spot.name}の地図・評価・口コミ</a>
+        <a class="btn-secondary" href={directions.href} target="_blank" rel="noopener noreferrer">{spot.name}への経路</a>
+        <a class="btn-secondary" href="/access">八幡坂の交通案内</a>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-4 text-sm">{related.map((guide) => <li><a class="underline" href={guidePath(guide)}>{guide.name}</a></li>)}</ul>
+    </div>
+  </section>
+  <FaqSection items={faq} title={`${spot.name}のよくある質問`} />
+</BaseLayout>

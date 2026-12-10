@@ -11,7 +11,7 @@ import { gatewayPlans, transportModes, transportNotes } from '../data/transport'
 /** JR函館駅前から八幡坂への代表的な3ルート（所要はすべて目安） */
 const stationRoutes = [
   {
-    title: '市電（最短・乗り換え1回）',
+    title: '市電（乗り換えなし）',
     time: '約10分＋徒歩約1分',
     forWhom: '初めての函館観光、荷物が少ない人',
     caution: '「函館どつく前」行きを選ぶ。谷地頭行きは十字街で別方向へ進みます。',
@@ -388,6 +388,16 @@ const accessFaqSchema = {
     </div>
   </section>
 
+  <section class="section-space bg-snow/65">
+    <div class="container-site">
+      <SectionHeading eyebrow="AFTER HACHIMANZAKA" title="八幡坂から次の立ち寄り先へ" lead="坂の下から港側へ進むと赤レンガ倉庫、坂の上から元町を歩くと旧函館区公会堂へ。見学時間や現地の入口を各ガイドで確認できます。" />
+      <ul class="mt-6 flex flex-wrap gap-4 text-sm font-bold text-harbor">
+        <li><a class="underline underline-offset-4" href="/nearby/kanemori-red-brick/">金森赤レンガ倉庫</a></li>
+        <li><a class="underline underline-offset-4" href="/nearby/old-public-hall/">旧函館区公会堂</a></li>
+        <li><a class="underline underline-offset-4" href="/nearby#guides">元町・港の周辺散策ガイド</a></li>
+      </ul>
+    </div>
+  </section>
   <FaqSection
     id="faq"
     title="八幡坂への行き方｜よくある質問"

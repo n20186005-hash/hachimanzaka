@@ -26,6 +26,7 @@ const { eyebrow, title, lead, image, imageAlt, position = 'center' } = Astro.pro
       <p class="text-xs font-bold tracking-[0.28em] text-snow/80">{eyebrow}</p>
       <h1 class="font-mincho mt-5 text-4xl font-semibold leading-[1.35] tracking-[0.08em] md:text-6xl lg:text-7xl">{title}</h1>
       <p class="mt-6 max-w-2xl text-sm leading-8 text-paper/85 md:text-base">{lead}</p>
+      <slot />
     </div>
   </div>
   <div class="absolute bottom-7 right-7 hidden items-center gap-3 text-[10px] tracking-[0.22em] text-paper/60 md:flex">
