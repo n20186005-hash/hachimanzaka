@@ -11,6 +11,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
+  /** ページ単位で Google Analytics の読み込みと初期化を無効にする */
+  analytics?: boolean;
   /** FAQPage や BreadcrumbList など、ページ固有の構造化データを追加する */
   extraSchemas?: Record<string, unknown>[];
 }
@@ -22,6 +24,7 @@ const {
   image = attraction.image,
   imageAlt,
   noindex = false,
+  analytics = true,
   extraSchemas = [],
 } = Astro.props;
 
@@ -120,14 +123,18 @@ const entitySchema = {
     {[entitySchema, ...extraSchemas].map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP', { anonymize_ip: true });
-    </script>
+    {analytics && (
+      <>
+      <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HXM22WWPKP', { anonymize_ip: true });
+      </script>
+      </>
+    )}
   </head>
   <body>
     <a href="#main-content" class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-paper px-5 py-3 text-sm font-bold text-ink shadow-xl transition focus:translate-y-0">本文へ移動</a>

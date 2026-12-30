@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 840" width="760" height="840" role="img" aria-labelledby="title desc">
+  <title id="title">函館と大沼の観光ルート図</title>
+  <desc id="desc">元町の洋館、函館山の森、函館港、青柳町の公園、大沼の湖畔を、AからEの色別の点線と訪問順の数字で示す。大沼は函館市街の北にあり、別枠に拡大して表示。</desc>
+  <defs>
+    <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.8" fill="#6d795e" opacity=".22"/>
+    </pattern>
+    <style>
+      text { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif; fill: #18343d; }
+      .label { font-size: 21px; font-weight: 700; paint-order: stroke; stroke: #fbf6e8; stroke-width: 5px; stroke-linejoin: round; }
+      .area { font-size: 22px; font-weight: 700; letter-spacing: .08em; }
+      .route { fill: none; stroke-width: 5px; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round; }
+      .pin { stroke: #fffdf7; stroke-width: 2.5px; }
+      .code { fill: white; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .guide { fill: none; stroke: #829795; stroke-width: 1.5px; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="838" rx="25" fill="#fbf6e8" stroke="#b1ad96" stroke-width="2"/>
+  <rect x="12" y="12" width="736" height="816" rx="19" fill="url(#paper)"/>
+  <text x="41" y="59" font-size="31" font-weight="700">函館と大沼をめぐる</text>
+  <text x="42" y="88" font-size="17">5つのコース・位置関係の概略</text>
+
+  <rect x="41" y="112" width="678" height="205" rx="16" fill="#f2eddf" stroke="#9a90a1" stroke-width="2"/>
+  <path d="M429 169q42-44 105-21t133-8v100q-45-30-85-16t-60-3q-10-22-93-52Z" fill="#d3e7e6" stroke="#98bbb9" stroke-width="2"/>
+  <path d="M201 241q42-30 86 7t79 41H170q-10-20 31-48Z" fill="#d3e7e6" stroke="#98bbb9" stroke-width="2"/>
+  <path d="M592 150l20-26 24 25m-30-17 6 3 6-3" fill="none" stroke="#72816b" stroke-width="2"/>
+  <text x="54" y="146" class="area">七飯町・大沼</text>
+  <text x="594" y="183" font-size="20">大沼</text>
+  <text x="201" y="282" font-size="19">小沼</text>
+  <path class="route" stroke="#6b4888" d="M452 245q33-26 77-28q22-8 38-26q-14 66-100 73q-52 12-117-16"/>
+  <path class="guide" d="M449 258v25m119-75 15 17M339 236l-15-18"/>
+  <g fill="#6b4888">
+    <circle class="pin" cx="452" cy="245" r="16"/><text class="code" x="452" y="245">E1</text>
+    <circle class="pin" cx="567" cy="191" r="16"/><text class="code" x="567" y="191">E2</text>
+    <circle class="pin" cx="350" cy="248" r="16"/><text class="code" x="350" y="248">E3</text>
+  </g>
+  <text class="label" x="408" y="305">大沼公園広場</text>
+  <text class="label" x="575" y="248">大島・千の風</text>
+  <text class="label" x="235" y="212">夕日の小沼道</text>
+
+  <path d="M56 359H701" stroke="#cfcbb8" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="56" y="345" font-size="17">大沼公園駅と函館駅はJRで結びます</text>
+  <path d="M43 388H719V525q-82-51-132-59-50-5-82 26-39 28-91 43-66 24-103 4-56-39-123-30-49 2-145 63Z" fill="#d3e7e6"/>
+  <path d="M43 572q96-61 145-63 67-9 123 30 37 20 103-4 52-15 91-43 32-31 82-26 50 8 132 59" fill="none" stroke="#83afb0" stroke-width="3"/>
+  <path d="M622 794q46-50 97-46v55h-97Z" fill="#d3e7e6" stroke="#83afb0" stroke-width="2"/>
+  <path d="M55 737q1-92 102-115 72-15 151 61t-3 111H75Z" fill="#dce5d1" stroke="#a5b598" stroke-width="2"/>
+  <path class="guide" d="M63 734q79-107 176-28 28 31 58 37M70 758q54-56 111-46 29 6 59 30M83 780q86-38 154-2"/>
+  <path class="guide" d="M62 474q42-13 85 0t72 0m13-53q42-11 85 0t67 0m34 26q38-8 56 0"/>
+  <text x="56" y="413" class="area">函館市街</text>
+  <text x="265" y="463" font-size="21">函館湾</text>
+  <text x="639" y="776" font-size="18">津軽海峡</text>
+  <path d="M686 433v-33m-8 9 8-9 8 9" fill="none" stroke="#18343d" stroke-width="2"/>
+  <text x="680" y="454" font-size="19">北</text>
+
+  <path class="route" stroke="#9b3c30" d="M242 546q-15 14-21 36 25 6 43 12t56 13"/>
+  <path class="route" stroke="#286346" d="M356 682q-35 14-57 29t-55 23l-76 20"/>
+  <path class="route" stroke="#006681" d="M360 506q25 36 78 16t51-31q49-27 72-48"/>
+  <path class="route" stroke="#825405" d="M623 628q-38 8-51 45t-46 39"/>
+  <path class="guide" d="M228 539l-27-10m6 53h-16m132 37v8m38 42 15-17m-72 71 13 22m-165 1-11-14m223-238v-10m92 45 19 17m101-106 13 3m48 166 15-13m-62 49 19 10m-108 18-16 12"/>
+  <g fill="#9b3c30">
+    <circle class="pin" cx="242" cy="546" r="16"/><text class="code" x="242" y="546">A1</text>
+    <circle class="pin" cx="221" cy="582" r="16"/><text class="code" x="221" y="582">A2</text>
+    <circle class="pin" cx="320" cy="607" r="16"/><text class="code" x="320" y="607">A3</text>
+  </g>
+  <g fill="#286346">
+    <circle class="pin" cx="356" cy="682" r="16"/><text class="code" x="356" y="682">B1</text>
+    <circle class="pin" cx="299" cy="711" r="16"/><text class="code" x="299" y="711">B2</text>
+    <circle class="pin" cx="168" cy="754" r="16"/><text class="code" x="168" y="754">B3</text>
+  </g>
+  <g fill="#006681">
+    <circle class="pin" cx="360" cy="506" r="16"/><text class="code" x="360" y="506">C1</text>
+    <circle class="pin" cx="438" cy="522" r="16"/><text class="code" x="438" y="522">C2</text>
+    <circle class="pin" cx="561" cy="443" r="16"/><text class="code" x="561" y="443">C3</text>
+  </g>
+  <g fill="#825405">
+    <circle class="pin" cx="623" cy="628" r="16"/><text class="code" x="623" y="628">D1</text>
+    <circle class="pin" cx="572" cy="673" r="16"/><text class="code" x="572" y="673">D2</text>
+    <circle class="pin" cx="526" cy="712" r="16"/><text class="code" x="526" y="712">D3</text>
+  </g>
+  <text class="label" x="63" y="530">旧イギリス領事館</text>
+  <text class="label" x="52" y="588">旧函館区公会堂</text>
+  <text class="label" x="290" y="649">八幡坂</text>
+  <text class="label" x="387" y="657">ふれあいセンター</text>
+  <text class="label" x="316" y="765">旧登山道五合目</text>
+  <text class="label" x="51" y="728">函館山山頂</text>
+  <text class="label" x="334" y="476">緑の島</text>
+  <text class="label" x="478" y="560">赤レンガ倉庫</text>
+  <text class="label" x="580" y="444">摩周丸</text>
+  <text class="label" x="706" y="604" text-anchor="end">こどものくに</text>
+  <text class="label" x="588" y="718">公園の動物施設</text>
+  <text class="label" x="455" y="747">市立函館博物館</text>
+  <text x="616" y="502" font-size="18">JR函館駅</text>
+  <text x="56" y="812" font-size="17">距離・縮尺は参考外。現地では道標を確認してください。</text>
+</svg>

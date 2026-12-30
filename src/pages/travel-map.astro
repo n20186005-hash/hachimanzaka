@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { itineraryDescription, itineraryFaqs, itineraryTitle, routes } from '../data/travel-map';
+
+export const prerender = true;
+
+const mapImage = '/images/hakodate-travel-map.svg';
+const mapAlt = '函館市街の元町、函館山、港、函館公園と、七飯町の大沼を結ぶ5つの観光コースの模式図';
+---
+<BaseLayout
+  title={itineraryTitle}
+  seoTitle="函館観光マップ・モデルコース5選｜八幡坂・函館山・大沼"
+  description={itineraryDescription}
+  image={mapImage}
+  imageAlt={mapAlt}
+  analytics={false}
+>
+  <article class="container-site itinerary">
+    <header class="intro">
+      <a href="/nearby" class="back">周辺散策に戻る</a>
+      <h1 class="font-mincho">{itineraryTitle}</h1>
+      <p>八幡坂のある元町、森の函館山、海辺の倉庫街、親子で遊べる函館公園、七飯町の大沼。まとまった時間が取れないときも、地図で出発点と帰りの駅を先に選ぶと、坂の上り返しや列車待ちを減らせます。市街は市電と徒歩、大沼へはJRが基本です。</p>
+    </header>
+
+    <section aria-labelledby="map-heading">
+      <h2 id="map-heading" class="font-mincho">地図で5コースを見比べる</h2>
+      <div class="map-layout">
+        <figure class="map-figure">
+          <img src={mapImage} alt={mapAlt} width="760" height="840" decoding="async" />
+          <figcaption>北を上にした位置関係の模式図です。七飯町の大沼は別枠で示し、距離や縮尺は省いています。</figcaption>
+        </figure>
+        <nav aria-label="コースの凡例と地図上の地点">
+          <ul class="legend">
+            {routes.map((route) => (
+              <li class="legend-card" style={`--route-color: ${route.color}`}>
+                <a class="legend-link" href={`#${route.id}`}>
+                  <span class="route-code">{route.code}</span>
+                  <span>{route.theme}｜{route.title}<small>{route.time}</small></span>
+                </a>
+                <ol class="legend-stops">
+                  {route.stops.map((stop, index) => (
+                    <li><span>{route.code}{index + 1}</span> {stop.short}</li>
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <div class="route-list">
+      {routes.map((route) => (
+        <section class="route-card" id={route.id} aria-labelledby={`${route.id}-heading`} style={`--route-color: ${route.color}`}>
+          <h2 id={`${route.id}-heading`} class="font-mincho">
+            <span class="route-code">{route.code}</span> {route.theme}｜{route.title}
+          </h2>
+          <p class="route-meta">{route.time}・{route.area}</p>
+          <p>{route.intro}</p>
+
+          <ol class="stop-list">
+            {route.stops.map((stop, index) => (
+              <li>
+                <h3><span class="stop-code">{route.code}{index + 1}</span> <a href={stop.href}>{stop.name}</a></h3>
+                <p><strong>移動</strong> {stop.gettingThere}</p>
+                <p><strong>滞在</strong> {stop.visit}</p>
+                <p>{stop.access}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p><strong>歩き方</strong> {route.advice}</p>
+          <p><strong>切符・予約</strong> {route.booking}</p>
+          <ul class="source-links" aria-label={`${route.theme}コースの公式情報`}>
+            {route.sources.map((source) => <li><a href={source.href}>{source.title}</a></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <section class="travel-tips" aria-labelledby="tips-heading">
+      <h2 class="font-mincho" id="tips-heading">出発前に確認すること</h2>
+      <ul>
+        <li><strong>混雑と天気。</strong> 春の連休や夏休みは屋内施設を午前に、港を昼過ぎに。冬は日が短く急坂が凍りやすいため、足元が悪ければ坂上や湖畔の橋を省きます。<a href="/weather">函館の天気と服装の目安</a>を確認できます。</li>
+        <li><strong>交通と帰路。</strong> 市電やJRの時刻は曜日や期間によって変わります。大沼は帰りの列車と指定席を先に確認し、市街では<a href="https://www.city.hakodate.hokkaido.jp/docs/2014012100939/">函館市電の運行時刻</a>を確認してください。区間の徒歩分数は現地の坂や信号を考慮した計画の目安です。</li>
+        <li><strong>券と持ち物。</strong> 現地窓口に備えて小額の現金も持ち、乗車時刻と公式案内は通信が途切れても読めるよう端末に保存します。海外から来る場合は旅券、必要な入国書類、保険の控えを確認してください。</li>
+        <li><strong>坂道と水辺。</strong> 石畳では滑りにくい靴を。八幡坂は歩道から眺め、船の係留部や柵の外には立ち入らないでください。礼拝や通学の妨げにならないように歩きます。緊急時は警察110番、消防・救急119番です。<a href="https://www.japan.travel/en/plan/hotline/">JNTOの緊急連絡先</a>も確認できます。</li>
+      </ul>
+    </section>
+  </article>
+  <FaqSection items={itineraryFaqs} title="函館のコース選びでよくある質問" />
+</BaseLayout>
+
+<style>
+  .itinerary {
+    max-width: 68rem;
+    padding-block: calc(var(--header-height) + clamp(1.5rem, 5vw, 4rem)) 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .itinerary h1 {
+    max-width: 22ch;
+    margin-block: .7rem 1.15rem;
+    font-size: clamp(1.85rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .itinerary h2 {
+    margin-block: 0 .75rem;
+    font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .intro {
+    max-width: 48rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .itinerary a {
+    color: #234f61;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .map-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: .8rem;
+  }
+
+  .map-figure figcaption {
+    margin-top: .65rem;
+    color: var(--color-ink-soft);
+    font-size: .875rem;
+  }
+
+  .legend, .stop-list, .source-links {
+    padding: 0;
+    list-style: none;
+  }
+
+  .legend {
+    display: grid;
+    gap: .55rem;
+    margin: 0;
+  }
+
+  .legend-card {
+    padding: .35rem .75rem .7rem;
+    border: 1px solid #d7d4c9;
+    border-inline-start: 4px solid var(--route-color);
+    border-radius: .6rem;
+    background: var(--color-paper);
+  }
+
+  .legend-link {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: .65rem;
+    font-size: .9375rem;
+    font-weight: 700;
+  }
+
+  .legend-link small {
+    display: block;
+    color: var(--color-ink-soft);
+    font-size: .875rem;
+    font-weight: 500;
+  }
+
+  .route-code, .stop-code {
+    display: inline-grid;
+    min-width: 2rem;
+    height: 2rem;
+    flex: none;
+    place-items: center;
+    padding-inline: .2rem;
+    vertical-align: middle;
+    border-radius: .35rem;
+    background: var(--route-color);
+    color: white;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .legend-stops {
+    margin: .25rem 0 0;
+    padding: 0;
+    color: var(--color-ink);
+    list-style: none;
+    font-size: .9375rem;
+    line-height: 1.6;
+  }
+
+  .legend-stops span {
+    color: var(--route-color);
+    font-weight: 700;
+  }
+
+  .route-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 2.5rem;
+  }
+
+  .route-card {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+    padding: clamp(.9rem, 3vw, 2rem);
+    border: 1px solid #d7d4c9;
+    border-top: 4px solid var(--route-color);
+    border-radius: .8rem;
+    background: var(--color-paper);
+  }
+
+  .route-card p, .travel-tips li {
+    margin-block: .65rem;
+  }
+
+  .route-meta {
+    color: var(--color-ink-soft);
+    font-weight: 700;
+  }
+
+  .stop-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+    margin-block: 1rem;
+  }
+
+  .stop-list li {
+    padding: .8rem;
+    border-radius: .5rem;
+    background: var(--color-snow);
+  }
+
+  .stop-list h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .stop-list p {
+    font-size: .9375rem;
+    line-height: 1.65;
+  }
+
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    margin-top: .85rem;
+    font-size: .875rem;
+  }
+
+  .travel-tips ul {
+    margin-block: .8rem 0;
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+  }
+
+  @media (min-width: 52rem) {
+    .map-layout {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+
+    .stop-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
