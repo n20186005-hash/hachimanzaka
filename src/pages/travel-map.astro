@@ -27,8 +27,13 @@ const mapAlt = '函館市街の元町、函館山、港、函館公園と、七�
       <h2 id="map-heading" class="font-mincho">地図で5コースを見比べる</h2>
       <div class="map-layout">
         <figure class="map-figure">
-          <img src={mapImage} alt={mapAlt} width="760" height="840" decoding="async" />
-          <figcaption>北を上にした位置関係の模式図です。七飯町の大沼は別枠で示し、距離や縮尺は省いています。</figcaption>
+          <div class="map-scroll" role="region" aria-label="函館と大沼のコース地図" tabindex="0">
+            <img src={mapImage} alt={mapAlt} width="760" height="840" decoding="async" />
+          </div>
+          <figcaption>
+            <span class="map-scroll-hint">地図を左右にスクロールできます。</span>
+            北を上にした位置関係の模式図です。七飯町の大沼は別枠で示し、距離や縮尺は省いています。
+          </figcaption>
         </figure>
         <nav aria-label="コースの凡例と地図上の地点">
           <ul class="legend">
@@ -132,10 +137,36 @@ const mapAlt = '函館市街の元町、函館山、港、函館公園と、七�
     align-items: start;
   }
 
-  .map-figure img {
-    width: 100%;
+  .map-scroll {
+    overflow-x: auto;
+    border-radius: .8rem;
+  }
+
+  .map-scroll:focus-visible {
+    outline: 2px solid #234f61;
+    outline-offset: 2px;
+  }
+
+  .map-scroll img {
+    width: 760px;
+    max-width: none;
     height: auto;
     border-radius: .8rem;
+  }
+
+  .map-scroll-hint {
+    display: none;
+  }
+
+  @media (max-width: 40rem) {
+    .map-figure {
+      margin-inline: 0;
+      min-width: 0;
+    }
+
+    .map-scroll-hint {
+      display: block;
+    }
   }
 
   .map-figure figcaption {
