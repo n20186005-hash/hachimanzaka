@@ -55,6 +55,16 @@ const mapAlt = '函館市街の元町、函館山、港、函館公園と、七�
       </div>
     </section>
 
+    <aside class="route-card charter" aria-labelledby="charter-heading">
+      <h2 class="font-mincho" id="charter-heading">元町から五稜郭・函館山まで一日で巡るなら</h2>
+      <p>八幡坂は無料で散策できます。元町を歩くだけなら、下の徒歩コースを参考にしてください。五稜郭や函館山にも足を延ばすなら、函館市内発着の貸切車も選べます。</p>
+      <p><strong>7人乗りの貸切車で約9時間半。対応言語は英語のみです。</strong> 車両代、運転手、燃料代、高速料金、駐車料金、市内送迎が含まれます。</p>
+      <p>入場料、ガイド、食事、宿泊、空港送迎は含まれません。ロープウェイの乗車券や夜景観賞券ではありません。直前に行程を変更する場合は、見積もりをご依頼ください。</p>
+      <p id="charter-ad">広告｜このリンクから予約すると、当サイトが紹介料を受け取る場合があります。</p>
+      <a class="charter-link" aria-describedby="charter-ad" rel="sponsored" href="https://www.trip.com/things-to-do/detail/115603776/?Allianceid=7974128&SID=339453185&trip_sub1=&trip_sub3=D22963740">Trip.comで貸切車の料金・空きを確認</a>
+      <p>リンクを開くと、外部サイトのTrip.comがIPアドレスや紹介元情報を取得し、Cookieを利用する場合があります。<a href="https://jp.trip.com/contents/service-guideline/privacy-policy.html">Trip.comのプライバシーポリシー</a></p>
+    </aside>
+
     <div class="route-list">
       {routes.map((route) => (
         <section class="route-card" id={route.id} aria-labelledby={`${route.id}-heading`} style={`--route-color: ${route.color}`}>
@@ -237,6 +247,38 @@ const mapAlt = '函館市街の元町、函館山、港、函館公園と、七�
   .legend-stops span {
     color: var(--route-color);
     font-weight: 700;
+  }
+
+  .charter {
+    --route-color: #234f61;
+    margin-top: 1.5rem;
+  }
+
+  .itinerary .charter-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    padding: 8px 12px;
+    border-radius: .6rem;
+    background: #234f61;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  .charter-link:hover { background: #153643; }
+  .charter-link:focus-visible { outline: 3px solid #8a4316; outline-offset: 4px; }
+
+  @media (min-width: 52rem) {
+    .itinerary .charter-link { width: 24rem; }
   }
 
   .route-list {
