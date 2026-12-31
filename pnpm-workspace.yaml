@@ -9,3 +9,8 @@ overrides:
   '@cloudflare/vite-plugin@1.72.4>ws': 8.23.4
   'miniflare@5.20261217.0>ws': 8.23.4
   'miniflare@5.20261217.1>ws': 8.23.4
+  "@tailwindcss/node@4.3.3>source-map-js": 1.2.2
+  "css-tree@2.2.1>source-map-js": 1.2.2
+  "css-tree@3.2.1>source-map-js": 1.2.2
+  "magicast@0.5.5>source-map-js": 1.2.2
+  "sharp@0.35.5>semver": 7.8.6
